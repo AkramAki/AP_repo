@@ -135,10 +135,96 @@
 \usepackage[shortcuts]{extdash}
 
 \author{%
-  Akram Aki\\%
-  \href{mailto:akram.aki@tu-dortmund.de}{akram.aki@tu-dortmund.de}%
+  Will Ruppert\\%
+  \href{mailto:will.ruppert@tu-dortmund.de}{will.ruppert@tu-dortmund.de}%
   \and%
-  Pascal Machnik\\%
-  \href{mailto:pascal.machnik@tu-dortmund.de}{pascal.machnik@tu-dortmund.de}%
+  Yannick Leon Kiwitt\\%
+  \href{mailto:yannick.kiwitt@tu-dortmund.de}{yannick.kiwitt@tu-dortmund.de}%
 }
 \publishers{TU Dortmund – Fakultät Physik}
+
+%Pakete zum definieren neuer commands
+\usepackage{expl3}
+\usepackage{xparse}
+
+%mit \I kann man nun i aufrecht schreiben
+\ExplSyntaxOn
+\NewDocumentCommand \I {} {
+  \symup{i}
+}
+\ExplSyntaxOff
+
+%mit \E kann man nun e aufrecht schreiben
+\ExplSyntaxOn
+\NewDocumentCommand \E {} {
+  \symup{e}
+}
+\ExplSyntaxOff
+
+%mit \dif{x} kann man das d vor dem x aufrecht schreiben
+\ExplSyntaxOn
+\NewDocumentCommand \dif {m} {
+  \mathinner{\symup{d} #1}
+}
+\ExplSyntaxOff
+
+%mit \v kann man nun Vektoren schreiben
+\ExplSyntaxOn
+\let\vaccent=\v              % alten Befehl kopieren
+\RenewDocumentCommand \v {}  % Befehl überschreiben
+{
+  \TextOrMath{
+    \vaccent                  %Textmodus
+  }{
+  \symbf                      %Mathe modus
+  } 
+}
+\ExplSyntaxOff
+
+%besserer Real- und Imaginärteil
+\AtBeginDocument{ % wird bei \begin{document} ausgeführt
+  % werden sonst wieder von unicode-math überschrieben
+  \RenewDocumentCommand \Re {} {\operatorname{Re}}
+  \RenewDocumentCommand \Im {} {\operatorname{Im}}
+}
+
+
+%richtiges Spacing für klammern links und rechts
+\usepackage{mleftright}
+
+%mit \l und \r werden links und rechts die richtigen Abstaende bei den Klammern zum bsp. sinus gesetzt
+\ExplSyntaxOn
+\let\ltext=\l
+\RenewDocumentCommand \l {}
+{
+  \TextOrMath{ \ltext }{ \mleft }
+}
+\let\raccent=\r
+\RenewDocumentCommand \r {}
+{
+  \TextOrMath{ \raccent }{ \mright }
+}
+\ExplSyntaxOff
+
+%mit \abs* wachsen Betragsstriche mit
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+%fuer mitwachsende klammern
+\setlength{\delimitershortfall}{-1sp}
+
+%deutsche long-table Umgebung
+\DefTblrTemplate{contfoot-text}{normal}{Weiter auf der nächsten Seite}
+\SetTblrTemplate{contfoot-text}{normal}
+\DefTblrTemplate{conthead-text}{normal}{(Fortsetzung)}
+\SetTblrTemplate{conthead-text}{normal}
+
+%zum Zeichnen mit TikZ
+\RequirePackage{luatex85}
+\documentclass[margin=5pt]{standalone}
+\usepackage{tikz}
+\usepackage[
+  europeanresistors, % follow DIN
+  americaninductors, % foolow DIN, funny, isn't it?
+  siunitx,
+]{circuitikz}
