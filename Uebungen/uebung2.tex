@@ -1,0 +1,37 @@
+\input{../header.tex}
+
+\begin{document}
+    \section*{Berechnung von Messunsicherheiten}
+
+    \subsection*{Aufgabe 1}
+    1.1: \\
+    Im Falle, dass man eine Größe durch Messungen erfassen möchte, gibt der Mittelwert die beste Schätzung für den 
+    wahren Wert der Größe an. \\
+
+    \noindent 1.2:\\
+    Die Standardabweichung ist ein Maß dafür, wie stark die Messwerte vom Mittelwert
+    der Messreihe abweichen. Sie ist also ein Maß für die Streuung der Messwerte.\\
+   
+    \noindent 1.3:\\
+    Die Streuung der Messwerte ist ein Maß für die Messunsicherheit, die wir bei einer
+    Einzelmessung erwarten können. Der Fehler des Mittelwertes hingenen ist ein Maß 
+    für die Messunsicherheit bezüglich des wahren Wertes der zu messenden Größe.
+
+    \subsection*{Aufgabe 2}
+    Für die Unsicherheit des Mittelwertes $\increment \bar{x}$ bei $n$ Messungen gilt:
+    
+    \begin{equation*}
+        \increment \bar{x} = \frac{1}{\sqrt{n}} \sigma_u
+    \end{equation*}
+    Durch Umformung nach $n$ folgt:
+
+    \begin{equation*}
+        n = \left(\frac{\sigma_u}{\increment \bar{x}}\right)^2
+    \end{equation*}
+    Einsetzen für $\increment \bar{x}$ ergibt:
+
+    \begin{align*}
+        \increment \bar{x} = 3 &\implies n = 12 \\
+        \increment \bar{x} = 0.5 &\implies n = 400
+    \end{align*}
+\end{document}
