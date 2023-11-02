@@ -1,2 +1,20 @@
 \section{Theorie}
 \label{sec:Theorie}
+Die Maxwellgleichungen beschrieben die Elektromagnetischen Phänomen unserer Natur. Aus ihnen geht hervor, dass
+bewegte Ladungsträger Magnetfelder erzeugen, welche durch ein Vektorfeld $\v{B}$ beschrieben werden können.
+Physikalisch setz sich $\v{B}$ zusammen aus
+
+\begin{equation}
+    \v{B} = \mu_0 (\v{H} + \v{M}) = \mu_0 \mu_r \v{H}
+\end{equation}
+
+Dabei entspricht das $\v{H}$ Feld, auch magnetische Erregung gennant, dem Anteil des $\v{B}$ Feldes, welcher durch 
+elektrische Ströme erzeugt wird. Dieses Feld ergibt sich aus dem Biot-Savart Gesetz
+
+\begin{equation}
+    \v{B}(\v{r}) = \frac{\mu_0 I}{4\pi} \oint_\Gamma \frac{\dif{\v{l}} \times (\v{r}-\v{r^{'}})}{\abs{\v{r}-\v{r^{'}}}^3} 
+\end{equation}
+
+Wobei $\Gamma$ eine geschlossene Leiterschleife ist, die von dem Strom $I$ durchflossen wird. 
+
+\v{M} hingegen beschreibt die magnetischen Felder, welche durch Magnetisierung von Materie entstehen.
