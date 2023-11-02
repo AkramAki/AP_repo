@@ -1,0 +1,71 @@
+\input{../header.tex}
+\usepackage[
+  locale=DE,
+  separate-uncertainty=true,  % Immer Unsicherheit mit ±
+  per-mode=symbol-or-fraction, % m/s im Text, sonst \frac
+  % alternativ:
+  % per-mode=reciprocal,      % m s^{-1}
+  % output-decimal-marker=.,         % . statt , für Dezimalzahlen
+]{siunitx}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+    \section*{Berechnung von Messunsicherheiten (Fortsetzung)}
+    Für diese Aufgaben benötigen wir die Gausssche Fehlerfortpflanzung. Für eine 
+    zusammengesetze Größe $g(x_1, \ldots, x_n)$ gilt:
+
+    \begin{equation*}
+        \increment g(x_1, \ldots, x_n) = \sqrt{\sum_{i=1}^n (\increment x_i ~ \partial_i \, g)^2}
+    \end{equation*}
+
+    \subsection*{Aufgabe 3)}
+
+    \begin{equation*}
+        V_{\text{Hohlzylinder}} = \pi h (R_{\text{außen}}^2 - R_{\text{innen}}^2)
+    \end{equation*}
+
+    Einsetzen der Werte ergibt
+    \begin{equation*}
+        V_{\text{Hohlzylinder}} = \qty{7854}{\cubic\centi\meter}
+    \end{equation*}
+
+    Alle Größen sind fehlerbehaftet. Die partiellen Ableitungen sind
+    \begin{align*}
+        \partial_h \, g &= \pi (R_{\text{außen}}^2 - R_{\text{innen}}^2) \\
+        \partial_{R_{\text{außen}}} \, g &= 2\pi h R_{\text{außen}} \\
+        \partial_{R_{\text{innen}}} \, g &=  -2\pi h R_{\text{innen}}
+    \end{align*}
+    
+    Einsetzen in die Fehlerfortplanzung ergibt
+    \begin{equation*}
+        \increment V_{\text{Hohlzylinder}} = \qty{2299}{\cubic\centi\meter}
+    \end{equation*}
+    
+    Der Wert von $V_{\text{Hohlzylinder}}$ ergibt sich somit zu
+    $$V_{Hohlzylinder} = \qty{7854 \pm 2299}{\cubic\centi\meter}$$
+
+    \subsection*{Aufgabe 4)}
+
+    \begin{align*}
+        s &= vt &  E_{\text{kin}} &= \frac{1}{2}mv^2 \\
+    \intertext{Einsetzen der Werte ergibt}
+        s &= \qty{1200}{\meter} & E_{\text{kin}} &= \qty{100}{\joule}
+    \end{align*}
+    
+    Die Masse $m$ und Geschwindigkeit $v$ sind fehlerbehaftet. Die partiellen Ableitungen sind
+    \begin{align*}
+        \partial_v \, s &= t \\
+        \partial_v \, E_{\text{kin}} &= mv \\
+        \partial_m \, E_{\text{kin}} &= \frac{1}{2}v^2
+    \end{align*}
+    
+    Einsetzen in die Fehlerfortplanzung ergibt
+    \begin{align*}
+        \increment s &= \qty{60}{\meter} & \increment E_{\text{kin}} &= \qty{10}{\joule}
+    \end{align*}
+    
+    Die Werte für $v$ und $E_{\text{kin}}$ sind somit
+    \begin{align*}
+        s &= \qty{1200 \pm 60}{\meter} & E_{\text{kin}} &= \qty{100 \pm 10}{\joule}
+    \end{align*}
+\end{document}
