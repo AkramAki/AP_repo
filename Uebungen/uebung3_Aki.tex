@@ -1,0 +1,53 @@
+\input{../header.tex}
+
+\begin{document}
+    \section*{Berechung von Messunsicherheiten Fortsetzung}
+    Im Folgenden sind alle Werte Fehler behaftet, daher werden wir um den Fehler
+    des Volumens zu berechnen folgende Gaus Fehlerfortpflanzung nutzen:
+
+    \begin{equation*}
+        \increment V(x_1,x_2,\dots,x_n) = 
+        \sqrt{\sum_{i = 1}^{n} {\left(   \partial_i V    \left(\increment x_1,\ldots,\increment x_n  \right)   \cdot \increment x_i  \right)}^2 }\\
+    \end{equation*}
+
+    \subsection*{Aufgabe 3}
+    3.1: \\
+    Aufgabenstellung:Berechnen Sie das Volumen eines Hohlzylinders, mit \\
+    \begin{equation*}
+        \sisetup{separate-uncertainty=true}
+        \sisetup{locale=DE}
+        %\qty{27.23(1)e3}{\meter\per\second}
+        R_{innen} = \qty{10(1)}{\cm}, R_{außen} = \qty{15(1)}{\cm} \text{ und } h=\qty{20(1)}{\cm}.
+    \end{equation*}
+    Das Volumen können wir mit $V(h,R_i,R_a) = \pi \cdot h \left( {R_a}^2 - {R_i}^2  \right)$ berechnen.\\
+    $V\left( h = \qty{20}{\cm},  R_i = \qty{10}{\cm},  R_a = \qty{15}{\cm}   \right) 
+    = \qty{7853.982}{\cm \cubed} $\\
+    Die Partiellen Ableitungen von V berechnen sich zu:\\
+    \begin{align*}
+        &\partial_h V = \pi \cdot \left(  {R_a}^2 - {R_i}^2  \right) \quad \quad
+        &&\partial_h V   \left( h = \qty{20}{\cm},  R_i = \qty{10}{\cm},  R_a = \qty{15}{\cm}   \right) 
+        = \qty{392.699}{\cm \squared}\\
+        &\partial_{R_a} V = 2 \cdot \pi \cdot h \cdot R_a  \quad \quad
+        &&\partial_{R_a} V   \left( h = \qty{20}{\cm},  R_i = \qty{10}{\cm},  R_a = \qty{15}{\cm}   \right) 
+        = \qty{1884.96}{\cm \squared}\\
+        &\partial_{R_i} V = -2 \cdot \pi \cdot h \cdot R_i  \quad \quad
+        &&\partial_{R_i} V   \left( h = \qty{20}{\cm},  R_i = \qty{10}{\cm},  R_a = \qty{15}{\cm}   \right) 
+        = \qty{1256.63}{\cm \squared}
+    \end{align*}
+    Die Werte nun in die Gauß Fehlerfortpflanzung einseten ergibt:\\
+    $ \increment V
+    =\qty{2299.218}{\cm \cubed}$
+
+    Also besitzt der Hohlzylinder ein Volumen von \\
+    $\qty{7853.98(2299.218)}{\cm \cubed}$
+
+    \subsection*{Aufgabe 4}
+    Aufgabenstellung: Ein Projektil mit der Masse $ m = \qty{5.0(0.1)}{\gram}$ fliegt
+    mit einer Geschwindigkeit $ v = \qty{200(10)}{\meter \per \sec}$. Welche Strecke hat es nach der Zeit 
+    $ t = \qty{6}{\sec}$ zurückgelegt? Wie groß ist seine kinetische Energie?\\
+    \begin{align*}
+        s &= vt &  E_{\text{kin}} &= \frac{1}{2}mv^2 \\
+        \intertext{Einsetzen der Werte ergibt}
+        s &= \qty{1200}{\meter} & E_{\text{kin}} &= \qty{100}{\joule}
+    \end{align*}
+\end{document}
