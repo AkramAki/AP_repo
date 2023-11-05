@@ -1,0 +1,67 @@
+%lualatex --output-directory=build TikZAufbau.tex    das ausführen aus AP_repo/v308
+
+\documentclass[tikz]{standalone}
+\usetikzlibrary{decorations.pathmorphing,patterns}
+
+\begin{document}
+
+\begin{tikzpicture}
+\definecolor{lightgray}{rgb}{0.83,0.83,0.83}
+\definecolor{darkgray}{rgb}{0.33,0.33,0.33}
+%\definecolor{myorange}{rgb}{255,184,77}
+\definecolor{myorange}{rgb}{1, 0.7215686274509804, 0.30196078431372547}
+
+%Zeichnen der Spule  gut is aspect = 0.3, segment length = 3.3mm, amplitude = 3mm
+\draw[decoration={aspect=0.4, segment length=1.3mm, amplitude=3mm,coil},decorate,opacity=0.9] (1,1) -- (3,1);
+%Zeichnen der Kabel an der Spule
+\fill[blue] (1,1) -- (0.92,0.92) -- (0.92,0.78) -- (1,0.78) -- cycle;
+\draw[blue] (1,1) -- (1,0.5);
+\fill[red] (3,1) -- (3.08,0.92) -- (3.08,0.78) -- (3,0.78) -- cycle;
+\draw[red] (3,1) -- (3,0.5);
+%Hier vlt noch die Kabel an eine Spannungsquelle anschließen
+
+%Zeichnen der Halterung
+\fill[gray] (3.7,1.05) -- (6,1.05) -- (6,0.95) -- (3.7,0.95) -- cycle;
+\fill[lightgray] (5.7,0.95) -- (5.7,1.05) -- (5.8,1.05) -- (5.8,0.95) -- (5.77,0.85) -- (5.73,0.85) -- cycle;
+\fill[gray] (5.73,0.85) -- (5.77,0.85) -- (5.77,0) -- (5.73,0) -- cycle;
+\fill[darkgray] (5.62,0) -- (5.88,0) -- (5.88,-0.1) -- (5.62,-0.1) -- cycle;
+
+%Zeichnen des Lineals
+%Zeichnen des Lineal hintergrundes
+\fill[myorange] (0.5,-0.1) -- (0.5,-0.23) -- (6,-0.23) -- (6,-0.1) -- cycle;
+%Zeichnen der kleinen Striche 
+    % We want to draw from 0.5 to 6 if we have a distance of x between every line then our 
+    %line count is 5.5/x and round that up to a number divisible by 5
+    \def\x{0.025}; %this is our space between lines
+    \foreach \i in {1,2,...,220} % chose x = 0.025  => line count = 110 no rounding needed
+    \draw [color=black](0.5 + \x * \i,-0.11) -- (0.5 + \x * \i,-0.14);
+%Zeichnen der mittel langen Striche 
+    \foreach \i in {0,5,...,220}
+    \draw [color=black](0.5 + \x * \i,-0.11) -- (0.5 + \x * \i,-0.17);
+%Zeichnen der langen Striche
+    \foreach \i in {0,10,...,220}
+    \draw [color=black](0.5 + \x * \i,-0.11) -- (0.5 + \x * \i,-0.21);
+%\fill
+\end{tikzpicture}
+\end{document}
+  
+
+
+
+%    \newcommand{\drawpointshape}[2]{
+%        \pgfmathtruncatemacro{\i}{0} % Initialize variable to 0
+%        \foreach \point in #2 {
+%            \pgfmathtruncatemacro{\i}{\i + 1};
+%            \coordinate (P\i) at (\point);
+%        }
+%        \draw[#1] (P1) \foreach \k in {2,...,\i} { -- (P\k) } -- cycle;
+%    }
+%
+%    \newcommand{\fillpointshape}[2]{
+%        \pgfmathtruncatemacro{\i}{0} % Initialize variable to 0
+%        \foreach \point in #2 {
+%            \pgfmathtruncatemacro{\i}{\i + 1};
+%            \coordinate (P\i) at (\point);
+%        }
+%        \fill[#1] (P1) \foreach \k in {2,...,\i} { -- (P\k) } -- cycle;
+%    } 
