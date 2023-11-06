@@ -2,7 +2,7 @@
 \label{sec:Theorie}
 Die Maxwellgleichungen beschrieben die elektromagnetischen Phänomen der Natur. Aus ihnen geht hervor, dass
 bewegte Ladungsträger Magnetfelder erzeugen, welche durch ein Vektorfeld $\v{B}$ beschrieben werden können.
-Physikalisch setz sich $\v{B}$ zusammen aus
+Physikalisch setzt sich $\v{B}$ zusammen aus
 
 \begin{equation}
     \v{B} = \mu_0 (\v{H} + \v{M}) = \mu_0 \mu_r \v{H}
@@ -11,16 +11,16 @@ Physikalisch setz sich $\v{B}$ zusammen aus
 
 \subsection{Magnetfelder verschiedener Spulenanordnungen}
 
-Das $\v{H}$-Feld aus Gleichung \eqref{eqn:bfeld}, auch magnetische Erregung gennant, entspricht dem Anteil des $\v{B}$-Feldes,
+Das $\v{H}$-Feld aus Gleichung \eqref{eqn:bfeld}, auch magnetische Erregung genannt, entspricht dem Anteil des $\v{B}$-Feldes,
 welcher durch elektrische Ströme erzeugt wird. Dieses Feld ergibt sich aus dem Biot-Savart Gesetz
 
 \begin{equation}
-    \v{B}(\v{r}) = \frac{\mu_0 I}{4\pi} \oint_\Gamma \frac{\dif{\v{l}} \times (\v{r}-\v{r^{'}})}{\abs{\v{r}-\v{r^{'}}}^3} 
+    \v{B}(\v{r}) = \frac{\mu_0 I}{4\pi} \oint_\Gamma \frac{\dif{\v{l}} \times (\v{r}-\v{r\prime})}{\abs{\v{r}-\v{r\prime}}^3} 
 \end{equation}
 
 Wobei $\Gamma$ eine geschlossene Leiterschleife ist, die von dem Strom $I$ durchflossen wird. \\
 Mithilfe dieses Gesetzes ergibt sich unter anderem das Magnetfeld eines stromdurchflossenen Leiterringes mit $n$ 
-Windungen entlang seiner Mittelpunktsachse
+Windungen entlang seiner Mittelpunktachse
 
 \begin{equation}
     \v{B}(x) = \frac{\mu_0 I}{2} \, \frac{R^2}{{(R^2+x^2)}^{3/2}} \, \v{e_x}
@@ -38,7 +38,7 @@ Windungen entlang seiner Mittelpunktsachse
 
 Ein Spulenpaar, welches aus zwei wie in \ref{fig:fig1} 
 dargestellten Spulen besteht wird Helmholtz-Spulenpaar genannt. Dabei sind die Spulen so angeordnet, dass die Spulenachsen 
-aufeinanderfallen und der Abstand der Mittelpunkte genau $R$ beträgt. Beide Spulen durchströmt gleichsinnig ein Strom $I$.
+aufeinander liegen und der Abstand der Mittelpunkte genau $R$ beträgt. Beide Spulen durchströmt gleichsinnig ein Strom $I$.
 Das dabei entstehende Magnetfeld lässt sich durch Superposition zweier $\v{B}$-Felder wie in \eqref{eqn:leiter} bestimmen
 
 \begin{equation}
@@ -56,37 +56,73 @@ Folglich kann das Feld um $x=0$ als homogen genähert werden.
 
 \subsubsection{Solenoid- und Toroidspule}
 
-Das Magnetfeld einer langestreckten $(l >> R)$ Zylinderspule (Solenoid) ist innerhalb der Spule näherungsweise homogen und verläuft entlang der Spulenachse.
-Es kann mithilfe des Amperschen Durflutungsgesetz hergeleitet werden und ergibt für eine Spule mit $n$ Windungen, Länge $l$ und Spulenstrom $I$
+Das Magnetfeld einer langgestreckten $(l >> R)$ Zylinderspule (Solenoid) ist innerhalb der Spule näherungsweise homogen und verläuft entlang der Spulenachse.
+Es kann mithilfe des Ampèreschen Durchflutungsgesetzes hergeleitet werden und ergibt für eine Spule mit $n$ Windungen, Länge $l$ und Spulenstrom $I$
 
 \begin{equation}
     \v{B} = \mu_r \, \mu_0 \, \frac{n}{l} \, I    
 \end{equation}
 
 Außerhalb der Zylinderspule kommt es zu Inhomogenitäten, sogenannten Streufeldern. Diese können durch biegen des Solenoid zu einem Ring
-eliminiert werden. Die dabei entstandene Toroidspule mit Radius $r_T = l/ (2\pi)$ besitz in Analogie zur Zylinderspule das Feld
+eliminiert werden. Die dabei entstandene Toroidspule mit Radius $r_T = l/ (2\pi)$ besitzt in Analogie zur Zylinderspule das Feld
 
 \begin{equation}
     \v{B} = \mu_r \, \mu_0 \, \frac{n}{2 \pi r_T} \, I 
 \end{equation}
 
 
-\subsection{Charakteresierung magnetischer Stoffe}
+\subsection{Charakterisierung magnetischer Stoffe}
 
-In Gleichung \eqref{eqn:bfeld} bescheibt $\v{M}$, auch Magnetisierung gennant, diejenigen Magnetfelder, deren Ursprung
-magnetisiertes Matrial ist. Dabei können Matrialien bezüglich ihrer Magnetisierungseigenschaften charakterisiert werden.
+In Gleichung \eqref{eqn:bfeld} beschreibt $\v{M}$, auch Magnetisierung genannt, diejenigen Magnetfelder, deren Ursprung
+magnetisiertes Material ist. Dabei können Materialien bezüglich ihrer Magnetisierungseigenschaften charakterisiert werden.
 
 \subsubsection{Dia- und Paramagnetische Stoffe}
 
-Diamagnetisches Matrial besteht aus Atomen ohne permanentes magnetisches Dipolmoment. Ein anliegendes $\v{H}$-Feld induziert im Matial ein magnetisches
-Dipolmoment, welches dem ursprüglich anligendem $\v{H}$-Feld entgegenwirkt. Es gilt für die Permiabilitätszahl $0 < \mu_r < 1$.
+Diamagnetisches Material besteht aus Atomen ohne permanentes magnetisches Dipolmoment. Ein anliegendes $\v{H}$-Feld induziert im Material ein magnetisches
+Dipolmoment, welches dem ursprünglich anliegendem $\v{H}$-Feld entgegenwirkt. Für die Permeabilitätszahl gilt $0 < \mu_r < 1$.
 
-Paramagnetisches Matrial hingegen besteht aus Atomen mit permanentem Dipolmoment. Ein anliegendes $\v{H}$-Feld richtet die durch thermische Bewegung 
-statistisch verteilten Dipolmomente aus und verstärkt somit das anliegende Feld. Es gilt für die Permiabilitätszahl $\mu_r > 1$.
+Paramagnetisches Material hingegen besteht aus Atomen mit permanentem Dipolmoment. Ein anliegendes $\v{H}$-Feld richtet die durch thermische Bewegung 
+statistisch verteilten Dipolmomente gleich und verstärkt somit das anliegende Feld. Für die Permeabilitätszahl gilt $\mu_r > 1$.
 
 \subsubsection{Ferromagnetismus}
 
-Der Ferromagnetismus ist ein änliches Phänomen wie der Paramagnetismus. Ferromagnetisches Matrial besitzt ebenfalls ein permanentes magnetisches
-Dipolmoment, jedoch ist dieses auch im unmagnetisiertem Zustand in sogenannten Weiß'schen Bezirken ausgerichtet. Die Ausrichtung der Weiß'schen Berzirke
-ist
+Ferromagnetisches Material besteht, wie paramagnetisches Material, aus Atomen mit permanentem Dipolmoment. Die Dipolmomente der Atome sind dabei auch im
+unmagnetisierten Zustand, aufgrund von parallel ausgerichteten Spinmomenten, in sogenannten Weiß'schen Bezirken gleichgerichtet. Aufgrund von thermischer Bewegung ist 
+die Ausrichtung der Weiß'schen Bezirke statistisch verteilt. Ein anliegendes $\v{H}$-Feld richtet die Weiß'schen Bezirke aus und verstärkt das anliegende 
+Feld. Für die Permeabilitäszahl gilt $\mu_r >> 1$. Bei einem Ferromagneten liegt aufgrund der sehr großen Permeabilitäszahl $\mu_r$ keine lineare Magnetisierung mehr 
+vor. Der Magnetisierungsvorgang kann durch die Hysteresekurve beschrieben werden
+
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.5 \textwidth]{content/figures/fig2_theorie.png}
+    \caption{Die Hysteresekurve. \cite{Versuchsanleitung}}
+    \label{fig:fig2_theorie}
+\end{figure}
+
+\begin{description}
+    \item[(1)]  (Neukurve) Eine unmagnetisierte ferromagnetische Probe $\left(M = 0\right)$ wird durch ein externes $H$-Feld magnetisiert. Mit steigender
+                magnetischer Erregung steigt die Magnetisierung der Probe an, bis sie ihren Sättigungswert $M_S = B_S/\mu_0$ erreicht. In diesem Zustand
+                sind die Weiß'schen Bezirke vollständig entlang des $H$-Feldes ausgerichtet.
+
+    \item[(2)]  Wird nun das $H$-Feld verringert, so sinkt die Magnetisierung des Materials. Die Weiß'schen Bezirke verteilen sich wieder statistisch, jedoch 
+                bleibt für $H = 0$ eine Restmagnetisierung $M_r = B_r/\mu_0$, die sogenannte Remanenz, übrig. Ein magnetisches Gegenfeld der Stärke $H_c$ kann 
+                die Probe wieder entmagnetisieren. Weiteres Erhöhen des Gegenfeldes magnetisiert die Probe nun in entgegengesetzte Richtung bis zum 
+                Sättigungswert $-M_S$.
+
+    \item[(3)]  Wird nun das $H$-Feld wieder erhöht, so ergibt sich eine zum Ursprung symmetrische Kurve. Der Flächeninhalt der Hysteresekurve unterscheidet sich
+                je nach Material. Man unterscheidet hier zwischen weich- und hartmagnetischen Stoffen.
+\end{description}
+ 
+Die Gleichung
+
+\begin{equation}
+    \v{B} = \mu_0 \mu_r \v{H}
+\end{equation}
+
+gilt für ferromagnetische Stoffe aufgrund der nicht-Linearität der Magnetisierung nicht. Die Gleichung kann jedoch durch Einführen einer differentiellen Permeabilitäszahl 
+gerettet werden. Sie ist eine Funktion von $H$ und wird als Steigung der Hysteresekurve definiert
+
+\begin{equation}
+    \mu_{\text{diff}} = \frac{\dif{B}}{\dif{H}}
+\end{equation}
  
