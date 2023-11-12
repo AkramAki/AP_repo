@@ -1,2 +1,53 @@
 \section{Auswertung}
 \label{sec:Auswertung}
+
+%table Hysteresekurve
+\begin{table}
+    \centering
+    \caption{Messwerte der Hystersekurve.}
+    \label{tab:Hysterese}
+    \sisetup{table-format = 3.1} 
+    \begin{tblr}{
+        colspec = {S S S S},
+        row{1} = {guard},
+        row{2} = {guard, mode = math},
+    }
+        \toprule 
+        \SetCell{c = 2}{c} Gemessene Werte& & \SetCell{c = 2}{c} Errechnete Werte &\\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
+
+
+        
+        I \mathbin{/} \unit{\Ampere}
+        \midrule
+        %
+        % data here
+        %
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+%table Helmholtz
+\begin{table}
+    \centering
+    \caption{Messwerte der magnetischen Flussdichte verschiedener Helmholtz-Spulenpaare.}
+    \label{tab:Helmholtz}
+    \sisetup{table-format = 3.1} 
+    \begin{tblr}{
+        colspec = {S S S S S S S S S},
+        row{1} = {guard, mode = math},
+        row{2} = {guard, mode = math},
+    }
+        \toprule 
+        \SetCell[c=3]{c} d = \qty{!!}{\milli\meter} & & & \SetCell[c=3]{c} d = \qty{!!}{\milli\meter} & & & \SetCell[c=3]{c} d = \qty{!!}{\milli\meter} & & \\
+        \cmidrule[lr]{1-3} \cmidrule[lr]{4-6} \cmidrule[lr]{7-9}
+        x \mathbin{/} \unit{\milli\meter} & y \mathbin{/} \unit{\milli\meter} & B \mathbin{/} \unit{\milli\tesla} &
+        x \mathbin{/} \unit{\milli\meter} & y \mathbin{/} \unit{\milli\meter} & B \mathbin{/} \unit{\milli\tesla} &
+        x \mathbin{/} \unit{\milli\meter} & y \mathbin{/} \unit{\milli\meter} & B \mathbin{/} \unit{\milli\tesla} \\
+        \midrule
+        %
+        % data here
+        %
+        \bottomrule
+    \end{tblr}
+\end{table}
