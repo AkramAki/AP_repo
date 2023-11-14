@@ -8,7 +8,13 @@ build/plot.pdf: plot.py ../matplotlibrc ../header-matplotlib.tex | build
 	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python plot.py
 
 # hier weitere Abhängigkeiten für build/v308.pdf deklarieren:
-build/v308.pdf: build/plot.pdf
+build/v308.pdf: build/plot.pdf build/helmholtz1.pdf
+
+build/helmholtz1.pdf: helmholtz.py ../matplotlibrc ../header-matplotlib.tex | build
+	# so that matplotlib can find the tex header when running
+	# LaTeX in the tmp directory
+	# and set the matplotlibrc
+	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python helmholtz.py
 
 build/v308.pdf: FORCE | build
 	# to find header and bib files in the main directory
