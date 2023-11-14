@@ -1,0 +1,4 @@
+# d     n           l       I
+# mm    Windungen   mm      A
+41      300         160     1
+41      100         55      1
