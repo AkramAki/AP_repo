@@ -1,5 +1,22 @@
 \section{Auswertung}
 \label{sec:Auswertung}
+% template
+%\begin{table}
+%    \centering
+%    \caption{.}
+%    \label{}
+%    \sisetup{table-format = 3.0} 
+%    \begin{tblr}{
+%        colspec = {S S S},
+%        row{1} = {guard, mode = math}
+%    }
+%        \toprule 
+%        x \mathbin{/} \unit{\milli\meter} \\
+%        \midrule
+%        %data here
+%        \bottomrule
+%    \end{tblr}
+%\end{table}
 
 %table Hysteresekurve
 \begin{table}
@@ -21,6 +38,34 @@
         \bottomrule
     \end{tblr}
 \end{table}
+
+\subsection{Helmholtz - Spulenpaare}
+
+Die $x$-Skala entspricht dem Abstand der Hall-Sonde zum Spulennmittepunkt der in Abbildung %Durchführung
+linken Spule. Im Plot der Messwerte wird $B$ gegen die Größe $y$ aufgetragen. Dabei ist 
+\begin{equation*}
+    y = x - \frac{d}{2}
+\end{equation*}
+$d$ entspricht dem Abstand des Spulenpaars.
+
+\begin{table}
+    \centering
+    \caption{Spulenparamter.}
+    \sisetup{table-format = 3.0} 
+    \begin{tblr}{
+        colspec = {S S S},
+        row{1} = {guard}
+    }
+        \toprule 
+        Windungszahl $n$ je Spule & Spulenradius $R$ & Strom I \\
+        \midrule
+        100 & \qty{62.5}{\milli\meter} & \qty{2}{\ampere} \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Es werden im Folgendem die Daten aus \autoref{tab:Helmholtz} 
+mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen.
 
 %table Helmholtz
 \begin{table}
