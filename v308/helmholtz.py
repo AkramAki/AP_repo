@@ -12,8 +12,9 @@ R = d1 / 2 * 1e-3
 
 # theory function
 def B(x, d):
-    return n * (
-        ((const.mu_0 * I * R**2) / 2)
+    return (
+        n
+        * ((const.mu_0 * I * R**2) / 2)
         * (
             1 / np.sqrt((R**2 + (x - d / 2) ** 2)) ** 3
             + 1 / np.sqrt((R**2 + (x + d / 2) ** 2)) ** 3
