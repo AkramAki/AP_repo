@@ -18,27 +18,68 @@
 %    \end{tblr}
 %\end{table}
 
-%table Hysteresekurve
+%%%%%%              table Hysteresekurve            %%%%%%
+\subsection{Hysteresekurve}
+Gemessen wurde die Magnetfeldstärke $\vec{B}$ in $\unit{\milli\tesla}$ während ein Strom $I$ in $\unit{\ampere}$
+angelegt wurde. Das in der Tabelle stehende $\v{H}$-Feld ist der theoretische Wert ,den eine luftgefüllte Toroid Spule hat.
+\begin{equation*}
+    \abs{\v{H}} = \frac{n}{2 \pi r_{\text{T}}} I \\
+\end{equation*}
+Die Hysteresekurve trägt den Betrag von $\v{H}$ gegen den Betrag von $\v{B}$ auf,
+wobei $\v{H}$ mit dem zum $\v{B}$ gehörenden $I$ Wert berechnet wird. 
+
 \begin{table}
     \centering
     \caption{Messwerte der Hystersekurve.}
     \label{tab:Hysterese}
-    \sisetup{table-format = 1.0} 
+    \sisetup{table-format = 1.1} 
     \begin{tblr}{
-        colspec = {S S S},
+        colspec = {S S[table-format = 3.0] S[table-format = 3.2] S
+                   S S[table-format = 3.0] S[table-format = 3.2]},
         row{1} = {guard},
-        row{2} = {guard, mode = math},
+        row{2} = {guard, mode = math}
     }
         \toprule 
-        \SetCell{c=2}{c} Gemessene Werte & & \SetCell{c=1}{c} Errechnete Werte \\
-        \cmidrule[lr]{1-2} \cmidrule[lr]{3}
+        \SetCell[c=2]{c} Messwerte & & \SetCell{c} $\v{H}$-Feld & &
+        \SetCell[c=2]{c} Messwerte & & \SetCell{c} $\v{H}$-Feld \\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3} \cmidrule[lr]{5-6} \cmidrule[lr]{7}
+        I \mathbin{/} \unit{\ampere} & B \mathbin{/} \unit{\milli\tesla} & H \mathbin{/} \unit{\milli\tesla} & &
         I \mathbin{/} \unit{\ampere} & B \mathbin{/} \unit{\milli\tesla} & H \mathbin{/} \unit{\milli\tesla}\\
-        \midrule
-        0 & 1 & 8 \\
+        \midrule 
+         0    &   0    &     0.0   &    &  -6    &  -569  &  -420.88 \\  
+         1    &   97   &    70.15  &    &  -7    &  -607  &  -491.02 \\
+         2    &   267  &   140.29  &    &  -8    &  -639  &  -561.17 \\
+         3    &   395  &   210.43  &    &  -9    &  -666  &  -631.31 \\
+         4    &   483  &   280.58  &    &  -9.4  &  -677  &  -659.37 \\
+         5    &   541  &   350.73  &    &  -9    &  -671  &  -631.31 \\
+         6    &   587  &   420.88  &    &  -8    &  -653  &  -561.17 \\
+         7    &   625  &   491.02  &    &  -7    &  -633  &  -491.02 \\
+         8    &   657  &   561.17  &    &  -6    &  -609  &  -420.88 \\
+         9    &   684  &   631.31  &    &  -5    &  -582  &  -350.73 \\
+         9.4  &   694  &   659.37  &    &  -4    &  -546  &  -280.58 \\
+         9    &   688  &   631.31  &    &  -3    &  -504  &  -210.44 \\
+         8    &   669  &   561.17  &    &  -2    &  -443  &  -140.29 \\
+         7    &   650  &   491.02  &    &  -1    &  -324  &   -70.15 \\
+         6    &   627  &   420.88  &    &   0    &  -112  &     0.0  \\
+         5    &   600  &   350.73  &    &   0.5  &   0    &    35.07 \\
+         4    &   564  &   280.58  &    &   1    &   93   &    70.15 \\
+         3    &   521  &   210.44  &    &   2    &   264  &   140.29 \\
+         2    &   460  &   140.29  &    &   3    &   393  &   210.43 \\
+         1    &   345  &    70.15  &    &   4    &   479  &   280.58 \\
+         0    &   129  &     0.0   &    &   5    &   537  &   350.73 \\   
+        -1    &  -82   &   -70.15  &    &   6    &   582  &   420.88 \\
+        -2    &  -248  &  -140.29  &    &   7    &   620  &   491.02 \\
+        -3    &  -380  &  -210.44  &    &   8    &   651  &   561.17 \\
+        -4    &  -466  &  -280.58  &    &   9    &   680  &   631.31 \\
+        -5    &  -524  &  -350.73  &    &   9.4  &   690  &   659.37 \\
         \bottomrule
     \end{tblr}
 \end{table}
+%%%%%%              Ende table Hysteresekurve            %%%%%%
 
+
+
+%%%%%%              Helmholtz - Spulenpaare            %%%%%%
 \subsection{Helmholtz - Spulenpaare}
 
 Die $x$-Skala entspricht dem Abstand der Hall-Sonde zum Spulennmittepunkt der in Abbildung %Durchführung
@@ -76,7 +117,7 @@ mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen.
     \begin{tblr}{
         colspec = {S S[table-format = 1.3] S S[table-format = 1.3] S S[table-format = 1.3] },
         row{1} = {guard, mode = math},
-        row{2} = {guard, mode = math},
+        row{2} = {guard, mode = math}
     }
         \toprule 
         \SetCell[c=2]{c} d = \qty{125}{\milli\meter} & &  \SetCell[c=2]{c} d = \qty{90}{\milli\meter} & &  \SetCell[c=2]{c} d = \qty{160}{\milli\meter} &  \\
@@ -119,3 +160,4 @@ mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen.
         \bottomrule
     \end{tblr}
 \end{table}
+%%%%%%              Ende table Helmholtz - Spulenpaare            %%%%%%
