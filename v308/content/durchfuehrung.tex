@@ -5,17 +5,64 @@ werden logitudinale und transversale Hall-Sonden verwendet. Mithilfe einer Hall-
 von Magnetfeldern bestimmt werden. Der zugrundeliegende Effekt, der Hall-Effekt, wurde 1879 von 
 Edwin Hall entdeckt. Longitudinale Sonden messen die Magnetfeldstärke entlang des Steuerstroms, während eine
 transversale senkrecht zum Steuerstrom misst.
-\subsection{Magnetfeld von Zylinderspulen}
-Zunächst wird eine lange Spule an ein Netzgerät geschlossen und die Hall-Sonde mit einer Haltevorrichtung,wie
-in Abbildung \ref{fig:fig1_Durchfuehrung}  mittig vor die Spule positioniert
 
+\subsection{Magnetfeld von Zylinderspulen}
+Zunächst wird eine lange Spule an ein ausgeschaltetes Netzgerät geschlossen und die Hall-Sonde mit einer 
+Haltevorrichtung, wie in Abbildung \ref{fig:fig1_Durchfuehrung} 
+$40 \unit{\milli\meter}$ mittig vor die Spule positioniert. Die Positionen der Hallsonde und der Spule sind durch ein befestigtes 
+Lineal immer bekannt. Der Strom wird auf $1 \unit{\ampere}$ gesetzt und die Hallsonde eingeschaltet. 
+Sobald alles vorbereitet ist notiert man sich den Startpunkt als $x = 0$, notiert das gemessene $\vec{B}$-Feld
+und schiebt die Spule $10 \unit{\milli\meter}$ vorsichtig und gerade in Richtung der Hall-Sonde. Dabei wird 
+darauf geachtet die Hall-Sonde mittig zu halten, da wir entlang der Spulen-Achse messen wollen. Sobald die 
+Spule die Haltevorrichtung erreicht wird der letzte Datenpunkt aufgenommen.
+
+Das Messverfahren für die kurze Spule unterscheidet sich vom Aufbau und Prinzip nicht von der langen Spule. 
+Es wird lediglich die lange Spule mit der kurzen ausgetauscht und alles wiederholt.
 \begin{figure}
     \centering
-    \includegraphics[width = 0.7 \textwidth]{content/figures/TikZAufbau.pdf}
+    %\includegraphics[width = 0.7 \textwidth]{content/figures/TikZAufbau.pdf}
+    \includegraphics[width = 0.7 \textwidth]{content/figures/Zylinderspulen.jpg}
     \caption{Versuchsaufbau Magnetfeld von Spulen.}
     \label{fig:fig1_Durchfuehrung}
 \end{figure}
 
 \subsection{Magnetfeld eines Spulenpaares}
+Die Spulen die wir Untersuchen sind an einer Halterung befestigt welche es ermöglicht die linke Spule
+(siehe Abbildung\ref{fig:fig2_Durchfuehrung} )
+frei auf einer unteren Schiene zu verschieben wohingegen die rechte Spule fixiert ist. Die Spule rechts
+befindet sich an einem befestigten Lineal an $x = 0$ wobei die Mitte der rechten Spule als Position genommen
+wird. Über den beiden Spulen befindet sich ein Balken mit einem langen Schlitz, welcher es uns ermöglicht
+mit der transversalen Hall-Sonde, die man mit einer Daumenschraube an fast jeder Position entlang der Achse 
+des Spulenpaares befestigen kann,zu messen. Der Balken oben besitzt ein eigenes Lineal mit dem man die Position der Hallsonde 
+relativ zur ersten Spule bestimmt. Die Spulen werden zu begin an eine ausgeschaltete Stromquelle angeschlossen 
+und werden auf den Abstand $d$ verschoben. Die Hall-Sonde wird so nah wie möglich an die 
+rechte Spule verschoben und eingeschaltet. Der Strom wird eingeschaltet und der erste Messerwert aufgenommen. 
+Die Hall-Sonde für jede Messung um $\increment x_1$ nach links verschoben bis man die andere Spule 
+erreicht. Erreicht man die linke Spule wird die Hall-Sonden auf der anderen Seite der linken Spule befestigt
+worauf hin man 10 bis 12 weitere Messpunkte aufnimmt um Randeffekte zu analysieren. Die Messpunkte außerhalb
+der Spulen werden mit einem Abstand von $\increment x_2$ gemessen.
+Dieser Versuch wird 3 mal wiederholt. \\
+\begin{align*}
+    \text{Wiederholung 1 wird mit } d &= 125 \unit{\milli\meter}, \, \increment x_1 &= 5 \unit{\milli\meter} 
+    \, \text{und } \increment x_2 &= 10 \unit{\milli\meter} \text{ ausgeführt.} \\
+    \text{Wiederholung 2 wird mit } d &= 90 \unit{\milli\meter}, \, \text{ }\increment x_1 &= 5 \unit{\milli\meter} 
+    \, \text{und } \increment x_2 &= 10 \unit{\milli\meter} \text{ ausgeführt.} \\
+    \text{Wiederholung 3 wird mit } d &= 160 \unit{\milli\meter}, \, \increment x_1 &= 10 \unit{\milli\meter} 
+    \, \text{und } \increment x_2 &= 10 \unit{\milli\meter} \text{ ausgeführt.} 
+\end{align*}
+
+%Wiederholung 1 wird mit $d = 125 \unit{\milli\meter}$, $\increment x_1 = 5 \unit{\milli\meter}$ und 
+%$\increment x_2 = 10 \unit{\milli\meter}$ aus geführt. \\
+%Wiederholung 2 wird mit $d = 90 \unit{\milli\meter}$, $\increment x_1 = 5 \unit{\milli\meter}$ und 
+%$\increment x_2 = 10 \unit{\milli\meter}$ aus geführt. \\
+%Wiederholung 3 wird mit $d = 160 \unit{\milli\meter}$, $\increment x_1 = 10 \unit{\milli\meter}$ und 
+%$\increment x_2 = 10 \unit{\milli\meter}$ aus geführt.
+
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.7 \textwidth]{content/figures/Helmholtz.jpg}
+    \caption{Versuchsaufbau Magnetfeld eines Spulenpaares.}
+    \label{fig:fig2_Durchfuehrung}
+\end{figure}
 
 \subsection{Hysteresekurve}

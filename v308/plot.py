@@ -173,6 +173,7 @@ order = [2, 0, 1]
 
 ax.legend()
 fig.savefig("build/Hysterese.pdf")
+#######             Ende Hysterese Kurve              ######
 
 l_1 = unp.ufloat(l1, 0.05)
 I_ = unp.ufloat(I, 0.1)
