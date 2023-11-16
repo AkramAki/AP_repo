@@ -1,14 +1,14 @@
 all: build/v308.pdf
 
 # hier Python-Skripte:
-build/plot.pdf: plot.py ../matplotlibrc ../header-matplotlib.tex | build
+build/Hysterese.pdf: plot.py ../matplotlibrc ../header-matplotlib.tex | build
 	# so that matplotlib can find the tex header when running
 	# LaTeX in the tmp directory
 	# and set the matplotlibrc
 	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python plot.py
 
 # hier weitere Abhängigkeiten für build/v308.pdf deklarieren:
-build/v308.pdf: build/plot.pdf build/helmholtz1.pdf
+build/v308.pdf: build/Hysterese.pdf build/helmholtz1.pdf
 
 build/helmholtz1.pdf: helmholtz.py ../matplotlibrc ../header-matplotlib.tex | build
 	# so that matplotlib can find the tex header when running
