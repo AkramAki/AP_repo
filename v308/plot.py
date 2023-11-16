@@ -46,6 +46,11 @@ ax.set(
     xlabel=r"$x \mathbin{/} \unit{\milli\meter}$",
     ylabel=r"$B \mathbin{/} \unit{\milli\tesla}$",
 )
+#Add Koordinate Systeme
+ax.grid()
+ax.axhline(0, color='black',linewidth=0.5)
+ax.axvline(0, color='black',linewidth=0.5)
+
 ax.legend()
 fig.savefig("build/spuleLang.pdf")
 #######             Ende Plot Spule Lang             ######
@@ -75,6 +80,11 @@ ax.set(
     xlabel=r"$x \mathbin{/} \unit{\milli\meter}$",
     ylabel=r"$B \mathbin{/} \unit{\milli\tesla}$",
 )
+#Add Koordinate Systeme
+ax.grid()
+ax.axhline(0, color='black',linewidth=0.5)
+ax.axvline(0, color='black',linewidth=0.5)
+
 ax.legend()
 fig.savefig("build/spuleKurz.pdf")
 #######             Ende Plot Spule kurz             ######
