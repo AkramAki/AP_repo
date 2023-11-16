@@ -1,10 +1,11 @@
 \section{Auswertung}
 \label{sec:Auswertung}
-% template
+% templates
+
 %\begin{table}
 %    \centering
 %    \caption{.}
-%    \label{}
+%    \label{tab:}
 %    \sisetup{table-format = 3.0} 
 %    \begin{tblr}{
 %        colspec = {S S S},
@@ -17,6 +18,13 @@
 %        \bottomrule
 %    \end{tblr}
 %\end{table}
+
+%\begin{figure}
+%    \centering
+%    \includegraphics{}
+%    \caption{.}
+%    \label{fig:}
+%\end{figure}
 
 %%%%%%              table Hysteresekurve            %%%%%%
 \subsection{Hysteresekurve}
@@ -83,11 +91,14 @@ wobei $\v{H}$ mit dem zum $\v{B}$ gehörenden $I$ Wert berechnet wird.
 \subsection{Helmholtz - Spulenpaare}
 
 Die $x$-Skala entspricht dem Abstand der Hall-Sonde zum Spulennmittepunkt der in Abbildung %Durchführung
-linken Spule. Im Plot der Messwerte wird $B$ gegen die Größe $y$ aufgetragen. Dabei ist 
+linken Spule. In Abbildung \ref{fig:helmholtz125},
+\ref{fig:helmholtz90}~und
+\ref{fig:helmholtz160}
+wird $B$ gegen die Größe $y$ aufgetragen. Dabei ist 
 \begin{equation*}
     y = x - \frac{d}{2}
 \end{equation*}
-$d$ entspricht dem Abstand des Spulenpaars.
+wobei $d$ dem Abstand des Spulenpaars entspricht.
 
 \begin{table}
     \centering
@@ -106,7 +117,8 @@ $d$ entspricht dem Abstand des Spulenpaars.
 \end{table}
 
 Es werden im Folgendem die Daten aus \autoref{tab:Helmholtz} 
-mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen.
+mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen. Aufgrund des Versuchsaufbaus konnten
+innerhalb der rechten Spule keine Messwerte aufgenommen werden.
 
 %table Helmholtz
 \begin{table}
@@ -161,3 +173,26 @@ mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen.
     \end{tblr}
 \end{table}
 %%%%%%              Ende table Helmholtz - Spulenpaare            %%%%%%
+
+% figures Helmholtz
+\begin{figure}
+    \centering
+    \includegraphics{build/helmholtz3.pdf}
+    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{160}{\milli\meter}$.}
+    \label{fig:helmholtz160}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics{build/helmholtz1.pdf}
+    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{125}{\milli\meter}$.}
+    \label{fig:helmholtz125}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics{build/helmholtz2.pdf}
+    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{90}{\milli\meter}$.}
+    \label{fig:helmholtz90}
+\end{figure}
