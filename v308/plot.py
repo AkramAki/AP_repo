@@ -105,7 +105,12 @@ _I, B = np.genfromtxt(Hysterese, unpack=True)
 # measured I not our measured B
 H = (
     B_Toroid(_I, 595, 13.5 * 1e2) / const.mu_0 * 1e3
-)  ###The parameters are know from our experiment
+)  ###The parameters are know from our experiment n = 595 , r = 13.5cm and _I was measured
+
+#We known that mu_0 * M = B_measured - mu_0 * H_toroid     and define M_mu0 as mu_0 * M
+M_mu0 = (
+    B - const.mu_0 * H
+)
 
 # Split our measurements in 3 different arrays (up,down,up)
 index = (0, 0)  # index of sättigung
@@ -127,34 +132,44 @@ for i in range(0, len(_I) - 1):
     if B[i] == 0:
         index3 = i
 
-H1 = H[1 : index[0] - 1]
-H2 = H[index[0] + 1 : index[1] - 1]
+H1 = H[0 : index[0]]
+H2 = H[index[0] + 1 : index[1]]
 H3 = H[index[1] + 1 :]
-_B1 = B[1 : index[0] - 1]
-_B2 = B[index[0] + 1 : index[1] - 1]
-_B3 = B[index[1] + 1 :]
+
+M1 = M_mu0[0 : index[0]]
+M2 = M_mu0[index[0] + 1 : index[1]]
+M3 = M_mu0[index[1] + 1 :]
+
+#_B1 = B[1 : index[0] - 1]
+#_B2 = B[index[0] + 1 : index[1] - 1]
+#_B3 = B[index[1] + 1 :]
 
 
-# plot H against B for Hysterese curve
+####         plot H against M * mu_0 for Hysterese curve  ####
 fig, ax = plt.subplots(layout="constrained")
-# plot the graph itself
+
+#  plot H against M * mu_0 while outer field decreases
 ax.plot(
-    H2, _B2, ".", label="Hysteresekurve"
-)  # plot H against B while outer field decreases
+    H2, M2, ".", label="Hysteresekurve"
+)  
+
+# plot H against M * mu_0 while outer field increases
 ax.plot(
-    H3, _B3, ".", label="Hysteresekurve"
-)  # plot H against B while outer field increases
-ax.plot(H1, _B1, ".", label="Neukurve")  # plot neukurve
+    H3, M3, ".", label="Hysteresekurve"
+)  
+
+# plot neukurve
+ax.plot(H1, M1, ".", label="Neukurve")  
 
 ###plot special points ###
 # highest and lowest value (Sättigung)
-ax.plot([H[index[0]], H[index[1]]], [B[index[0]], B[index[1]]], "*", label="Sättigung")
+ax.plot([H[index[0]], H[index[1]]], [M_mu0[index[0]], M_mu0[index[1]]], "*", label="Sättigung")
 # plot remanenz (I = 0)
 ax.plot(
-    [H[index2[0]], H[index2[1]]], [B[index2[0]], B[index2[1]]], "*", label="Remanenz"
+    [H[index2[0]], H[index2[1]]], [M_mu0[index2[0]], M_mu0[index2[1]]], "*", label="Remanenz"
 )
 # plot koerzitif force (B = 0)
-ax.plot([H[index3], -H[index3]], [B[index3], B[index3]], "*", label="Koerzitivkraft")
+ax.plot([H[index3], -H[index3]], [M_mu0[index3], M_mu0[index3]], "*", label="Koerzitivkraft")
 
 # Add Koordinate Systeme
 ax.grid()
@@ -163,7 +178,7 @@ ax.axvline(0, color="black", linewidth=0.5)
 
 ax.set(
     xlabel=r"$H \mathbin{/} \unit{\ampere\per\meter}$",
-    ylabel=r"$B \mathbin{/} \unit{\milli\tesla}$",
+    ylabel=r"$M \cdot \mu_0 \mathbin{/} \unit{\milli\tesla}$",
 )
 
 # get handles and labels
