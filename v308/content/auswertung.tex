@@ -45,7 +45,20 @@ die Magnetisierung mal $ \mu_0 $, mit jedem $\v{B}$ und $\v{H}$ die einem $I$ We
 berechnet wird.
 In \autoref{fig:hysterese}
 wurde die Koerzitivkraft, Remanenz und Sättigung extra hervorgehoben, wobei die linke Koerzitivkraft nicht gemessen 
-wurde sondern als der negative rechter Wert angenommen wird, da diese Betragsmäßig gleich sind.
+wurde sondern als der negative rechte Wert angenommen wird, da diese Betragsmäßig gleich sind.
+
+
+% figure Hysteresekurve
+%%%%%           Anfang Hysterese          %%%%%%
+\begin{figure}
+    \centering
+    \includegraphics{build/Hysterese.pdf}
+    \caption{Hysterese Kurve einer Toroidspule mit Eisenkern, $ r_{Toroid} = \qty{13.5}{\centi\meter} $
+    und $ n = 595 $}
+    \label{fig:hysterese}
+\end{figure}
+%%%%%           Ende Hysterese          %%%%%%
+
 
 \begin{table}
     \centering
@@ -96,7 +109,7 @@ wurde sondern als der negative rechter Wert angenommen wird, da diese Betragsmä
 \end{table}
 %%%%%%              Ende table Hysteresekurve            %%%%%%
 
-
+\newpage
 
 %%%%%%             Anfang Table Helmholtz - Spulenpaare            %%%%%%
 \subsection{Helmholtz - Spulenpaare}
@@ -130,6 +143,36 @@ wobei $d$ dem Abstand des Spulenpaars entspricht.
 Es werden im Folgendem die Daten aus \autoref{tab:Helmholtz} 
 mit dem von \autoref{eqn:helmholtz} vorhergesagten Verlauf verglichen. Aufgrund des Versuchsaufbaus konnten
 innerhalb der Spulen keine Messwerte aufgenommen werden.
+
+
+% figures Helmholtz
+%%%%%           Anfang Helmholtz Spule mit d = 160mm           %%%%%%
+\begin{figure}
+    \centering
+    \includegraphics{build/helmholtz3.pdf}
+    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{160}{\milli\meter}$.}
+    \label{fig:helmholtz160}
+\end{figure}
+%%%%%           Ende Helmholtz Spule mit d = 160mm           %%%%%%
+
+%%%%%           Anfang Helmholtz Spule mit d = 125mm           %%%%%%
+\begin{figure}
+    \centering
+    \includegraphics{build/helmholtz1.pdf}
+    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{125}{\milli\meter}$.}
+    \label{fig:helmholtz125}
+\end{figure}
+%%%%%           Ende Helmholtz Spule mit d = 125mm           %%%%%%
+
+%%%%%           Anfang Helmholtz Spule mit d = 90mm           %%%%%%
+\begin{figure}
+    \centering
+    \includegraphics{build/helmholtz2.pdf}
+    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{90}{\milli\meter}$.}
+    \label{fig:helmholtz90}
+\end{figure}
+%%%%%           Ende Helmholtz Spule mit d = 90mm           %%%%%%
+
 
 %table Helmholtz
 \begin{table}
@@ -185,6 +228,8 @@ innerhalb der Spulen keine Messwerte aufgenommen werden.
 \end{table}
 %%%%%%              Ende table Helmholtz - Spulenpaare            %%%%%%
 
+\newpage
+
 %%%%%%              Anfang Table Zylinderspulen            %%%%%%
 \subsection{Zylinderspulen}
 Gemessen wurde die Magnetische Flussdichter zweier Zylinderspule entlang ihrer Spulenachsen. Die x-Skala
@@ -196,6 +241,28 @@ stehende erwartete Wert wurde mit
     B = \mu_0 \frac{n}{l} I 
 \end{equation*}
 berechnet und ist der theoretisch Berechnete Wert der Magnetischen Flussdichte in der Mitte der jeweiligen Spule.
+
+
+% figures Zylinderspulen
+%%%%%           Anfang Lange Spule           %%%%%%
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{build/spuleLang.pdf}
+    \caption{Magnetische Flussdichte einer Zylinderspule mit $ d = \qty{41}{\milli\meter}$, 
+    $ l = \qty{160}{\milli\meter}$ und $ n = 300 $ Windungen bei einem Strom $ I = \qty{1}{\ampere}$.}
+    \label{fig:spuleLang}
+\end{figure}
+%%%%%           Ende Lange Spule           %%%%%%
+
+%%%%%           Anfang Kurze Spule           %%%%%%
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{build/spuleKurz.pdf}
+    \caption{Magnetische Flussdichte einer Zylinderspule mit $ d = \qty{41}{\milli\meter}$, 
+    $ l = \qty{55}{\milli\meter}$ und $ n = 100 $ Windungen bei einem Strom $ I = \qty{1}{\ampere}$.}
+    \label{fig:spuleKurz}
+\end{figure}
+%%%%%           Ende Kurze Spule           %%%%%%
 
 \begin{table}
     \centering
@@ -239,65 +306,3 @@ berechnet und ist der theoretisch Berechnete Wert der Magnetischen Flussdichte i
 \end{table}
 
 %%%%%%               Ende Table Zylinderspulen             %%%%%%
-
-
-% figure Hysteresekurve
-%%%%%           Anfang Hysterese          %%%%%%
-\begin{figure}
-    \centering
-    \includegraphics{build/Hysterese.pdf}
-    \caption{Hysterese Kurve einer Toroidspule mit Eisenkern, $ r_{Toroid} = \qty{13.5}{\centi\meter} $
-    und $ n = 595 $}
-    \label{fig:hysterese}
-\end{figure}
-%%%%%           Ende Hysterese          %%%%%%
-
-% figures Zylinderspulen
-%%%%%           Anfang Lange Spule           %%%%%%
-\begin{figure}
-    \centering
-    \includegraphics{build/spuleLang.pdf}
-    \caption{Magnetische Flussdichte einer Zylinderspule mit $ d = \qty{41}{\milli\meter}$, 
-    $ l = \qty{160}{\milli\meter}$ und $ n = 300 $ Windungen bei einem Strom $ I = \qty{1}{\ampere}$.}
-    \label{fig:spuleLang}
-\end{figure}
-%%%%%           Ende Lange Spule           %%%%%%
-
-%%%%%           Anfang Kurze Spule           %%%%%%
-\begin{figure}
-    \centering
-    \includegraphics{build/spuleKurz.pdf}
-    \caption{Magnetische Flussdichte einer Zylinderspule mit $ d = \qty{41}{\milli\meter}$, 
-    $ l = \qty{55}{\milli\meter}$ und $ n = 100 $ Windungen bei einem Strom $ I = \qty{1}{\ampere}$.}
-    \label{fig:spuleKurz}
-\end{figure}
-%%%%%           Ende Kurze Spule           %%%%%%
-
-
-% figures Helmholtz
-%%%%%           Anfang Helmholtz Spule mit d = 160mm           %%%%%%
-\begin{figure}
-    \centering
-    \includegraphics{build/helmholtz3.pdf}
-    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{160}{\milli\meter}$.}
-    \label{fig:helmholtz160}
-\end{figure}
-%%%%%           Ende Helmholtz Spule mit d = 160mm           %%%%%%
-
-%%%%%           Anfang Helmholtz Spule mit d = 125mm           %%%%%%
-\begin{figure}
-    \centering
-    \includegraphics{build/helmholtz1.pdf}
-    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{125}{\milli\meter}$.}
-    \label{fig:helmholtz125}
-\end{figure}
-%%%%%           Ende Helmholtz Spule mit d = 125mm           %%%%%%
-
-%%%%%           Anfang Helmholtz Spule mit d = 90mm           %%%%%%
-\begin{figure}
-    \centering
-    \includegraphics{build/helmholtz2.pdf}
-    \caption{Magnetische Flussdichte eines Helmholtz Spulenpaars mit Abstand $d = \qty{90}{\milli\meter}$.}
-    \label{fig:helmholtz90}
-\end{figure}
-%%%%%           Ende Helmholtz Spule mit d = 90mm           %%%%%%
