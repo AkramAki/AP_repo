@@ -29,17 +29,23 @@
 %%%%%%              Anfang Table Hysteresekurve            %%%%%%
 \subsection{Hysteresekurve}
 Gemessen wurde die Magnetfeldstärke $\v{B}$ der Toroidspule aus \autoref{fig:fig3_Durchfuehrung} 
-in $\unit{\milli\tesla}$ während ein sich in incrementen ändernder Strom $I$ in $\unit{\ampere}$ angelegt wurde. 
+in $\unit{\milli\tesla}$ während ein, sich in incrementen ändernder, Strom $I$ in $\unit{\ampere}$ angelegt wurde. 
 Das in \autoref{tab:Hysterese} stehende $\v{H}$-Feld ist der 
 theoretische Wert, den eine luftgefüllte Toroid Spule hat.
 \begin{equation*}
     \abs{\v{H}} = \frac{n}{2 \pi r_{\text{T}}} I \\
 \end{equation*}
-Die Hysteresekurve trägt den Betrag von $\v{H}$ gegen den Betrag von $\v{B}$ auf,
-wobei $\v{H}$ mit dem zum $\v{B}$ gehörenden $I$ Wert berechnet wird. 
+Die Hysteresekurve trägt den Betrag von $\v{H}$ gegen den Betrag von $\mu_0 \cdot \v{M}$ auf, indem mit
+der oberen Gleichung ein $\v{H}$-Felde zu jedem gemessenen $I$ berechnet werden und mit 
+\begin{equation*}
+    \v{B} = \mu_0 \left( \v{H} + \v{M} \right) \\
+    \Leftrightarrow \mu_0 \v{M} = \v{B} - \mu_0\v{H}
+\end{equation*}
+die Magnetisierung mal $ \mu_0 $, mit jedem $\v{B}$ und $\v{H}$ die einem $I$ Wert zugeordnet werden können,
+berechnet wird.
 In \autoref{fig:hysterese}
 wurde die Koerzitivkraft, Remanenz und Sättigung extra hervorgehoben, wobei die linke Koerzitivkraft nicht gemessen 
-wurde sondern als der negative rechte Wert angenommen wird, da diese Betragsmäßig gleich sind.
+wurde sondern als der negative rechter Wert angenommen wird, da diese Betragsmäßig gleich sind.
 
 \begin{table}
     \centering
