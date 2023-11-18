@@ -28,13 +28,18 @@
 
 %%%%%%              Anfang Table Hysteresekurve            %%%%%%
 \subsection{Hysteresekurve}
-Gemessen wurde die Magnetfeldstärke $\v{B}$ in $\unit{\milli\tesla}$ während ein Strom $I$ in $\unit{\ampere}$
-angelegt wurde. Das in der Tabelle stehende $\v{H}$-Feld ist der theoretische Wert ,den eine luftgefüllte Toroid Spule hat.
+Gemessen wurde die Magnetfeldstärke $\v{B}$ der Toroidspule aus \autoref{fig:fig3_Durchfuehrung} 
+in $\unit{\milli\tesla}$ während ein sich in incrementen ändernder Strom $I$ in $\unit{\ampere}$ angelegt wurde. 
+Das in \autoref{tab:Hysterese} stehende $\v{H}$-Feld ist der 
+theoretische Wert, den eine luftgefüllte Toroid Spule hat.
 \begin{equation*}
     \abs{\v{H}} = \frac{n}{2 \pi r_{\text{T}}} I \\
 \end{equation*}
 Die Hysteresekurve trägt den Betrag von $\v{H}$ gegen den Betrag von $\v{B}$ auf,
 wobei $\v{H}$ mit dem zum $\v{B}$ gehörenden $I$ Wert berechnet wird. 
+In \autoref{fig:hysterese}
+wurde die Koerzitivkraft, Remanenz und Sättigung extra hervorgehoben, wobei die linke Koerzitivkraft nicht gemessen 
+wurde sondern als der negative rechte Wert angenommen wird, da diese Betragsmäßig gleich sind.
 
 \begin{table}
     \centering
@@ -176,7 +181,15 @@ innerhalb der Spulen keine Messwerte aufgenommen werden.
 
 %%%%%%              Anfang Table Zylinderspulen            %%%%%%
 \subsection{Zylinderspulen}
-Ein Beschreibender Text
+Gemessen wurde die Magnetische Flussdichter zweier Zylinderspule entlang ihrer Spulenachsen. Die x-Skala
+entspricht dem Abstand des Spulenanfangs zur Hallsonde plus einer Anfangs Verschiebung die hier $ \qty{40}{\milli\meter}$
+beträgt. Der in \autoref{fig:spuleLang}
+und \autoref{fig:spuleKurz}
+stehende erwartete Wert wurde mit 
+\begin{equation*}
+    B = \mu_0 \frac{n}{l} I 
+\end{equation*}
+berechnet und ist der theoretisch Berechnete Wert der Magnetischen Flussdichte in der Mitte der jeweiligen Spule.
 
 \begin{table}
     \centering
@@ -221,6 +234,17 @@ Ein Beschreibender Text
 
 %%%%%%               Ende Table Zylinderspulen             %%%%%%
 
+
+% figure Hysteresekurve
+%%%%%           Anfang Hysterese          %%%%%%
+\begin{figure}
+    \centering
+    \includegraphics{build/Hysterese.pdf}
+    \caption{Hysterese Kurve einer Toroidspule mit Eisenkern, $ r_{Toroid} = \qty{13.5}{\centi\meter} $
+    und $ n = 595 $}
+    \label{fig:hysterese}
+\end{figure}
+%%%%%           Ende Hysterese          %%%%%%
 
 % figures Zylinderspulen
 %%%%%           Anfang Lange Spule           %%%%%%
