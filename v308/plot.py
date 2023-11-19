@@ -44,7 +44,7 @@ for i in range(1, len(B) - 1):
         index = i
 
 fig, ax = plt.subplots(layout="constrained")
-ax.plot(x, B, ".", label="Messdaten")
+ax.plot(x, B, ".", label="Messwerte")
 ax.plot(x[index], B_lang, "*", label="Erwarteter Wert Mitte Spule")
 ax.set(
     xlabel=r"$x \mathbin{/} \unit{\milli\meter}$",
@@ -74,7 +74,7 @@ for i in range(1, len(B) - 1):
         index = i
 
 fig, ax = plt.subplots(layout="constrained")
-ax.plot(x, B, ".", label="Messdaten")
+ax.plot(x, B, ".", label="Messwerte")
 ax.plot(x[index], B_kurz, "*", label="Erwarteter Wert Mitte Spule")
 ax.set(
     xlabel=r"$x \mathbin{/} \unit{\milli\meter}$",
@@ -169,7 +169,7 @@ ax.plot(
     [H[index2[0]], H[index2[1]]], [M_mu0[index2[0]], M_mu0[index2[1]]], "*", label="Remanenz"
 )
 # plot koerzitif force (B = 0)
-ax.plot([H[index3], -H[index3]], [M_mu0[index3], M_mu0[index3]], "*", label="Koerzitivkraft")
+ax.plot([H[index3], -H[index3]], [M_mu0[index3], M_mu0[index3]], "*", label="Koerzitivfeldstärke")
 
 # Add Koordinate Systeme
 ax.grid()
@@ -190,10 +190,14 @@ ax.legend()
 fig.savefig("build/Hysterese.pdf")
 #######             Ende Hysterese Kurve              ######
 
-l_1 = unp.ufloat(l1, 0.05)
-I_ = unp.ufloat(I, 0.1)
+l_1 = unp.ufloat(l1, 0.01)
+I_1 = unp.ufloat(I, 0.1)
 
-print(B_feld(I_, l_1, n1))
+l_2 = unp.ufloat(l2, 0.01)
+I_2 = unp.ufloat(I, 0.1)
+
+print(B_feld(I_1, l_1, n1)) 
+print(B_feld(I_2, l_2, n2))
 
 #n = 595 , r = 13.5 cm 
 I_saettigung1 = unp.ufloat(_I[index[0]], 0.1)

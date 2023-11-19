@@ -1,31 +1,18 @@
 \section{Diskussion}
 \label{sec:Diskussion}
 
-Bei allen Längen die mit einem Lineal ermittelt worden sind wird von einem Fehler von 
+Bei allen Längen, die mit einem Lineal ermittelt worden sind, wird von einem Fehler 
 $\increment l = \qty{1}{\milli\meter}$ ausgegangen.\\
-Für die gemessenen Magnetischen Flussdichten für die Zylinderspulen wird von einem Fehler von
+Für die gemessenen magnetischen Flussdichten für die Zylinderspulen wird von einem Fehler 
 $\increment B = \qty{0.001}{\milli\tesla}$ ausgegangen.\\
-Für die gemessenen Magnetischen Flussdichten für die Toroidspule wird von einem Fehler von
+Für die gemessenen magnetischen Flussdichten für die Toroidspule wird von einem Fehler
 $\increment B = \qty{1}{\milli\tesla}$ ausgegangen.\\
-Für die eingestellten Ströme $I$ wird von einem Fehler von
+Für die eingestellten Ströme $I$ wird einem Fehler von
 $\increment I = \qty{0.1}{\ampere}$ ausgegangen.\\
 
 \subsection{Hysteresekurve}
-Von einer gemessenen Hysteresekurve wird folgender Verlauf der magnetischen Flussdichte~erwartet:
- \begin{itemize}
-    \item{Beim Hochfahren des äußeren Feldes, was äquivivalent zum erhöhen des Stromes ist, bildet sich eine 
-    Neukurve. Diese kann nur bei der ersten magnetisierung gemessen werden}
-    \item{Es wird eine Sättigung der Magnetisierung erreicht, daher $ \frac{\symup{d}M}{\symup{d}H} \rightarrow 0$ 
-        für $I \rightarrow I_{\text{max}}$}
-    \item{Beim Runterfahren des äußeren Feldes bleibt bei $H = 0$ eine von null verschiedene Restmagnetisierung,
-    Remanenz genannt, übrig und für negativ größere äußere Felder auch eine Sättigung erreicht}
-    \item{Beim wieder Hochfahren des äußeren Feldes bleibt bei $H = 0$ die Remanenz von vorher mit umgedrehtem
-    Vorzeichen übrig}
-    \item{Alle genannten ``Wege'' sind voneinander Verschieden und treffen sich wenn nur bei den Sättigungen}
-    \item{Die Magnetisierung ist zu Beginn null und wird nach der Magnetisierung erst wieder bei 
-    $H = \pm H_{\text{c}}$ gleich null werden, wobei $H_{\text{c}}$ das Koerzitiffeld ist und das Vorzeichen davon abhängt ob
-    man das äußere Feld gerade am hoch oder runter fahren ist.}
-\end{itemize}
+Von einer Hysteresekurve wird ein ähnlicher Verlauf wie in \autoref{fig:fig2_theorie}
+erwartet, wobei die Breite und Höhe der Hysterekurve Materialabhängig ist.
 Die Sättigungen, Koerzitivkraft und Remanenz können der Kurve in \autoref{fig:hysterese}
 abgelesen werden und ergeben sich zu
 \begin{itemize}
@@ -36,16 +23,17 @@ abgelesen werden und ergeben sich zu
     \item{$ H_{\text{c}_1}  = \qty{35 (7)}{\ampere\per\meter}$}
     \item{$ H_{\text{c}_2}  = \qty{-35 (7)}{\ampere\per\meter}$}
 \end{itemize}
-dabei ist $M_{\text{S}}$ die erste bzw zweite Sättigung, $M_{\text{R}}$ die erste bzw zweiter Remanenz
-und $H_{\text{c}}$ die erste bzw zweite Koerzitifkraft.
-Unsere Messungen stimmen mit der Theorie insofern überein, dass die Hysteresekurve klar zu erkennen ist aber
-unsere Remanenz ist beim hoch und runter fahren nicht dieselbe, was bei der Theorie jedoch erwartet wird.
-Auch unsere Neukurve, ist nicht ganz zu erkennen was an einem Systematischen Fehler liegen kann.
-Bei den Messungen mit der Hall-Sonde an der Toroidspule, zeigte das Messgerät zu begin ein von null verschiedenes 
-Feld an. Dieses Restfeld wurde erfolgreich wie in der Durchführung erklärt Entmagentisiert.
-Geht man davon aus, dass die Hall-Sonde falsch gemessen hat oder ein äußeres Feld von beispielweise den
-Partnern anliegt, so wäre unsere Entmagnetisierung in Wahrheit eine Magnetisierung, was die Neukurve verfälschen 
-würde. Auch könnte ein Offset in die Y-Achsen Richtung geschlussfolgert werden.
+dabei ist $M_{\text{S}}$ die erste bzw. zweite Sättigung, $M_{\text{R}}$ die erste bzw. zweite Remanenz
+und $H_{\text{c}}$ die erste bzw. zweite Koerzitiffeldstärke.
+Die Messungen stimmen mit der Theorie insofern überein, dass die Hysteresekurve klar zu erkennen ist.
+Die Remanenz ist beim hoch und runter fahren nicht dieselbe, wie erwartet wird.
+Auch die Neukurve ist nicht klar erkennbar, was auf mögliche systematische Fehler oder die Möglichkeit eines 
+schnellmagnetisierenden Materials hindeuten könnte.
+Bei den Messungen mit der Hall-Sonde an der Toroidspule zeigte das Messgerät zu Begin ein von null verschiedenes 
+Feld an. Dieses Restfeld wurde erfolgreich, wie in der Durchführung erklärt, entmagnetisiert.
+Geht man davon aus, dass die Hall-Sonde falsch gemessen hat oder ein äußeres Feld ,beispielweise von den Partnern, 
+anliegt, könnte unsere entmagnetisierung in Wahrheit eine Magnetisierung sein, was die Neukurve verfälschen 
+würde. Somit könnte ein Versatz in Richtung der Y-Achse geschlussfolgert werden.
 
 \subsection{Helmholtz - Spulenpaare}
 
@@ -86,21 +74,20 @@ gemessene Wert ist somit konsistent mit dem erwarteten theoretischen Wert.
 
 \subsubsection{Kurze Zylinderspule}
 
-Für den Verlauf der magnetischen Flussdichte einer kurzen Zylinderspule wird das gleiche erwartet wie bei 
+Für den Verlauf der magnetischen Flussdichte einer kurzen Zylinderspule wird das Gleiche erwartet, wie bei 
 einer langen Zylinderspule. 
 Mit steigenden $x$ Werten in \autoref{fig:spuleKurz}
-nähert sich die Hallsonde der Spule. Wie bei der Langen Spule steigt die magnetische Flussdichte zuerst stark
-an jedoch wird ein Maximum erreicht und die magnetische Flussdichte nimmt wieder ab. Das liegt an der Tatsache
-das die Spule kürzer ist und sich die $x$ Werte vor dem Maximum vor der Spulenmitte befinden und nach dem Maximum
-hinter der Spulenmitte. Dies entspricht wie zuvor der Erwartung, dass sich das Magnetfeld außerhalb der Spule
-auffächert also die magnetische Flussdichte zum Spuleneingang stärker wird. Innerhalb stellt sich zur Mitte hin
-kein Eindeutig erkennbares näherungsweise homogenes Magnetfeld ein. Die kurze Spule besitzt keine Ausreichende
-Länge um ein Homogenes Feld zu erzeugen, weshalb man nicht von einer ``Schönen langen Spule'' sprechen kann.
-Der gemessene höchst Wert der magnetischen Flussdichte besitzt die Stärke $B = \qty{1.871 \pm 0.001}{\milli\tesla}$.
-Der theoretisch durch \autoref{eqn:langespule} errechnete Wert entspricht 
-$B_{\text{Theorie}}= \qty{2.285 \pm 99999999 }{\milli\tesla}$ unter der Annahme $\mu_r \thickapprox 1$.
-Der gemessene Wert ist somit nicht konsistent mit dem erwarteten theoretischen Wert, jedoch kann der 
-Experimentelle Befund über die Messungenauigkeiten und den vorliegende Randeffekte begründet werden. 
-Bei der Spulenlänge gab es keine Angaben, weshalb die Länge mit einem zu kurzem Geodreieck bestimmt werden musste.
-Die kurze Spule kann auch nicht als ``Schöne langen Spule'' klassifiziert werden, die Theorie geht aber von genau
-so einer aus, weshalb in diesem Fall Randeffekte überwiegen.
+nähert sich die Hallsonde der Spule. Wie bei der langen Spule steigt die magnetische Flussdichte zuerst stark
+an, bis ein Maximum erreicht wird und die magnetische Flussdichte wieder abnimmt. Dies liegt an der Tatsache, 
+dass die Spule kürzer ist und sich die $x$ Werte vor dem Maximum vor der Spulenmitte befinden und nach dem Maximum
+hinter der Spulenmitte. Dies entspricht, wie zuvor der Erwartung, dass sich das Magnetfeld außerhalb der Spule
+auffächert, also die magnetische Flussdichte zum Spuleneingang und Ausgang stärker wird. Innerhalb der Spule 
+stellt sich zur Mitte hin kein näherungsweise homogenes Magnetfeld ein. 
+Die kurze Spule besitzt keine ausreichende Länge um ein Homogenes Feld zu erzeugen.
+Der gemessene Höchstwert der magnetischen Flussdichte beträgt $B = \qty{1.871 \pm 0.001}{\milli\tesla}$. 
+Im Gegensatz dazu entspricht der theoretisch berechnete Wert gemäß \autoref{eqn:langespule} 
+mit $B_{\text{Theorie}}= \qty{2.23 \pm 0.5 }{\milli\tesla}$ unter der Annahme $\mu_r \thickapprox 1$. 
+Der gemessene Wert weicht somit von dem erwarteten theoretischen Wert ab, doch dieser Unterschied kann durch 
+Messungenauigkeiten und vorliegende Randeffekte plausibel erklärt werden. Die Spulenlänge wurde nicht genau 
+angegeben, daher musste die Länge mit einem zu kurzem Geodreieck bestimmt werden. Dies könnte zu Abweichungen
+führen, insbesondere wenn die Spule nicht den idealen geometrischen Bedingungen entspricht.
