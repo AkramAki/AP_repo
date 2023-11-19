@@ -1,7 +1,7 @@
 \section{Diskussion}
 \label{sec:Diskussion}
 
-Bei allen Längen die mit einem Linieal ermittelt worden sind wird von einem Fehler von 
+Bei allen Längen die mit einem Lineal ermittelt worden sind wird von einem Fehler von 
 $\increment l = \qty{1}{\milli\meter}$ ausgegangen.\\
 Für die gemessenen Magnetischen Flussdichten für die Zylinderspulen wird von einem Fehler von
 $\increment B = \qty{0.001}{\milli\tesla}$ ausgegangen.\\
@@ -9,6 +9,62 @@ Für die gemessenen Magnetischen Flussdichten für die Toroidspule wird von eine
 $\increment B = \qty{1}{\milli\tesla}$ ausgegangen.\\
 Für die eingestellten Ströme $I$ wird von einem Fehler von
 $\increment I = \qty{0.1}{\ampere}$ ausgegangen.\\
+
+\subsection{Hysteresekurve}
+Von einer gemessenen Hysteresekurve wird folgender Verlauf der magnetischen Flussdichte~erwartet:
+ \begin{itemize}
+    \item{Beim Hochfahren des äußeren Feldes, was äquivivalent zum erhöhen des Stromes ist, bildet sich eine 
+    Neukurve. Diese kann nur bei der ersten magnetisierung gemessen werden}
+    \item{Es wird eine Sättigung der Magnetisierung erreicht, daher $ \frac{\symup{d}M}{\symup{d}H} \rightarrow 0$ 
+        für $I \rightarrow I_{\text{max}}$}
+    \item{Beim Runterfahren des äußeren Feldes bleibt bei $H = 0$ eine von null verschiedene Restmagnetisierung,
+    Remanenz genannt, übrig und für negativ größere äußere Felder auch eine Sättigung erreicht}
+    \item{Beim wieder Hochfahren des äußeren Feldes bleibt bei $H = 0$ die Remanenz von vorher mit umgedrehtem
+    Vorzeichen übrig}
+    \item{Alle genannten ``Wege'' sind voneinander Verschieden und treffen sich wenn nur bei den Sättigungen}
+    \item{Die Magnetisierung ist zu Beginn null und wird nach der Magnetisierung erst wieder bei 
+    $H = \pm H_{\text{c}}$ gleich null werden, wobei $H_{\text{c}}$ das Koerzitiffeld ist und das Vorzeichen davon abhängt ob
+    man das äußere Feld gerade am hoch oder runter fahren ist.}
+\end{itemize}
+Die Sättigungen, Koerzitivkraft und Remanenz können der Kurve in \autoref{fig:hysterese}
+abgelesen werden und ergeben sich zu
+\begin{itemize}
+    \item{$ M_{\text{S}_1} \cdot \mu_0 = \qty{693.999171 (0.00009)}{\milli\tesla}$}
+    \item{$ M_{\text{S}_2} \cdot \mu_0 = \qty{-676.999171 (0.00009)}{\milli\tesla}$}
+    \item{$ M_{\text{R}_1} \cdot \mu_0 = \qty{129.00000 (0.00009)}{\milli\tesla}$}
+    \item{$ M_{\text{R}_2} \cdot \mu_0 = \qty{-112.00000 (0.00009)}{\milli\tesla}$}
+    \item{$ H_{\text{c}_1}  = \qty{35 (7)}{\ampere\per\meter}$}
+    \item{$ H_{\text{c}_2}  = \qty{-35 (7)}{\ampere\per\meter}$}
+\end{itemize}
+dabei ist $M_{\text{S}}$ die erste bzw zweite Sättigung, $M_{\text{R}}$ die erste bzw zweiter Remanenz
+und $H_{\text{c}}$ die erste bzw zweite Koerzitifkraft.
+Unsere Messungen stimmen mit der Theorie insofern überein, dass die Hysteresekurve klar zu erkennen ist aber
+unsere Remanenz ist beim hoch und runter fahren nicht dieselbe, was bei der Theorie jedoch erwartet wird.
+Auch unsere Neukurve, ist nicht ganz zu erkennen was an einem Systematischen Fehler liegen kann.
+Bei den Messungen mit der Hall-Sonde an der Toroidspule, zeigte das Messgerät zu begin ein von null verschiedenes 
+Feld an. Dieses Restfeld wurde erfolgreich wie in der Durchführung erklärt Entmagentisiert.
+Geht man davon aus, dass die Hall-Sonde falsch gemessen hat oder ein äußeres Feld von beispielweise den
+Partnern anliegt, so wäre unsere Entmagnetisierung in Wahrheit eine Magnetisierung, was die Neukurve verfälschen 
+würde. Auch könnte ein Offset in die Y-Achsen Richtung geschlussfolgert werden.
+
+\subsection{Helmholtz - Spulenpaare}
+
+Ein Helmholtz - Spulenpaar besteht aus zwei kurzen Spulen gleicher Geometrie, dessen Magnetfelder sich überlagern.
+Es wird dementsprechend folgender Verlauf der magnetischen Flussdichte erwartet:
+\begin{itemize}
+    \item{Jeweils ein Maximum in der Mitte der Spulen}
+    \item{Ein Minimum in der Mitte des Spulenpaares}
+    \item{Nähert sich der Abstand $d$ des Spulenpaares dem Radius $R$ der Spulen, so wird das Feld innerhalb des 
+    Spulenpaares näherungsweise homogen}
+    \item{Ein Abflachen der magnetischen Flussdichte außerhalb des Spulenpaares}
+\end{itemize}
+Dem Aufbau geschuldet können die Maxima in diesem Versuch nicht gemessen werden, jedoch deuten sich diese besonders im Verlauf von \autoref{fig:helmholtz160} 
+und \ref{fig:helmholtz125} 
+an. Die Minima lassen sich in den Messungen beobachten, wobei diese von \autoref{fig:helmholtz160}
+bis \ref{fig:helmholtz90} 
+bei Annäherung von $d$ an $R$ abflachen. Dies entspricht der Erwartung einer Homogenisierung der magnetischen Flussdichte bei 
+Abständen $d$ nahe $R$. Außerhalb des Spulenpaars flacht wie erwartet die Flussdichte stark ab.
+
 
 \subsection{Magnetfeld von Zylinderspulen}
 
@@ -39,29 +95,12 @@ das die Spule kürzer ist und sich die $x$ Werte vor dem Maximum vor der Spulenm
 hinter der Spulenmitte. Dies entspricht wie zuvor der Erwartung, dass sich das Magnetfeld außerhalb der Spule
 auffächert also die magnetische Flussdichte zum Spuleneingang stärker wird. Innerhalb stellt sich zur Mitte hin
 kein Eindeutig erkennbares näherungsweise homogenes Magnetfeld ein. Die kurze Spule besitzt keine Ausreichende
-Länge um ein Homogenes Feld zu erzeugen, weshalb man nicht von einer "Schönen langen Spule" sprechen kann.
+Länge um ein Homogenes Feld zu erzeugen, weshalb man nicht von einer ``Schönen langen Spule'' sprechen kann.
 Der gemessene höchst Wert der magnetischen Flussdichte besitzt die Stärke $B = \qty{1.871 \pm 0.001}{\milli\tesla}$.
 Der theoretisch durch \autoref{eqn:langespule} errechnete Wert entspricht 
 $B_{\text{Theorie}}= \qty{2.285 \pm 99999999 }{\milli\tesla}$ unter der Annahme $\mu_r \thickapprox 1$.
 Der gemessene Wert ist somit nicht konsistent mit dem erwarteten theoretischen Wert, jedoch kann der 
 Experimentelle Befund über die Messungenauigkeiten und den vorliegende Randeffekte begründet werden. 
 Bei der Spulenlänge gab es keine Angaben, weshalb die Länge mit einem zu kurzem Geodreieck bestimmt werden musste.
-Die kurze Spule kann auch nicht als "Schönen langen Spule" klassifiziert werden, die Theorie geht aber von genau
+Die kurze Spule kann auch nicht als ``Schöne langen Spule'' klassifiziert werden, die Theorie geht aber von genau
 so einer aus, weshalb in diesem Fall Randeffekte überwiegen.
-\subsection{Helmholtz - Spulenpaare}
-
-Ein Helmholtz - Spulenpaar besteht aus zwei kurzen Spulen gleicher Geometrie, dessen Magnetfelder sich überlagern.
-Es wird dementsprechend folgender Verlauf der magnetischen Flussdichte erwartet:
-\begin{itemize}
-    \item{Jeweils ein Maximum in der Mitte der Spulen}
-    \item{Ein Minimum in der Mitte des Spulenpaares}
-    \item{Nähert sich der Abstand $d$ des Spulenpaares dem Radius $R$ der Spulen, so wird das Feld innerhalb des 
-    Spulenpaares näherungsweise homogen}
-    \item{Ein Abflachen der magnetischen Flussdichte außerhalb des Spulenpaares}
-\end{itemize}
-Dem Aufbau geschuldet können die Maxima in diesem Versuch nicht gemessen werden, jedoch deuten sich diese besonders im Verlauf von \autoref{fig:helmholtz160} 
-und \ref{fig:helmholtz125} 
-an. Die Minima lassen sich in den Messungen beobachten, wobei diese von \autoref{fig:helmholtz160}
-bis \ref{fig:helmholtz90} 
-bei Annäherung von $d$ an $R$ abflachen. Dies entspricht der Erwartung einer Homogenisierung der magnetischen Flussdichte bei 
-Abständen $d$ nahe $R$. Außerhalb des Spulenpaars flacht wie erwartet die Flussdichte stark ab.

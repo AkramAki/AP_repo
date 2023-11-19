@@ -194,3 +194,16 @@ l_1 = unp.ufloat(l1, 0.05)
 I_ = unp.ufloat(I, 0.1)
 
 print(B_feld(I_, l_1, n1))
+
+#n = 595 , r = 13.5 cm 
+I_saettigung1 = unp.ufloat(_I[index[0]], 0.1)
+I_saettigung2 = unp.ufloat(_I[index[1]], 0.1)
+I_koerzitif = unp.ufloat(_I[index3], 0.1)
+I_remanenz1 = unp.ufloat(_I[index2[0]], 0.1)
+I_remanenz2 = unp.ufloat(_I[index2[1]], 0.1)
+
+print("Saettigung1 = ", B[index[0]] - B_Toroid(I_saettigung1, 595, 13.5 * 1e2) * 1e3)
+print("Saettigung2 = ", B[index[1]] - B_Toroid(I_saettigung2, 595, 13.5 * 1e2) * 1e3)
+print("Koerzitif1 = ", B_Toroid(I_koerzitif, 595, 13.5 * 1e2 ) / const.mu_0 * 1e3)
+print("Remanenz1 = ", B[index2[0]] - B_Toroid(I_remanenz1, 595, 13.5 * 1e2) * 1e3)
+print("Remanenz2 = ", B[index2[1]] - B_Toroid(I_remanenz2, 595, 13.5 * 1e2) * 1e3)
