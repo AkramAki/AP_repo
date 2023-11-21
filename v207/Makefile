@@ -7,8 +7,14 @@ build/plot.pdf: plot.py ../matplotlibrc ../header-matplotlib.tex | build
 	# and set the matplotlibrc
 	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python plot.py
 
+data/temp.data: temp.py ../matplotlibrc ../header-matplotlib.tex | build
+	# so that matplotlib can find the tex header when running
+	# LaTeX in the tmp directory
+	# and set the matplotlibrc
+	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python temp.py
+
 # hier weitere Abhängigkeiten für build/v207.pdf deklarieren:
-build/v207.pdf: build/plot.pdf
+build/v207.pdf: build/plot.pdf data/temp.data
 
 build/v207.pdf: FORCE | build
 	# to find header and bib files in the main directory

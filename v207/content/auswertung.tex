@@ -26,3 +26,53 @@
 %    \caption{.}
 %    \label{fig:}
 %\end{figure}
+
+\subsection{Temperaturabhängigkeit der Viskosität von destilliertem Wasser}
+Theoretisch wird die Temperaturabhängigkeit der Viskosität vieler Flüssigkeiten mithilfe der Andradeschen Gleichung
+\begin{equation*}
+    \eta(T) = A \exp\left(\frac{B}{T}\right)
+\end{equation*} 
+bestimmt. $A$ und $B$ sind dabei Konstanten, die im Folgenden durch eine lineare Regression bestimmt werden. Dazu wird
+die Andradesche Gleichung wie folgt umgeschrieben
+\begin{equation*}
+    \ln\left(\eta(T)\right) = \ln(A) + \frac{B}{A}
+\end{equation*}
+Für die lineare Regression werden die Mittelwerte und Standardabweichungen der Zeiten $t$  zu den jeweiligen Temperaturen 
+$T$ aus \autoref{tab:temperaturen} bestimmt.
+\begin{table}
+    \centering
+    \caption{Messwerte der Fallzeit für verschiedene Temperaturen.}
+    \label{tab:temperaturen}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S[table-format = 2.2] S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T \mathbin{/} \unit{\celsius} & t_{runter} \mathbin{/} \unit{\second} & t_{hoch} \mathbin{/} \unit{\second}\\
+        \midrule
+        26.4  &  30.76  &  30.20 \\
+        26.4  &  30.75  &  30.50 \\
+        29.0  &  28.61  &  28.36 \\   
+        29.0  &  28.83  &  28.79 \\
+        32.5  &  27.41  &  27.15 \\   
+        32.5  &  26.58  &  27.30 \\
+        35.1  &  25.36  &  25.38 \\   
+        35.1  &  25.36  &  25.73 \\
+        38.0  &  24.44  &  24.60 \\   
+        38.1  &  24.69  &  24.33 \\
+        40.9  &  23.36  &  23.24 \\   
+        40.9  &  23.36  &  23.18 \\
+        44.0  &  22.09  &  21.92 \\   
+        44.0  &  22.26  &  21.90 \\
+        46.9  &  21.21  &  20.88 \\   
+        46.9  &  21.00  &  20.90 \\
+        50.0  &  19.96  &  19.93 \\   
+        50.9  &  19.96  &  20.00 \\
+        52.9  &  19.29  &  19.06 \\   
+        52.9  &  18.93  &  19.23 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Die Viskosität berechnet sich durch .... Die Dichte des destillierten Wassers zur Temperatur $T$ wird 
+der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen die Temperaturen in Kelvin umgerechnet werden. 
