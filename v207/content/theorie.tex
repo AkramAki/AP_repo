@@ -1,2 +1,66 @@
 \section{Theorie}
 \label{sec:Theorie}
+\subsection{Einführung Viskosität}
+\subsubsection{Definition Viskosität}
+Die dynamische Viskosität \nu ist eine physikalische Eigenschaft von Flüssigkeiten, die deren Widerstand gegenüber Scherung 
+beschreibt. Je zäher eine Flüssigkeit oder ein Gas, desto höher die Viskosität. Ist $\eta$ hoch spricht man von
+einer zähen und langsam fließenden Flüssigkeit, während niedrige Viskositäten auf eine dünnflüssige und schnell
+fließende Flüssigkeit hinweisen.
+\subsubsection{Temperaturabhängigkeit Viskosität}
+Die Viskosität eines Materials ist oft stark temperaturabhängig. Bei vielen Flüssigkeiten nimmt die Viskosität
+mit steigender Temperatur ab, da die Moleküle bei höheren Temperaturen mehr Energie besitzen und sich leichter
+bewegen können.
+
+\subsection{Zusammenhang Viskosität und Kräfte}
+Die Viskosität einer Flüssigkeit, also ihre Fähigkeit zu fließen, ist tiefgreifend mit den Kräften verbunden, 
+die auf Körper in dieser Flüssigkeit wirken. Im speziellen Kontext des Kugelfall-Viskosimeters nach Höppler 
+offenbart sich dieser Zusammenhang durch eine Vielzahl von Einflüssen.
+Die Viskosität selbst ist ein Maß für die innere Reibung in der Flüssigkeit. Je viskoser die Flüssigkeit, 
+desto stärker sind die inneren Reibungskräfte, die bei relativer Bewegung der Flüssigkeitsschichten auftreten. 
+Bei der Durchführung des Kugelfall-Viskosimeters spielt dieser innere Widerstand eine zentrale Rolle.
+Die Kräfte, die auf die fallende Kugel wirken, sind primär die Gravitationskraft und der Auftrieb. 
+Die Gravitationskraft versucht die Kugel nach unten zu ziehen, während der Auftrieb, beeinflusst durch die 
+Eigenschaften der Flüssigkeit, der Kugel entgegenwirkt. In diesem dynamischen Gleichgewicht offenbart sich 
+der Einfluss der Viskosität auf die resultierenden Kräfte.
+Das Stokes'sche Gesetz stellt eine maßgebliche Verbindung her, indem es die Reibungskraft $F_{\text{R}}$ 
+als Funktion der Viskosität $\eta$, des Kugelradius $r$ und der Geschwindigkeit $v$ beschreibt. 
+\begin{equation}
+    F_{\text{R}} = 6 \cdot \eta \cdot v \cdot r
+\end{equation}
+Das Stokes'sche Gesetzt gilt primär nur, wenn turbulente Effekte vernachlässigbar sind 
+(siehe Laminare Strömung).
+Die Gravitationskraft und der Auftrieb beeinflussen diese Kräfte direkt und vermitteln den Zusammenhang 
+zwischen Viskosität und Fallzeit der Kugel. Fällt die Kugel lang genug stellt sich eine Terminale 
+Geschwindigkeit ein, was uns ermöglicht die Viskosität $\eta$ durch
+\begin{equation}
+    \eta = K \l( \rho_{\text{K}} - \rho_{\text{Fl}} \cdot t \r)
+\end{equation}
+zu bestimmen. Die Apparaturkonstante $K$, setzt sich aus der Fallhöhe und Kugelgeometrie zusammen.
+$\rho_{\text{K}}$ und $\rho_{\text{Fl}}$ stehen für die Dichte der Kugel und der Flüssigkeit, während $t$ die
+Fallzeit der Kugel ist.
+Die Fallzeit der Kugel im Viskosimeter wird somit zu einem messbaren Indikator für die Viskosität der 
+Flüssigkeit. Eine längere Fallzeit deutet auf eine höhere Viskosität hin, da die inneren Reibungskräfte 
+stärker wirken und die Kugel langsamer durch die Flüssigkeit gleitet.
+Die Viskosität ist, wie Anfangs erwähnt, oft stark temperaturabhängig. Der Zusammenhang zwischen der
+Viskosität $\eta$ und der Temperatur $T$ einer Flüssigkeit wird oft über die Andradesche Gleichung
+\begin{equation}
+    \eta \l( T \r) =  \symup{A} \symup{exp} \l( \frac{\symup{B}}{T} \r)
+\end{equation}
+beschrieben.
+Hierbei sind $\symup{A}$ und $\symup{B}$ empirische Konstanten, die durch experimentelle Daten bestimmt werden.
+
+\subsection{Laminare Strömung}
+Die laminare Strömung ist ein Fließzustand von Flüssigkeiten oder Gasen, bei dem die Strömungslinien 
+parallel verlaufen und in getrennten Schichten organisiert sind. Im Gegensatz zur turbulenten Strömung, die 
+durch chaotische und wirbelnde Bewegungen gekennzeichnet ist, zeigt die laminare Strömung eine geordnete 
+und stabile Struktur.
+In laminaren Strömungen bewegen sich die Flüssigkeitspartikel in gut definierten Schichten ohne 
+starke Vermischungen zwischen den Schichten. 
+Ob eine Strömung Laminar ist wird über die Reynoldssche Zahl 
+\begin{equation}
+    Re = \frac{L \cdot \rho_{\text{Fl}} \cdot v}{\eta}
+\end{equation}
+bestimmt. Dabei ist $Re$ die Reynoldssche Zahl, $\rho_{\text{Fl}}$ die Dichte der Flüssigkeit, 
+$L$ die Charakteristische Länge und $\eta$ die Dynamische Viskosität. Wird die kritische Reynoldssche Zahl von
+2300 stark unterschritten, so erwartet man eine Laminare Strömung. Für das Höppler-Viskosimeter wird der 
+Röhrendurchmesser als Charakteristische Länge $L$ genommen.
