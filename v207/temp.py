@@ -15,34 +15,34 @@ def eta(K, pk, pfl, t):
 
 
 # known values
-K = 1
-pk = 1000
+K = u.ufloat(0.0238, 0.0013)  # apparatekonstante
+pk = u.ufloat(2.41, 0.05)  # density ball
+d = 15.9417  # diameter of the fallingpipe
 
 # data
 T_, t_runter, t_hoch, pfl = np.genfromtxt("data/temperatur.txt", unpack=True)
-dt, dT, dd = np.genfromtxt("data/messunsicherheiten.txt", unpack=True)
-pfl *= 1e3
+dt, dd = np.genfromtxt("data/messunsicherheiten.txt", unpack=True)
 i = [2 * i for i in range(int(len(pfl) / 2))]
 pfl = pfl[i]
 l = int(len(T_) / 2)
-T = unp.uarray([T_[2 * i] for i in range(l)], dT)  # temperatures
-T = T + 273.5
-T_1 = np.array(1 / unp.nominal_values(T) * 1e3)
+T = np.array([T_[2 * i] for i in range(l)])  # temperatures
+T = T + 273.5  # calculate T in kelvin
+T_1 = np.array(1 / T)
 t = unp.uarray(np.zeros(l), np.zeros(l))
 for i in range(l):
-    h = [t_runter[i], t_runter[i + 1], t_hoch[i], t_hoch[i + 1]]
+    h = [t_runter[2 * i], t_runter[2 * i + 1], t_hoch[2 * i], t_hoch[2 * i + 1]]
     t[i] = u.ufloat(np.mean(h), np.std(h) + dt)  # falltime with error
 
 # calculate data
 viscoity = eta(K, pk, pfl, t)
-ln_v = unp.log(viscoity)
+ln_v = unp.log(viscoity * 1e-3)
 
 # write data
 data = np.array(
     [
-        unp.nominal_values(T),
-        T_1,
-        pfl * 1e-3,
+        T,
+        T_1 * 1e3,
+        pfl,
         unp.nominal_values(t),
         unp.std_devs(t),
         unp.nominal_values(viscoity),
@@ -54,7 +54,7 @@ data = np.array(
 np.savetxt("data/temp.txt", np.column_stack(data), fmt="%.3f")
 
 # linear regression
-params = ucurve_fit(ln_eta, np.flip(T_1), ln_v)
+params = ucurve_fit(ln_eta, np.flip(T_1), np.flip(ln_v))
 A = unp.exp(params[0])
 print("Parameter b =", params[0])
 print("Parameter m =", params[1])
@@ -67,16 +67,16 @@ x = np.linspace(T_1[-1], T_1[0])
 ax.plot(x, unp.nominal_values(ln_eta(x, *params)), label="Regressionsgerade")
 ax.errorbar(
     np.flip(T_1),
-    unp.nominal_values(ln_v),
-    yerr=unp.std_devs(ln_v),
+    unp.nominal_values(np.flip(ln_v)),
+    yerr=unp.std_devs(np.flip(ln_v)),
     fmt="x",
     label="Messwerte",
 )
 ax.set(
-    xlabel=r"$\frac{1}{T} \mathbin{/} (\unit{\milli\kelvin})^{-1}$",
+    xlabel=r"$\frac{1}{T} \mathbin{/} \unit{\kelvin}^{-1}$",
     ylabel=r"$\ln\left(\frac{\eta}{\unit{\pascal\second}}\right)$",
 )
 ax.legend()
-ax.set_xticks(np.arange(3.05, 3.35, 0.05))
+ax.set_xticks(np.arange(0.00305, 0.0034, 0.00005))
 ax.grid()
-fig.savefig("figures/linreg.pdf")
+fig.savefig("build/linreg.pdf")

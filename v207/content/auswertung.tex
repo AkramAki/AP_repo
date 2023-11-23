@@ -30,9 +30,8 @@
 Zur Auswertung der Messwerte wird die Messunsicherheit als Summe der statistischen und systematischen 
 Messunsicherheiten angenommen. Die systematischen Messunsicherheiten sind:
 \begin{itemize}
-\item{$\increment t =\qty{250}{\milli\second}$ Abschätzung der Reaktionszeit}
-\item{$\increment T = \qty{0.5}{\celsius}$}
-\item{$\increment d = \qty{0.005}{\milli\meter}$}
+    \item{Abschätzung der Reaktionszeit $\increment t =\qty{250}{\milli\second}$}
+    \item{$\increment d = \qty{0.01}{\milli\meter}$}
 \end{itemize}
 
 \subsection{Bestimmung Apparaturkonstante}
@@ -130,8 +129,8 @@ die Andradesche Gleichung wie folgt umgeschrieben
 \begin{equation*}
     \ln\left(\eta(T)\right) = \ln(A) + \frac{B}{T}
 \end{equation*}
-Für die lineare Regression werden die Mittelwerte und Standardabweichungen der Zeiten $t$ zu den jeweiligen Temperaturen 
-$T$ aus \autoref{tab:temperaturen} bestimmt.
+In \autoref{tab:temperaturen} sind die Fallzeiten der
+großen Kugel zu verschiedenen Temperaturen aufgeführt.
 \begin{table}
     \centering
     \caption{Messwerte der Fallzeit für verschiedene Temperaturen.}
@@ -167,22 +166,72 @@ $T$ aus \autoref{tab:temperaturen} bestimmt.
         \bottomrule
     \end{tblr}
 \end{table}
-Die Viskosität berechnet sich durch \autoref{eqn:viskosität}. Die Dichte des destillierten Wassers zur Temperatur $T$ wird 
-der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen die Temperaturen in Kelvin umgerechnet werden. 
+Für die lineare Regression muss die Viskosität bestimmt werden, die durch \autoref{eqn:viscosity} gegeben ist. 
+Dafür werden die Mittelwerte und Standardabweichungen der Zeiten $t$, zu den jeweiligen Temperaturen $T$, bestimmt. 
+Die Dichte des destillierten Wassers zur Temperatur $T$ wird der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen
+die Temperaturen in Kelvin umgerechnet werden.
 \begin{table}
     \centering
     \caption{Messwerte der Fallzeit für verschiedene Temperaturen.}
     \label{tab:temperaturen_mittel}
-    \sisetup{table-format = 2.2} 
+    \sisetup{table-format = 1.3} 
     \begin{tblr}{
-        colspec = {S[table-format = 2.2] S S},
-        row{1} = {guard, mode = math}
+        colspec = {S[table-format = 3.3] S S[table-format = 2.3] S S[table-format = 1.3] S[table-format = 1.3]},
+        row{1} = {guard, mode = math},
+        vline{4} = {2}{-}{text=\clap{$\pm$}},
+        vline{7} = {2}{-}{text=\clap{$\pm$}},
+        vline{9} = {2}{-}{text=\clap{$\pm$}},
     }
         \toprule 
-        T \mathbin{/} \unit{\kelvin} & \frac{1}{T} \mathbin{/} \unit{\kelvin}^{-1} & 
-        t \mathbin{/} \unit{\second} & \rho_{Fl} \mathbin{/} \unit{\gram\per\cubic\centi\meter} & 
-        \eta \mathbin{/} \unit{\milli\pascal\second} & \ln\left(\frac{\eta}{\unit{\hecto\pascal\second}}\right)\\
+        T \mathbin{/} \unit{\kelvin} &
+        \frac{1}{T} \mathbin{/} (\unit{\milli\kelvin})^{-1} & 
+        \SetCell[c=2]{c} t \mathbin{/} \unit{\second} & &
+        \rho_{Fl} \mathbin{/} \unit{\gram} (\unit{\cubic\centi\meter})^{-1} & 
+        \SetCell[c=2]{c} \eta \mathbin{/} \unit{\milli\pascal\second} & &
+        \SetCell[c=2]{c} \ln\left(\frac{\eta}{\unit{\hecto\pascal\second}}\right) &\\
         \midrule
+        299.900 & 3.334 & 30.553 & 0.479 & 0.997 & 1.027 & 0.069 & -6.881 & 0.067\\
+        302.500 & 3.306 & 28.648 & 0.436 & 0.996 & 0.964 & 0.064 & -6.944 & 0.067\\
+        306.000 & 3.268 & 27.110 & 0.570 & 0.995 & 0.913 & 0.062 & -6.999 & 0.068\\
+        308.600 & 3.240 & 25.457 & 0.408 & 0.994 & 0.858 & 0.057 & -7.061 & 0.067\\
+        311.500 & 3.210 & 24.515 & 0.389 & 0.993 & 0.827 & 0.055 & -7.098 & 0.067\\
+        314.400 & 3.181 & 23.285 & 0.328 & 0.992 & 0.786 & 0.052 & -7.149 & 0.067\\
+        317.500 & 3.150 & 22.043 & 0.396 & 0.991 & 0.744 & 0.050 & -7.203 & 0.067\\
+        320.400 & 3.121 & 20.998 & 0.381 & 0.989 & 0.710 & 0.048 & -7.250 & 0.067\\
+        323.500 & 3.091 & 19.962 & 0.275 & 0.988 & 0.676 & 0.045 & -7.300 & 0.066\\
+        326.400 & 3.064 & 19.128 & 0.392 & 0.987 & 0.648 & 0.044 & -7.342 & 0.068\\
         \bottomrule
     \end{tblr}
 \end{table}
+Mit diesen Werten wird eine lineare Regression durchgeführt.
+\begin{figure}
+    \centering
+    \includegraphics{build/linreg.pdf}
+    \caption{Lineare Regression.}
+    \label{fig:linreg}
+\end{figure}
+Die Regression liefert die Steigung $m$ und den y-Achsenabschnitt $b$ der Geraden
+\begin{equation*}
+    m = \qty{1683 \pm 23}{\kelvin}\\
+    b = -12.5 \pm 0.07
+\end{equation*}
+Dabei entspricht $m$ der zu bestimmenden Größe $B$. $A$ ergibt sich aus $b$ zu
+\begin{equation*}
+    A = \exp(b) = \qty{3.71(0.27)e-6}{\pascal\second}
+\end{equation*}
+
+\subsection{Bestimmung der Reynoldszahl}
+Es muss noch überprüft werden, ob die Strömungen in diesem Versuch laminar waren. Dazu betrachten wir die
+Reynoldssche Zahl. Bei der kleinen Kugel nur für den Fall $T = \qty{20.5}{\celsius}$, also 
+Raumtemperatur. Für die große Kugel, die bei verschiedenen Temperaturen genutzt wurde, kann folgende Überlegung
+gemacht werden. Die Reynoldsche Zahl wird durch \autoref{eqn:reynold} beschrieben.
+\begin{equation}
+    Re = \frac{d \cdot \rho_{\text{Fl}} \cdot v}{\eta} = \frac{d \cdot \rho_{\text{Fl}} \cdot s}{\eta \cdot t}
+\end{equation} 
+wobei $d = \qty{15.9417}{\milli\meter}$ der Durchmesser des Fallrohrs ist. $Re$ ist proportional zu $v$ und antiproportional zu $\eta$. Da mit
+steigender Temperatur die Fallgeschwindigkeit steigt und die Viskosität abnimmt, wird die Strömung bei maximaler
+Temperatur am turbulentesten. Ist diese Strömung laminar, so sind alle anderen es auch.
+\begin{equation*}
+    Re_{\text{klein}} = 
+    Re_{\text{groß,max}} = 
+\end{equation*}
