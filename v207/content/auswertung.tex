@@ -27,17 +27,25 @@
 %    \label{fig:}
 %\end{figure}
 
+Zur Auswertung der Messwerte wird die Messunsicherheit als Summe der statistischen und systematischen 
+Messunsicherheiten angenommen. Die systematischen Messunsicherheiten sind:
+\begin{itemize}
+\item{$\increment t =\qty{250}{\milli\second}$ Abschätzung der Reaktionszeit}
+\item{$\increment T = \qty{0.5}{\celsius}$}
+    \item{$\increment d = \qty{0.01}{\milli\meter}$}
+\end{itemize}
+
 \subsection{Temperaturabhängigkeit der Viskosität von destilliertem Wasser}
-Theoretisch wird die Temperaturabhängigkeit der Viskosität vieler Flüssigkeiten mithilfe der Andradeschen Gleichung
+Theoretisch wird die Temperaturabhängigkeit der Viskosität vieler Flüssigkeiten mithilfe der Andradeschen \autoref{eqn:andradesche}
 \begin{equation*}
     \eta(T) = A \exp\left(\frac{B}{T}\right)
 \end{equation*} 
 bestimmt. $A$ und $B$ sind dabei Konstanten, die im Folgenden durch eine lineare Regression bestimmt werden. Dazu wird
 die Andradesche Gleichung wie folgt umgeschrieben
 \begin{equation*}
-    \ln\left(\eta(T)\right) = \ln(A) + \frac{B}{A}
+    \ln\left(\eta(T)\right) = \ln(A) + \frac{B}{T}
 \end{equation*}
-Für die lineare Regression werden die Mittelwerte und Standardabweichungen der Zeiten $t$  zu den jeweiligen Temperaturen 
+Für die lineare Regression werden die Mittelwerte und Standardabweichungen der Zeiten $t$ zu den jeweiligen Temperaturen 
 $T$ aus \autoref{tab:temperaturen} bestimmt.
 \begin{table}
     \centering
@@ -74,5 +82,22 @@ $T$ aus \autoref{tab:temperaturen} bestimmt.
         \bottomrule
     \end{tblr}
 \end{table}
-Die Viskosität berechnet sich durch .... Die Dichte des destillierten Wassers zur Temperatur $T$ wird 
+Die Viskosität berechnet sich durch \autoref{eqn:viskosität}. Die Dichte des destillierten Wassers zur Temperatur $T$ wird 
 der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen die Temperaturen in Kelvin umgerechnet werden. 
+\begin{table}
+    \centering
+    \caption{Messwerte der Fallzeit für verschiedene Temperaturen.}
+    \label{tab:temperaturen_mittel}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S[table-format = 2.2] S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T \mathbin{/} \unit{\kelvin} & \frac{1}{T} \mathbin{/} \unit{\kelvin}^{-1} & 
+        t \mathbin{/} \unit{\second} & \rho_{Fl} \mathbin{/} \unit{\gram\per\cubic\centi\meter} & 
+        \eta \mathbin{/} \unit{\milli\pascal\second} & \ln\left(\frac{\eta}{\unit{\hecto\pascal\second}}\right)\\
+        \midrule
+        \bottomrule
+    \end{tblr}
+\end{table}
