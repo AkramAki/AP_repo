@@ -32,8 +32,42 @@ Messunsicherheiten angenommen. Die systematischen Messunsicherheiten sind:
 \begin{itemize}
 \item{$\increment t =\qty{250}{\milli\second}$ Abschätzung der Reaktionszeit}
 \item{$\increment T = \qty{0.5}{\celsius}$}
-    \item{$\increment d = \qty{0.01}{\milli\meter}$}
+\item{$\increment d = \qty{0.01}{\milli\meter}$}
 \end{itemize}
+
+\subsection{Bestimmung Apparaturkonstante}
+Um die Apparaturkonstante der Großen Kugel zu bestimmen stellen \autoref{eqn:viscosity} nach K um 
+und erhalten 
+\begin{equation}
+    K = \frac{\eta}{\l( \rho_{\text{K}} - \rho_{\text{Fl}} \r) \cdot t} 
+\end{equation}
+Um $K$ zu bestimmen, müssen $\eta$, $rho_{\text{K}}$, $\rho_{\text{Fl}}$ und $t$ bestimmt werden.
+Über \autoref{tab:K_gross} ergibt sich 
+$\bar{t} = \qty{34.08(0.4)}{\second}$
+
+%%%%%           start table KugelGross            %%%%%
+\begin{table}
+    \centering
+    \caption{Messwerte der Fallzeit der großen Kugel.}
+    \label{tab:K_gross}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        t_{runter} \mathbin{/} \unit{\second} & t_{hoch} \mathbin{/} \unit{\second}\\
+        \midrule
+        34.16 & 34.46 \\
+        33.90 & 34.35 \\
+        33.81 & 33.89 \\
+        33.95 & 34.38 \\
+        33.89 & 34.01 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+%%%%%           end table KugelGross            %%%%%
+
 
 \subsection{Temperaturabhängigkeit der Viskosität von destilliertem Wasser}
 Theoretisch wird die Temperaturabhängigkeit der Viskosität vieler Flüssigkeiten mithilfe der Andradeschen \autoref{eqn:andradesche}
