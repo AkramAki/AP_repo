@@ -107,10 +107,8 @@ H = (
     B_Toroid(_I, 595, 13.5 * 1e2) / const.mu_0 * 1e3
 )  ###The parameters are know from our experiment n = 595 , r = 13.5cm and _I was measured
 
-#We known that mu_0 * M = B_measured - mu_0 * H_toroid     and define M_mu0 as mu_0 * M
-M_mu0 = (
-    B - const.mu_0 * H
-)
+# We known that mu_0 * M = B_measured - mu_0 * H_toroid     and define M_mu0 as mu_0 * M
+M_mu0 = B - const.mu_0 * H
 
 # Split our measurements in 3 different arrays (up,down,up)
 index = (0, 0)  # index of sättigung
@@ -140,36 +138,45 @@ M1 = M_mu0[0 : index[0]]
 M2 = M_mu0[index[0] + 1 : index[1]]
 M3 = M_mu0[index[1] + 1 :]
 
-#_B1 = B[1 : index[0] - 1]
-#_B2 = B[index[0] + 1 : index[1] - 1]
-#_B3 = B[index[1] + 1 :]
+# _B1 = B[1 : index[0] - 1]
+# _B2 = B[index[0] + 1 : index[1] - 1]
+# _B3 = B[index[1] + 1 :]
 
 
 ####         plot H against M * mu_0 for Hysterese curve  ####
 fig, ax = plt.subplots(layout="constrained")
 
 #  plot H against M * mu_0 while outer field decreases
-ax.plot(
-    H2, M2, ".", label="Hysteresekurve"
-)  
+ax.plot(H2, M2, ".", label="Hysteresekurve")
 
 # plot H against M * mu_0 while outer field increases
-ax.plot(
-    H3, M3, ".", label="Hysteresekurve"
-)  
+ax.plot(H3, M3, ".", label="Hysteresekurve")
 
 # plot neukurve
-ax.plot(H1, M1, ".", label="Neukurve")  
+ax.plot(H1, M1, ".", label="Neukurve")
 
 ###plot special points ###
 # highest and lowest value (Sättigung)
-ax.plot([H[index[0]], H[index[1]]], [M_mu0[index[0]], M_mu0[index[1]]], "*", label="Sättigung")
+ax.plot(
+    [H[index[0]], H[index[1]]],
+    [M_mu0[index[0]], M_mu0[index[1]]],
+    "*",
+    label="Sättigung",
+)
 # plot remanenz (I = 0)
 ax.plot(
-    [H[index2[0]], H[index2[1]]], [M_mu0[index2[0]], M_mu0[index2[1]]], "*", label="Remanenz"
+    [H[index2[0]], H[index2[1]]],
+    [M_mu0[index2[0]], M_mu0[index2[1]]],
+    "*",
+    label="Remanenz",
 )
 # plot koerzitif force (B = 0)
-ax.plot([H[index3], -H[index3]], [M_mu0[index3], M_mu0[index3]], "*", label="Koerzitivfeldstärke")
+ax.plot(
+    [H[index3], -H[index3]],
+    [M_mu0[index3], M_mu0[index3]],
+    "*",
+    label="Koerzitivfeldstärke",
+)
 
 # Add Koordinate Systeme
 ax.grid()
@@ -196,10 +203,10 @@ I_1 = unp.ufloat(I, 0.1)
 l_2 = unp.ufloat(l2, 0.01)
 I_2 = unp.ufloat(I, 0.1)
 
-print(B_feld(I_1, l_1, n1)) 
+print(B_feld(I_1, l_1, n1))
 print(B_feld(I_2, l_2, n2))
 
-#n = 595 , r = 13.5 cm 
+# n = 595 , r = 13.5 cm
 I_saettigung1 = unp.ufloat(_I[index[0]], 0.1)
 I_saettigung2 = unp.ufloat(_I[index[1]], 0.1)
 I_koerzitif = unp.ufloat(_I[index3], 0.1)
@@ -208,6 +215,6 @@ I_remanenz2 = unp.ufloat(_I[index2[1]], 0.1)
 
 print("Saettigung1 = ", B[index[0]] - B_Toroid(I_saettigung1, 595, 13.5 * 1e2) * 1e3)
 print("Saettigung2 = ", B[index[1]] - B_Toroid(I_saettigung2, 595, 13.5 * 1e2) * 1e3)
-print("Koerzitif1 = ", B_Toroid(I_koerzitif, 595, 13.5 * 1e2 ) / const.mu_0 * 1e3)
+print("Koerzitif1 = ", B_Toroid(I_koerzitif, 595, 13.5 * 1e2) / const.mu_0 * 1e3)
 print("Remanenz1 = ", B[index2[0]] - B_Toroid(I_remanenz1, 595, 13.5 * 1e2) * 1e3)
 print("Remanenz2 = ", B[index2[1]] - B_Toroid(I_remanenz2, 595, 13.5 * 1e2) * 1e3)
