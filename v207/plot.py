@@ -4,7 +4,7 @@ import uncertainties as unp
 
 t_runter, t_hoch = np.genfromtxt("data/kugelKlein.txt", unpack=True)
 t = np.concatenate((t_runter,t_hoch))
-reactionTime = 170 * 1e-3  #milliseconds
+reactionTime = 250 * 1e-3  #milliseconds
 
 #mittelwert
 mean_t_kl = np.mean(t)
@@ -18,7 +18,6 @@ print("Mean of t_klein and error",mean_t_kl, error_t_kl)
 
 t_runter, t_hoch = np.genfromtxt("data/kugelGross.txt", unpack=True)
 t = np.concatenate((t_runter,t_hoch))
-reactionTime = 170 * 1e-3  #milliseconds
 
 #mittelwert
 mean_t_gr = np.mean(t)

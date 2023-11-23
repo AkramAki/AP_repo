@@ -46,13 +46,12 @@ Die Bestimmung von $K$ für die große Kugel erfordert die Messung von
 $\eta$, $\rho_{\text{K}}$, $\rho_{\text{Fl}}$ und $t$.
 Im folgenden werden die notwendigen Größen berechnet.  
 
-Die mittleren Fallzeiten der kleinen und großen Kugel ergeben sich aus \autoref{tab:K_gross} und \autoref{tab:K_gross}
-zu $\bar{t_{\text{klein}}} = \qty{12.0795(0.2536)}{\second}$ und $\bar{t_{\text{groß}}} = \qty{34.08(0.4)}{\second}$.
-Durch Verwendung der gegebenen Massen und gemessenen Radien beider Kugeln werden die Dichte der Kugel über die
+Die mittleren Fallzeiten der kleinen und großen Kugel ergeben sich aus \autoref{tab:K_gross}
+zu $\bar{t_{\text{klein}}} = \qty{12.0795(0.3336)}{\second}$ und $\bar{t_{\text{groß}}} = \qty{34.08(0.48)}{\second}$.
+Durch Verwendung der gegebenen Massen und gemessenen Radien beider Kugeln werden die Dichten der Kugeln über die
 Formeln
 \begin{equation}
-    V = \frac{4}{3}\pi r^3 \\
-    \rho = \frac{m}{V}
+    V = \frac{4}{3}\pi r^3 \quad \mathrm{und} \quad \rho = \frac{m}{V}
 \end{equation}
 bestimmt.
 
@@ -61,10 +60,17 @@ bestimmt.
     m_{\text{groß}} &= \qty{4.9528}{\gram}   &  r_{\text{groß}} &= \qty{15.77(0.005)}{\milli\meter} 
 \end{align*}
 
-Die Volumina berechnen sich zu $V_{\text{klein}} = \qty{1.99(0.04)}{\centi\meter\cubed}$ und
-$V_{\text{groß}} = \qty{2.05(0.04)}{\centi\meter\cubed}$. 
-Daraus berechnen sich $\rho_{\text{klein}} = \qty{2.24(0.04)}{\gram\per\centi\meter\cubed}$ und
-$\rho_{\text{groß}} = \qty{2.41(0.05)}{\gram\per\centi\meter\cubed}$
+Die Volumina berechnen sich zu 
+\begin{equation*}
+    V_{\text{klein}} = \qty{1.99(0.04)}{\centi\meter\cubed} \quad \mathrm{und} \quad
+    V_{\text{groß}} = \qty{2.05(0.04)}{\centi\meter\cubed}
+\end{equation*}
+
+Daraus berechnen sich 
+\begin{equation*}
+    \rho_{\text{klein}} = \qty{2.24(0.04)}{\gram\per\centi\meter\cubed} \quad \mathrm{und} \quad
+    \rho_{\text{groß}} = \qty{2.41(0.05)}{\gram\per\centi\meter\cubed}
+\end{equation*}
 
 Die Apparturkonstante der kleinen Kugel ist als 
 $K_{\text{kl}} = \qty{0.07640}{\meter\pascal\centi\meter\cubed\per\gram}$ gegeben.
@@ -77,27 +83,37 @@ berechnet.
 
 Durch Verwendung von \autoref{eqn:auswertung_K} wird mit $\rho_{\text{groß}}$, $\rho_{\text{Fl}}$, 
 $\bar{t_{\text{groß}}}$ und der errechneten Viskosität $\eta$ ergibt sich
-$K_{\text{gr}} = \qty{0.0238(0.0013)}{\meter\pascal\centi\meter\cubed\per\gram}$.
+$K_{\text{gr}} = \qty{0.0238(0.0014)}{\meter\pascal\centi\meter\cubed\per\gram}$.
 
 
 %%%%%           start table KugelGross            %%%%%
 \begin{table}
     \centering
-    \caption{Messwerte der Fallzeit der großen Kugel.}
+    \caption{Messwerte der Fallzeit der großen und kleinen Kugel mit Fallhöhe $\increment h$.}
     \label{tab:K_gross}
     \sisetup{table-format = 2.2} 
     \begin{tblr}{
-        colspec = {S S},
-        row{1} = {guard, mode = math}
+        colspec = {S S S S},
+        row{1} = {guard},
+        row{2} = {guard, mode = math}
     }
         \toprule 
+        \SetCell[c=2]{c} Große Kugel ($\increment h = \qty{5}{\centi\meter}$) & & 
+        \SetCell[c=2]{c} Kleine Kugel ($\increment h = \qty{10}{\centi\meter}$) & \\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
+        t_{runter} \mathbin{/} \unit{\second} & t_{hoch} \mathbin{/} \unit{\second} &
         t_{runter} \mathbin{/} \unit{\second} & t_{hoch} \mathbin{/} \unit{\second}\\
         \midrule
-        34.16 & 34.46 \\
-        33.90 & 34.35 \\
-        33.81 & 33.89 \\
-        33.95 & 34.38 \\
-        33.89 & 34.01 \\
+        34.16 & 34.46 & 12.06 & 12.27 \\
+        33.90 & 34.35 & 12.06 & 12.07 \\
+        33.81 & 33.89 & 12.15 & 12.12 \\
+        33.95 & 34.38 & 12.12 & 12.27 \\
+        33.89 & 34.01 & 12.01 & 12.04 \\
+              &       & 12.15 & 12.06 \\
+              &       & 12.13 & 12.04 \\
+              &       & 12.01 & 12.07 \\
+              &       & 11.95 & 12.01 \\
+              &       & 12.04 & 11.96 \\
         \bottomrule
     \end{tblr}
 \end{table}
