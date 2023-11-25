@@ -35,6 +35,7 @@ for i in range(l):
 
 # calculate data
 viscoity = eta(K, pk, pfl, t)
+print("Viscosity is ",viscoity[-1], "    For T = ", T[-1] - 273.5)
 ln_v = unp.log(viscoity * 1e-3)
 
 # write data
