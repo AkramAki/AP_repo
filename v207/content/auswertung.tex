@@ -1,4 +1,3 @@
-\newpage
 \section{Auswertung}
 \label{sec:Auswertung}
 
@@ -119,7 +118,6 @@ $K_{\text{gr}} = \qty{0.0238(0.0014)}{\meter\pascal\centi\meter\cubed\per\gram}$
 \end{table}
 %%%%%           end table KugelGross            %%%%%
 
-
 \subsection{Temperaturabhängigkeit der Viskosität von destilliertem Wasser}
 Theoretisch wird die Temperaturabhängigkeit der Viskosität vieler Flüssigkeiten mithilfe der Andradeschen \autoref{eqn:andradesche}
 \begin{equation*}
@@ -171,7 +169,6 @@ Für die lineare Regression muss die Viskosität bestimmt werden, die durch \aut
 Dafür werden die Mittelwerte und Standardabweichungen der Zeiten $t$ zu den jeweiligen Temperaturen $T$ bestimmt. 
 Die Dichte des destillierten Wassers zur Temperatur $T$ wird der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen
 die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine lineare Regression durchgeführt.
-\newpage
 \begin{table}
     \centering
     \caption{Für die Regression benötigte Werte.}
@@ -183,7 +180,7 @@ die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine linea
         vline{4} = {2}{-}{text=\clap{$\pm$}},
         vline{7} = {2}{-}{text=\clap{$\pm$}},
         vline{9} = {2}{-}{text=\clap{$\pm$}},
-    }
+        }
         \toprule 
         T \mathbin{/} \unit{\kelvin} &
         \frac{1}{T} \mathbin{/} (\unit{\milli\kelvin})^{-1} & 
@@ -202,9 +199,10 @@ die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine linea
         320.4 & 3.121 & 20.998 & 0.381 & 0.989 & 0.710 & 0.048 & -7.250 & 0.067\\
         323.5 & 3.091 & 19.962 & 0.275 & 0.988 & 0.676 & 0.045 & -7.300 & 0.066\\
         326.4 & 3.064 & 19.128 & 0.392 & 0.987 & 0.648 & 0.044 & -7.342 & 0.068\\
-        \bottomrule
+        \bottomrule 
     \end{tblr}
 \end{table}
+\newpage
 \begin{figure}
     \centering
     \includegraphics{build/linreg.pdf}
@@ -221,8 +219,9 @@ Dabei entspricht $m$ der zu bestimmenden Größe $B$. $A$ ergibt sich aus $b$ zu
     A = \exp(b) &= \qty{3.71(0.27)e-6}{\pascal\second} \\
     B &= -12.5 \pm 0.07
 \end{align*}
-Es werden nun die gemessenen Viskositäten aus \autoref{tab:temperaturen_mittel} mit
+Es werden außerdem die gemessenen Viskositäten aus \autoref{tab:temperaturen_mittel} mit
 den Literaturwerten \cite{Viskositaet_wasser} verglichen.
+\newpage
 \begin{figure}
     \centering
     \includegraphics{build/viskos.pdf}
