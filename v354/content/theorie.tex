@@ -1,0 +1,70 @@
+\section{Theorie}
+\label{sec:Theorie}
+
+\subsection{Der $RLC$-Kreis}
+Kondensatoren und Spulen wirken in elektrischen Kreisen als Energiespeicher.
+Zusammen in einem $LC$ Kreis, wie in \autoref{fig:lc} 
+dargestellt, bilden sie ein schwingungsfähiges System.
+In der Realität ist ein solcher Schwingkreis nicht zu realisierbar, da elektrische 
+Bauteile einen Widerstand besitzen. Folglich wird aus dem $LC$-Kreis ein $RLC$-Kreis. Dieser ist
+in \autoref{fig:rlc} dargestellt.
+\begin{figure}
+    \begin{subfigure}{0.48 \textwidth}
+        \centering
+        \includegraphics[height=2cm]{figures/lc.jpeg}
+        \caption{Der $LC$-Kreis.}
+        \label{fig:lc}   
+    \end{subfigure}
+    \begin{subfigure}{0.48 \textwidth}
+        \centering
+        \includegraphics[height=3cm]{figures/rlc.jpeg}
+        \caption{Der $RLC$-Kreis.}
+        \label{fig:rlc}   
+    \end{subfigure}
+    \caption{Elektrische Schwinkreise.\cite{Versuchsanleitung}}
+\end{figure}
+
+Es soll nun mathematisch das Verhalten des $RLC$-Kreises bestimmt werden.
+Dazu wird mithilfe der Kirchhoff'schen Gesetze die DGL bestimmt, die den
+$RLC$-Kreis beschreibt:
+\begin{equation}
+    U_R + U_L + U_C = 0
+    \label{eqn:rlc_dgl}
+\end{equation}
+Wir verwenden nun, dass
+\begin{align*}
+    U_R &= RI &
+    U_L &= L\dot{I} &
+    U_C &= \frac{Q}{C}
+\end{align*}
+Damit kann \autoref{eqn:rlc_dgl} umgeschrieben werden zu
+\begin{equation*}
+    \ddot{I} + \frac{R}{L} \, \dot{I} + \frac{1}{LC} \, I = 0
+\end{equation*}
+Wir führen nun die Größen 
+\begin{align*}
+    \gamma &\defeq \frac{R}{2L} & \Omega_0 &\defeq \sqrt{\frac{1}{LC}}
+\end{align*}
+ein. Der Grund dafür wird im Folgenden ersichtlich. Es ergibt sich somit
+die DGL zu
+\begin{equation}
+    \ddot{I} + 2 \, \gamma \, \dot{I} + \Omega_0^2 \, I = 0
+    \label{eqn:rlc}
+\end{equation}
+Zur Lösung der DGL wird ein exponential Ansatz gemacht
+\begin{equation*}
+    I(t) = A \, \E^{\Omega \,t}
+\end{equation*}
+Einsetzen in \autoref{eqn:rlc} ergibt
+\begin{equation*}
+    \Omega^2 + 2 \, \gamma \, \Omega + \Omega_0^2 = 0
+    \implies \Omega_{1/2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}
+\end{equation*}
+Die Lösung lässt sich mit $\omega \defeq \sqrt{\gamma^2 - \omega_0^2}$ schreiben als
+\begin{equation}
+    I(t) = \E^{-\gamma \, t} \left(A_1 \, \E^{\omega \, t} + A_2 \, \E^{- \omega \, t}\right)
+\end{equation}
+Das Physikalische Verhalten des $RLC$-Kreises hängt stark von
+$\omega$ ab. Es müssen nun verschiedene Fälle unterschieden werden.
+
+\subsubsection{Der Schwingfall}

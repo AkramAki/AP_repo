@@ -167,7 +167,6 @@
   \mathinner{\symup{d} #1}
 }
 \ExplSyntaxOff
-
 %mit \v kann man nun Vektoren schreiben
 \ExplSyntaxOn
 \let\vaccent=\v              % alten Befehl kopieren
@@ -209,6 +208,10 @@
 %mit \abs* wachsen Betragsstriche mit
 \DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
 \DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+%definierendes gleich
+\newcommand{\defeq}{\vcentcolon=}
+\newcommand{\eqdef}{=\vcentcolon}
 
 %fuer mitwachsende klammern
 \setlength{\delimitershortfall}{-1sp}
