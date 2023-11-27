@@ -130,46 +130,65 @@ die Andradesche Gleichung wie folgt umgeschrieben
 \end{equation*}
 In \autoref{tab:temperaturen} sind die Fallzeiten der
 großen Kugel zu verschiedenen Temperaturen aufgeführt.
+Für die lineare Regression muss die Viskosität bestimmt werden, die durch \autoref{eqn:viscosity} gegeben ist. 
+Dafür werden die Mittelwerte und Standardabweichungen der Zeiten $t$ zu den jeweiligen Temperaturen $T$ bestimmt. 
+Die Dichte des destillierten Wassers zur Temperatur $T$ wird der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen
+die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine lineare Regression durchgeführt.
+
+\begin{figure}
+    \centering
+    \includegraphics{build/linreg.pdf}
+    \caption{Lineare Regression.}
+    \label{fig:linreg}
+\end{figure}
+\newpage
+Die Regression liefert die Steigung $m$ und den y-Achsenabschnitt $b$ der Geraden
+\begin{align*}
+    m &= -12.5 \pm 0.07 &
+    b &= -12.5 \pm 0.07
+\end{align*}
+Dabei entspricht $m$ der zu bestimmenden Größe $B$. $A$ ergibt sich aus $b$ zu
+\begin{align*}
+    A = \exp(b) &= \qty{3.71(0.27)e-6}{\pascal\second} \\
+    B &= -12.5 \pm 0.07
+\end{align*}
+Es werden außerdem die gemessenen Viskositäten aus \autoref{tab:temperaturen_mittel} mit
+den Literaturwerten \cite{Viskositaet_wasser} verglichen.
+\begin{figure}
+    \centering
+    \includegraphics{build/viskos.pdf}
+    \caption{Vergleich der gemessenen Viskosität mit den Literaturwerten.}
+    \label{fig:fehler}
+\end{figure}
+\newpage
 \begin{table}
     \centering
     \caption{Messwerte der Fallzeit für verschiedene Temperaturen.}
     \label{tab:temperaturen}
     \sisetup{table-format = 2.2} 
     \begin{tblr}{
-        colspec = {S[table-format = 2.2] S S},
+        colspec = {S[table-format = 2.1] S S S[table-format = 2.1] S S},
         row{1} = {guard, mode = math}
     }
         \toprule 
+        T \mathbin{/} \unit{\celsius} & t_{runter} \mathbin{/} \unit{\second} & t_{hoch} \mathbin{/} \unit{\second}&
         T \mathbin{/} \unit{\celsius} & t_{runter} \mathbin{/} \unit{\second} & t_{hoch} \mathbin{/} \unit{\second}\\
         \midrule
-        26.4  &  30.76  &  30.20 \\
-        26.4  &  30.75  &  30.50 \\
-        29.0  &  28.61  &  28.36 \\   
-        29.0  &  28.83  &  28.79 \\
-        32.5  &  27.41  &  27.15 \\   
-        32.5  &  26.58  &  27.30 \\
-        35.1  &  25.36  &  25.38 \\   
-        35.1  &  25.36  &  25.73 \\
-        38.0  &  24.44  &  24.60 \\   
-        38.1  &  24.69  &  24.33 \\
-        40.9  &  23.36  &  23.24 \\   
-        40.9  &  23.36  &  23.18 \\
-        44.0  &  22.09  &  21.92 \\   
-        44.0  &  22.26  &  21.90 \\
-        46.9  &  21.21  &  20.88 \\   
-        46.9  &  21.00  &  20.90 \\
-        50.0  &  19.96  &  19.93 \\   
-        50.9  &  19.96  &  20.00 \\
-        52.9  &  19.29  &  19.06 \\   
-        52.9  &  18.93  &  19.23 \\
+        26.4  &  30.76  &  30.20 &  40.9  &  23.36  &  23.24 \\
+        26.4  &  30.75  &  30.50 &  40.9  &  23.36  &  23.18 \\
+        29.0  &  28.61  &  28.36 &  44.0  &  22.09  &  21.92 \\   
+        29.0  &  28.83  &  28.79 &  44.0  &  22.26  &  21.90 \\
+        32.5  &  27.41  &  27.15 &  46.9  &  21.21  &  20.88 \\   
+        32.5  &  26.58  &  27.30 &  46.9  &  21.00  &  20.90 \\
+        35.1  &  25.36  &  25.38 &  50.0  &  19.96  &  19.93 \\   
+        35.1  &  25.36  &  25.73 &  50.9  &  19.96  &  20.00 \\
+        38.0  &  24.44  &  24.60 &  52.9  &  19.29  &  19.06 \\   
+        38.0  &  24.69  &  24.33 &  52.9  &  18.93  &  19.23 \\               
         \bottomrule
     \end{tblr}
 \end{table}
-Für die lineare Regression muss die Viskosität bestimmt werden, die durch \autoref{eqn:viscosity} gegeben ist. 
-Dafür werden die Mittelwerte und Standardabweichungen der Zeiten $t$ zu den jeweiligen Temperaturen $T$ bestimmt. 
-Die Dichte des destillierten Wassers zur Temperatur $T$ wird der Quelle \cite{Wasserdichte} entnommen. Außerdem müssen
-die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine lineare Regression durchgeführt.
-\begin{table}
+
+\begin{table}[hbt!]
     \centering
     \caption{Für die Regression benötigte Werte.}
     \label{tab:temperaturen_mittel}
@@ -203,32 +222,6 @@ die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine linea
     \end{tblr}
 \end{table}
 \newpage
-\begin{figure}
-    \centering
-    \includegraphics{build/linreg.pdf}
-    \caption{Lineare Regression.}
-    \label{fig:linreg}
-\end{figure}
-Die Regression liefert die Steigung $m$ und den y-Achsenabschnitt $b$ der Geraden
-\begin{align*}
-    m &= -12.5 \pm 0.07 &
-    b &= -12.5 \pm 0.07
-\end{align*}
-Dabei entspricht $m$ der zu bestimmenden Größe $B$. $A$ ergibt sich aus $b$ zu
-\begin{align*}
-    A = \exp(b) &= \qty{3.71(0.27)e-6}{\pascal\second} \\
-    B &= -12.5 \pm 0.07
-\end{align*}
-Es werden außerdem die gemessenen Viskositäten aus \autoref{tab:temperaturen_mittel} mit
-den Literaturwerten \cite{Viskositaet_wasser} verglichen.
-\newpage
-\begin{figure}
-    \centering
-    \includegraphics{build/viskos.pdf}
-    \caption{Vergleich der gemessenen Viskosität mit den Literaturwerten.}
-    \label{fig:fehler}
-\end{figure}
-
 \subsection{Bestimmung der Reynoldszahl}
 Es muss noch überprüft werden, ob die Strömungen in diesem Versuch laminar waren. Dazu betrachten wir die
 Reynoldssche Zahl. Bei der kleinen Kugel nur für den Fall $T = \qty{20.5}{\celsius}$, also 
