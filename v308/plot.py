@@ -103,12 +103,13 @@ _I, B = np.genfromtxt(Hysterese, unpack=True)
 
 # Calculate H for toroid in air   In a toroid coil is H = B / mu_0   where B is the expected B for our
 # measured I not our measured B
-H = (
-    B_Toroid(_I, 595, 13.5 * 1e2) / const.mu_0 * 1e3
+H = ( #H is A/m
+    B_Toroid(_I, 595, 13.5 * 1e-2) / const.mu_0
 )  ###The parameters are know from our experiment n = 595 , r = 13.5cm and _I was measured
 
 # We known that mu_0 * M = B_measured - mu_0 * H_toroid     and define M_mu0 as mu_0 * M
-M_mu0 = B - const.mu_0 * H
+#       B was mT now T
+M_mu0 = B * 1e-3 - const.mu_0 * H
 
 # Split our measurements in 3 different arrays (up,down,up)
 index = (0, 0)  # index of sättigung
@@ -129,6 +130,9 @@ for i in range(0, len(_I) - 1):
             index2 = index2[0], i
     if B[i] == 0:
         index3 = i
+
+#Change H to A/m  1e3  and convert back later
+H *= 1e-3
 
 H1 = H[0 : index[0]]
 H2 = H[index[0] + 1 : index[1]]
@@ -175,7 +179,7 @@ ax.plot(
     [H[index3], -H[index3]],
     [M_mu0[index3], M_mu0[index3]],
     "*",
-    label="Koerzitivfeldstärke",
+    label="Koerzitivfeldstärke", 
 )
 
 # Add Koordinate Systeme
@@ -184,8 +188,8 @@ ax.axhline(0, color="black", linewidth=0.5)
 ax.axvline(0, color="black", linewidth=0.5)
 
 ax.set(
-    xlabel=r"$H \mathbin{/} \unit{\ampere\per\meter}$",
-    ylabel=r"$M \cdot \mu_0 \mathbin{/} \unit{\milli\tesla}$",
+    xlabel=r"$H \mathbin{/} \unit{\ampere\per\meter} * 1e3$",
+    ylabel=r"$M \cdot \mu_0 \mathbin{/} \unit{\tesla}$",
 )
 
 # get handles and labels
@@ -195,6 +199,8 @@ order = [2, 0, 1]
 
 ax.legend()
 fig.savefig("build/Hysterese.pdf")
+#Convert H back to A/m as mentioned before 
+H *= 1e3
 #######             Ende Hysterese Kurve              ######
 
 l_1 = unp.ufloat(l1, 0.01)
@@ -213,8 +219,33 @@ I_koerzitif = unp.ufloat(_I[index3], 0.1)
 I_remanenz1 = unp.ufloat(_I[index2[0]], 0.1)
 I_remanenz2 = unp.ufloat(_I[index2[1]], 0.1)
 
-print("Saettigung1 = ", B[index[0]] - B_Toroid(I_saettigung1, 595, 13.5 * 1e2) * 1e3)
-print("Saettigung2 = ", B[index[1]] - B_Toroid(I_saettigung2, 595, 13.5 * 1e2) * 1e3)
-print("Koerzitif1 = ", B_Toroid(I_koerzitif, 595, 13.5 * 1e2) / const.mu_0 * 1e3)
-print("Remanenz1 = ", B[index2[0]] - B_Toroid(I_remanenz1, 595, 13.5 * 1e2) * 1e3)
-print("Remanenz2 = ", B[index2[1]] - B_Toroid(I_remanenz2, 595, 13.5 * 1e2) * 1e3)
+print("Saettigung1 = ", B[index[0]] - B_Toroid(I_saettigung1, 595, 13.5 * 1e-2) * 1e3)
+print("Saettigung2 = ", B[index[1]] - B_Toroid(I_saettigung2, 595, 13.5 * 1e-2) * 1e3)
+print("Koerzitif1 = ", B_Toroid(I_koerzitif, 595, 13.5 * 1e-2) / const.mu_0)
+print("Remanenz1 = ", B[index2[0]] - B_Toroid(I_remanenz1, 595, 13.5 * 1e-2) * 1e3)
+print("Remanenz2 = ", B[index2[1]] - B_Toroid(I_remanenz2, 595, 13.5 * 1e-2) * 1e3)
+
+
+##Polyfit for differential permeability
+#M1 is Magnetisierung for Neukurve and H1 is the correct H for Neukurve
+H1 = H[0 : index[0]+1]
+M1 = M_mu0[0 : index[0]+1]
+c = np.polyfit(H1,M1, deg=5)
+print("Highest power Coefficieant first: ", c)
+x = np.linspace(H[0],H[-1], 100)
+ax.plot(x * 1e-3, np.polyval(c,x), label="FitFkt")
+ax.legend()
+fig.savefig("build/Hysterese_With_Polynom.pdf")
+
+def poly_prime(_c):
+    n = len(_c)
+    c = _c[0:n-1]  #n-1 cause the last c is 0 after a derivitive
+    for i in range(0,n-1):
+        c[i] *= (n-1-i)
+    return c
+print("Highest power Coefficieant first: ", poly_prime(c)) 
+
+#p is in T and an approximation for B so 1e3 changes to mT
+print("DiffPermea für H = 0: " , 1/const.mu_0 * np.polyval(poly_prime(c),0)) 
+print("DiffPermea für H = 6.59: " , 1/const.mu_0 * np.polyval(poly_prime(c),6.59)) 
+print(69.35 * 6.59 * const.mu_0)

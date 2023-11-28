@@ -5,32 +5,32 @@ bewegte Ladungsträger Magnetfelder erzeugen, welche durch ein Vektorfeld $\v{B}
 Physikalisch setzt sich $\v{B}$ zusammen aus
 %
 \begin{equation}
-    \v{B} = \mu_0 (\v{H} + \v{M}) = \mu_0 \mu_r \v{H}
+    \v{B} = \mu_0 (\v{H} + \v{M}) = \mu_0 \mu_r \v{H} .
     \label{eqn:bfeld}
 \end{equation}
 
 \subsection{Magnetfelder verschiedener Spulenanordnungen}
 
 Das $\v{H}$-Feld aus \autoref{eqn:bfeld}, auch magnetische Erregung genannt, entspricht dem Anteil des $\v{B}$-Feldes,
-welcher durch elektrische Ströme erzeugt wird. Dieses Feld ergibt sich aus dem Biot-Savart Gesetz
+welcher durch elektrische Ströme erzeugt wird. Dieses Feld ergibt sich aus dem Biot-Savart Gesetz:
 %
 \begin{equation}
-    \v{B}(\v{r}) = \frac{\mu_0 I}{4\pi} \oint_\Gamma \frac{\dif{\v{l}} \times (\v{r}-\v{r\prime})}{\abs{\v{r}-\v{r\prime}}^3} 
+    \v{B}(\v{r}) = \frac{\mu_0 I}{4\pi} \oint_\Gamma \frac{\dif{\v{l}} \times (\v{r}-\v{r\prime})}{\abs{\v{r}-\v{r\prime}}^3} .
 \end{equation}
 %
 Wobei $\Gamma$ eine geschlossene Leiterschleife ist, die von dem Strom $I$ durchflossen wird. \\
 Mithilfe dieses Gesetzes ergibt sich unter anderem das Magnetfeld eines stromdurchflossenen Leiterringes mit $n$ 
-Windungen entlang seiner Mittelpunktachse
+Windungen entlang seiner Mittelpunktachse zu
 %
 \begin{equation}
-    \v{B}(x) = \frac{\mu_0 I}{2} \, \frac{R^2}{{(R^2+x^2)}^{3/2}} \, \v{e_x}
+    \v{B}(x) = \frac{\mu_0 I}{2} \, \frac{R^2}{{(R^2+x^2)}^{3/2}} \, \v{e_x} .
     \label{eqn:leiter}
 \end{equation}
 
 \begin{figure}
     \centering
     \includegraphics[width = 0.3 \textwidth]{content/figures/fig1.png}
-    \caption{Stromdurchflossener Leiterring.\cite{Versuchsanleitung}}
+    \caption{Stromdurchflossener Leiterring \cite{Versuchsanleitung}.}
     \label{fig:fig1}
 \end{figure}
 
@@ -39,18 +39,18 @@ Windungen entlang seiner Mittelpunktachse
 Ein Spulenpaar, welches aus zwei wie in \autoref{fig:fig1} 
 dargestellten Spulen besteht, wird Helmholtz-Spulenpaar genannt. Dabei sind die Spulen so angeordnet, dass die Spulenachsen 
 aufeinander liegen und der Abstand der Mittelpunkte genau $R$ beträgt. Beide Spulen durchströmt gleichsinnig ein Strom $I$.
-Das dabei entstehende Magnetfeld lässt sich durch Superposition zweier $\v{B}$-Felder wie in \autoref{eqn:leiter} bestimmen
+Das dabei entstehende Magnetfeld lässt sich durch Superposition zweier $\v{B}$-Felder wie in \autoref{eqn:leiter} bestimmen über
 %
 \begin{equation}
-    \v{B}(x) = \frac{\mu_0 I R^2}{2} \left(\frac{1}{{(R^2 + (x-a)^2)}^{3/2}} + \frac{1}{{(R^2 + (x+a)^2)}^{3/2}}\right) \, \v{e_x}
+    \v{B}(x) = \frac{\mu_0 I R^2}{2} \left(\frac{1}{{(R^2 + (x-a)^2)}^{3/2}} + \frac{1}{{(R^2 + (x+a)^2)}^{3/2}}\right) \, \v{e_x} .
     \label{eqn:helmholtz}
 \end{equation}
 %
 Dabei ist $a$ der halbe Abstand der Spulen zu einander. Für $a = R/2$ gilt
 %
 \begin{align*}
-    \partial_x \, \v{B} \, \vert_{x=0} &= 0 &
-    \partial_x^2 \, \v{B} \, \vert_{x=0} &= 0
+    \partial_x \, \v{B} \, \vert_{x=0} &= 0, &
+    \partial_x^2 \, \v{B} \, \vert_{x=0} &= 0 .
 \end{align*}
 %
 Folglich kann das Feld um $x=0$ als homogen genähert werden.
@@ -58,10 +58,10 @@ Folglich kann das Feld um $x=0$ als homogen genähert werden.
 \subsubsection{Solenoid- und Toroidspule}
 
 Das Magnetfeld einer langgestreckten $(l >> R)$ Zylinderspule (Solenoid) ist innerhalb der Spule näherungsweise homogen und verläuft entlang der Spulenachse.
-Es kann mithilfe des Ampèreschen Durchflutungsgesetzes hergeleitet werden und ergibt für eine Spule mit $n$ Windungen, Länge $l$ und Spulenstrom $I$
+Es kann mithilfe des Ampèreschen Durchflutungsgesetzes hergeleitet werden und ergibt für eine Spule mit $n$ Windungen, Länge $l$ und Spulenstrom $I$ :
 %
 \begin{equation}
-    \v{B} = \mu_r \, \mu_0 \, \frac{n}{l} \, I    
+    \v{B} = \mu_r \, \mu_0 \, \frac{n}{l} \, I . 
     \label{eqn:langespule}
 \end{equation}
 %
@@ -69,7 +69,7 @@ Außerhalb der Zylinderspule kommt es zu Inhomogenitäten, sogenannten Streufeld
 eliminiert werden. Die dabei entstandene Toroidspule mit Radius $r_T = l/ (2\pi)$ besitzt in Analogie zur Zylinderspule das Feld
 %
 \begin{equation}
-    \v{B} = \mu_r \, \mu_0 \, \frac{n}{2 \pi r_T} \, I 
+    \v{B} = \mu_r \, \mu_0 \, \frac{n}{2 \pi r_T} \, I .
 \end{equation}
 
 \subsection{Charakterisierung magnetischer Stoffe}
@@ -96,7 +96,7 @@ vor. Der Magnetisierungsvorgang kann durch die Hysteresekurve, dargestellt in \a
 \begin{figure}
     \centering
     \includegraphics[width = 0.5 \textwidth]{content/figures/fig2_theorie.png}
-    \caption{Die Hysteresekurve. \cite{Versuchsanleitung}}
+    \caption{Die Hysteresekurve \cite{Versuchsanleitung}.}
     \label{fig:fig2_theorie}
 \end{figure}
 
@@ -124,5 +124,6 @@ gilt für ferromagnetische Stoffe aufgrund der nicht-Linearität der Magnetisier
 gerettet werden. Sie ist eine Funktion von $H$ und wird als Steigung der Neukurve definiert
 %
 \begin{equation}
-    \mu_{\text{diff}} = \frac{\dif{B}}{\mu_0 \, \dif{H}}
+    \mu_{\text{diff}} = \frac{1}{\mu_0} \cdot \frac{\dif{B}}{\dif{H}}
+    \label{eqn:partial_muh}
 \end{equation}

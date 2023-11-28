@@ -30,11 +30,12 @@
 \subsection{Hysteresekurve}
 Gemessen wurde die Magnetfeldstärke $\v{B}$ der Toroidspule aus \autoref{fig:fig3_Durchfuehrung} 
 in $\unit{\milli\tesla}$ während ein, sich in Inkrementen ändernder, Strom $I$ in $\unit{\ampere}$ angelegt wurde. 
-Das in \autoref{tab:Hysterese} stehende $\v{H}$-Feld ist der 
+Das in \autoref{tab:Hysterese} stehende $\v{H}$-Feld ist der über \autoref{eqn:toroid_H_Feld}
 theoretisch ermittelte Wert, der magnetischen Erregung einer luftgefüllten Toroidspule.
-\begin{equation*}
+\begin{equation}
     \abs{\v{H}} = \frac{n}{2 \pi r_{\text{T}}} I \\
-\end{equation*}
+    \label{eqn:toroid_H_Feld}
+\end{equation}
 Die Hysteresekurve trägt den Betrag von $\v{H}$ gegen den Betrag von $\mu_0 \cdot \v{M}$ auf. 
 Hierbei wird für jedes gemessene $I$ mit obiger Gleichung ein $\v{H}$-Feld berechnet.
 Die Magnetisierung mal $ \mu_0 $ wird durch
@@ -43,7 +44,8 @@ Die Magnetisierung mal $ \mu_0 $ wird durch
     \Leftrightarrow \mu_0 \v{M} = \v{B} - \mu_0\v{H}
 \end{equation*}
 ermittelt.
-Jedem gemessenen $\v{B}$-Wert ist ein entsprechender Strom $I$ zugeordnet, mit dem $\v{H}$ berechnet wird. 
+Jedem gemessenen $\v{B}$-Wert ist, wie in \autoref{tab:Hysterese}zusehen, 
+ein entsprechender Strom $I$ zugeordnet, mit dem $\v{H}$ berechnet wird. 
 Ein $\mu_0 \cdot \v{M}$ wird nur mit den Paaren von $\v{B}$- und $\v{H}$-Werten berechnet, die zueinander gehören. 
 Somit wird das zugehörige $\v{H}$ zusammen mit $\v{M}$ als einen Punkt grafisch dargestellt.
 In \autoref{fig:hysterese}
@@ -55,13 +57,66 @@ da diese Betragsmäßig gleich sind.
 %%%%%           Anfang Hysterese          %%%%%%
 \begin{figure}
     \centering
-    \includegraphics{build/Hysterese.pdf}
+    \includegraphics[scale=0.8]{build/Hysterese.pdf}
     \caption{Hysterese Kurve einer Toroidspule mit Eisenkern, $ r_{\text{Toroid}} = \qty{13.5}{\centi\meter} $
-    und $ n = 595 $}
+    und $ n = 595 $.}
     \label{fig:hysterese}
 \end{figure}
 %%%%%           Ende Hysterese          %%%%%%
 
+Die Sättigungen, Koerzitivkraft und Remanenz können der Kurve in \autoref{fig:hysterese}
+abgelesen werden und ergeben sich zu
+\begin{itemize}
+    \item{$ M_{\text{S}_1} \cdot \mu_0 = \qty{685.71 (0.09)}{\milli\tesla}$  \quad  \quad  
+    $ M_{\text{S}_2} \cdot \mu_0 = \qty{-668.71 (0.09)}{\milli\tesla}$}
+    \item{$ M_{\text{R}_1} \cdot \mu_0 = \qty{129.00 (0.09)}{\milli\tesla}$  \quad  \quad
+    $ M_{\text{R}_2} \cdot \mu_0 = \qty{-112.00 (0.09)}{\milli\tesla}$}
+    \item{$ H_{\text{c}_1}  = \qty{3.5 (0.7) e3}{\ampere\per\meter}$  \quad  \quad  \quad
+    $ H_{\text{c}_2}  = \qty{-3.5 (0.7) e3}{\ampere\per\meter}$}
+\end{itemize},
+dabei ist $M_{\text{S}}$ die erste bzw. zweite Sättigung, $M_{\text{R}}$ die erste bzw. zweite Remanenz
+und $H_{\text{c}}$ die erste bzw. zweite Koerzitiffeldstärke.
+
+\subsubsection{Differentiale Permeabilität}
+Die differentielle Permeabilität der gemessenen Neukurve soll für $H=0$ und $H=$Sättigungwert berechnet werden. 
+Dafür wird ein Polynom 5. Grades an die Neukurve in \autoref{fig:hysterese} 
+gelegt und diese abgeleitet. Aus \autoref{eqn:partial_muh} wird ersichtlich, dass $B$ nach 
+$H$ abgeleitet werden muss, doch es kann die Näherung $\mu_0 \cdot M \thickapprox B$ genutzt werden. 
+Über die Python Bibliothek numpy \cite{numpy} wird mit polyfit das Polynom zu
+\begin{equation*}
+    p\l( H \r) = -5.71 \cdot 10^{-19} H^5 + 1.03 \cdot 10^{-14} H^4 - 6.49 \cdot 10^{-11} H^3 
+                 + 1.47 \cdot 10^{-7} H^2 + 7.95 \cdot 10^{-5} H - 2.55 \cdot 10^{-3}
+\end{equation*} 
+bestimmt.
+Die Ableitung ergibt sich dann zu
+\begin{equation*}
+    p\prime\l( H \r) = -2.86 \cdot 10^{-18} H^4 + 4.12 \cdot 10^{-14} H^3 - 1.95 \cdot 10^{-10} H^2
+                 + 2.94 \cdot 10^{-7} H + 7.95 \cdot 10^{-5}.
+\end{equation*}
+Das Polynom liefert, wie in \autoref{fig:hysterese_with_polynom} 
+zu sehen, eine gute Approximation der Neukurve.
+
+Über \autoref{eqn:partial_muh} kann $\mu_{\text{diff}}$ berechnet werden als
+\begin{equation}
+    \mu_{\text{diff}} =  \frac{1}{\mu_0} \frac{\symup{d}p\l( H \r)}{\symup{d}H}.
+\end{equation}
+Aus \autoref{tab:Hysterese} ergibt sich das $H$ an der Sättigung zu
+$H_{\text{S}} = \qty{6.59}{\ampere\per\meter}$.
+Die differentielle Permeabilität der gemessenen Neukurve ergibt sich für $H=0$ und $H_{\text{S}}$ zu
+\begin{equation*}
+    \mu_{\text{diff,0}} = 63.24   \quad , \quad \mu_{\text{diff,S}} = 69.35 .
+\end{equation*}
+
+% figure Hysteresekurve with polynom
+%%%%%           Anfang Hysterese with polynom          %%%%%%
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.8]{build/Hysterese_With_Polynom.pdf}
+    \caption{Hysterese Kurve einer Toroidspule mit Eisenkern, $ r_{\text{Toroid}} = \qty{13.5}{\centi\meter} $
+    und $ n = 595 $.}
+    \label{fig:hysterese_with_polynom}
+\end{figure}
+%%%%%           Ende Hysterese with polynom         %%%%%%
 
 \begin{table}
     \centering
@@ -78,35 +133,35 @@ da diese Betragsmäßig gleich sind.
         \SetCell[c=2]{c} Messwerte & & \SetCell{c} $\v{H}$-Feld & &
         \SetCell[c=2]{c} Messwerte & & \SetCell{c} $\v{H}$-Feld \\
         \cmidrule[lr]{1-2} \cmidrule[lr]{3} \cmidrule[lr]{5-6} \cmidrule[lr]{7}
-        I \mathbin{/} \unit{\ampere} & B \mathbin{/} \unit{\milli\tesla} & H \mathbin{/} \unit{\milli\tesla} & &
-        I \mathbin{/} \unit{\ampere} & B \mathbin{/} \unit{\milli\tesla} & H \mathbin{/} \unit{\milli\tesla}\\
+        I \mathbin{/} \unit{\ampere} & B \mathbin{/} \unit{\milli\tesla} & H \mathbin{/} \unit{\ampere\per\meter} & &
+        I \mathbin{/} \unit{\ampere} & B \mathbin{/} \unit{\milli\tesla} & H \mathbin{/} \unit{\ampere\per\meter}\\
         \midrule 
-         0    &   0    &     0.0   &    &  -6    &  -569  &  -420.88 \\  
-         1    &   97   &    70.15  &    &  -7    &  -607  &  -491.02 \\
-         2    &   267  &   140.29  &    &  -8    &  -639  &  -561.17 \\
-         3    &   395  &   210.43  &    &  -9    &  -666  &  -631.31 \\
-         4    &   483  &   280.58  &    &  -9.4  &  -677  &  -659.37 \\
-         5    &   541  &   350.73  &    &  -9    &  -671  &  -631.31 \\
-         6    &   587  &   420.88  &    &  -8    &  -653  &  -561.17 \\
-         7    &   625  &   491.02  &    &  -7    &  -633  &  -491.02 \\
-         8    &   657  &   561.17  &    &  -6    &  -609  &  -420.88 \\
-         9    &   684  &   631.31  &    &  -5    &  -582  &  -350.73 \\
-         9.4  &   694  &   659.37  &    &  -4    &  -546  &  -280.58 \\
-         9    &   688  &   631.31  &    &  -3    &  -504  &  -210.44 \\
-         8    &   669  &   561.17  &    &  -2    &  -443  &  -140.29 \\
-         7    &   650  &   491.02  &    &  -1    &  -324  &   -70.15 \\
-         6    &   627  &   420.88  &    &   0    &  -112  &     0.0  \\
-         5    &   600  &   350.73  &    &   0.5  &   0    &    35.07 \\
-         4    &   564  &   280.58  &    &   1    &   93   &    70.15 \\
-         3    &   521  &   210.44  &    &   2    &   264  &   140.29 \\
-         2    &   460  &   140.29  &    &   3    &   393  &   210.43 \\
-         1    &   345  &    70.15  &    &   4    &   479  &   280.58 \\
-         0    &   129  &     0.0   &    &   5    &   537  &   350.73 \\   
-        -1    &  -82   &   -70.15  &    &   6    &   582  &   420.88 \\
-        -2    &  -248  &  -140.29  &    &   7    &   620  &   491.02 \\
-        -3    &  -380  &  -210.44  &    &   8    &   651  &   561.17 \\
-        -4    &  -466  &  -280.58  &    &   9    &   680  &   631.31 \\
-        -5    &  -524  &  -350.73  &    &   9.4  &   690  &   659.37 \\
+         0    &   0    &   0.0   &    &  -6    &  -569  &  -4.21  \\  
+         1    &   97   &   0.70  &    &  -7    &  -607  &  -4.91  \\
+         2    &   267  &   1.40  &    &  -8    &  -639  &  -5.61  \\
+         3    &   395  &   2.10  &    &  -9    &  -666  &  -6.31  \\
+         4    &   483  &   2.81  &    &  -9.4  &  -677  &  -6.59  \\
+         5    &   541  &   3.51  &    &  -9    &  -671  &  -6.31  \\
+         6    &   587  &   4.21  &    &  -8    &  -653  &  -5.61  \\
+         7    &   625  &   4.91  &    &  -7    &  -633  &  -4.91  \\
+         8    &   657  &   5.61  &    &  -6    &  -609  &  -4.21  \\
+         9    &   684  &   6.31  &    &  -5    &  -582  &  -3.51  \\
+         9.4  &   694  &   6.59  &    &  -4    &  -546  &  -2.81  \\
+         9    &   688  &   6.31  &    &  -3    &  -504  &  -2.10  \\
+         8    &   669  &   5.61  &    &  -2    &  -443  &  -1.40  \\
+         7    &   650  &   4.91  &    &  -1    &  -324  &  -0.70  \\
+         6    &   627  &   4.21  &    &   0    &  -112  &   0.0   \\
+         5    &   600  &   3.51  &    &   0.5  &   0    &   0.35  \\
+         4    &   564  &   2.81  &    &   1    &   93   &   0.70  \\
+         3    &   521  &   2.10  &    &   2    &   264  &   1.40  \\
+         2    &   460  &   1.40  &    &   3    &   393  &   2.10  \\
+         1    &   345  &   0.70  &    &   4    &   479  &   2.81  \\
+         0    &   129  &   0.0   &    &   5    &   537  &   3.51  \\   
+        -1    &  -82   &  -0.70  &    &   6    &   582  &   4.21  \\
+        -2    &  -248  &  -1.40  &    &   7    &   620  &   4.91  \\
+        -3    &  -380  &  -2.10  &    &   8    &   651  &   5.61  \\
+        -4    &  -466  &  -2.81  &    &   9    &   680  &   6.31  \\
+        -5    &  -524  &  -3.51  &    &   9.4  &   690  &   6.59  \\
         \bottomrule
     \end{tblr}
 \end{table}
@@ -244,6 +299,8 @@ stehende erwartete Wert wurde mit
     B = \mu_0 \frac{n}{l} I 
 \end{equation*}
 berechnet und ist der theoretisch berechnete Wert der magnetischen Flussdichte in der Mitte der jeweiligen Spule.
+In \autoref{tab:Zylinderspulen} 
+sind die gemessen magnetischen Flussdichten dargestellt.
 
 
 % figures Zylinderspulen
