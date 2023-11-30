@@ -34,3 +34,65 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+
+\subsection{Temperaturabhängigkeit der Amplitude einer gedämpften Schwingung}
+Es soll nun die Zeitabhängigkeit der Amplitude der Spannung im $RLC$-Kreis bestimmt 
+werden. Da $U \propto I$ wird erwartet, dass sich die Spannung gemäß \autoref{eqn:I_t}
+verhalten wird. In \autoref{tab:amplitude} 
+sind die gemessenen Amplituden der gedämpften Schwingung zu finden. Es wird erwartet, dass diese
+einen Verlauf der Form
+\begin{equation*}
+    A \, \E^{-\gamma \, t}
+\end{equation*}
+besitzen.
+Im Folgenden wird, mithilfe der Funktion \textit{curvefit} aus der Python Bibliothek \textit{Scipy}
+\cite{scipy}, eine exponentielle Regression der Messwerte durchgeführt \ref{fig:amplitude}.
+Dabei wird jeweils eine Regression für die positiven und negativen Amplituden durchgeführt.
+\begin{figure}
+    \centering
+    \includegraphics{build/a.pdf}
+    \caption{Die Zeitabhängigkeit der Amplitude von $U$.}
+    \label{fig:amplitude}
+\end{figure}
+
+Die Regression ergibt für die Parameter $A$ und $\gamma$:
+\begin{align*}
+    A_{+} &= \qty{13.73 \pm 0.12}{\volt} & \gamma_{+} &= \qty{6.2(0.1)e3}{\second}^{-1}  \\
+    A_{-} &= \qty{-13.74 \pm 0.13}{\volt} & \gamma_{-} &= \qty{6.57(0.11)e3}{\second}^{-1}.
+\end{align*}
+
+\begin{table}
+    \centering
+    \caption{Messung der Amplituden einer gedämpften Schwingung.}
+    \label{tab:amplitude}
+    \sisetup{table-format = 3.2} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 2.2]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        t \mathbin{/} \unit{\second} & U \mathbin{/} \unit{\volt} \\
+        \midrule
+        7.5  & 13.00 \\
+        20.0 & -12.00\\
+        35.0 & 11.25\\
+        45.0 & -10.25\\
+        57.5 & 9.75\\
+        69.5 & -8.75\\
+        80.5 & 8.25\\
+        92.5 & -7.50\\
+        105.0 & 7.00\\
+        117.5 & -6.50\\
+        130.0 & 6.00\\
+        140.0 & -5.25\\
+        155.0 & 5.25\\
+        165.0 & -4.50\\
+        179.5 & 4.50\\
+        190.0 & -4.00\\
+        205.0 & 4.00\\
+        212.5 & -3.50\\
+        225.0 & 3.50\\
+        \bottomrule
+    \end{tblr}
+\end{table}
