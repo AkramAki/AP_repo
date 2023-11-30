@@ -72,9 +72,10 @@ $\omega$ ab. Es müssen nun verschiedene Fälle unterschieden werden.
 \subsubsection{Der Schwingfall}
 Ist $\omega$ imaginär, d.\,h. $\omega_0^2 < \gamma^2$, so kann \autoref{eqn:I_t} mithilfe 
 der Eulerschen Formel umgeschrieben werden zu 
-\begin{equation*}
+\begin{equation}
     I(t) = \E^{-\gamma \, t} \left(A \cos(\omega \, t) + B \sin(\omega \, t)\right)
-\end{equation*}
+    \label{eqn:schwingfall}
+\end{equation}
 Es ergibt sich somit eine harmonische Schwingung der Frequenz $\omega$, deren Amplitude mit der Zeit
 exponentiell abfällt. 
 \begin{figure}
@@ -139,10 +140,63 @@ aus den Kirchhoff'schen Gesetzen
 \end{equation*} 
 Mit 
 \begin{align*}
-    U_R &= RI = R \dot{Q} = RC \dot{U_C} &
+    U_R &= RI = R \dot{Q} = RC \dot{U}_C &
     U_L &= L \dot{I} = LC \ddot{Q}
 \end{align*}
 folgt für die DGL
 \begin{equation}
-    \ddot{U_C} + \frac{R}{L} \, \dot{U_C} + \frac{1}{LC} \, U_C = U_0 \, \E^{\I \, \Omega \, t}
+    \ddot{U}_C + \frac{R}{L} \, \dot{U}_C + \frac{1}{LC} \, U_C = \frac{U_0}{LC} \, \E^{\I \Omega t}
+    \label{eqn:U_dgl}
  \end{equation}
+In Analogie zu \autoref{eqn:rlc} werden die Größen
+\begin{align*}
+    \gamma &= \frac{R}{2L} & \omega_0 = \sqrt{\frac{1}{LC}}
+\end{align*} 
+definiert. Für den Schwingfall ist die homogene Lösung dieser DGL wie in \autoref{eqn:schwingfall}
+gegeben durch:
+\begin{equation*}
+    U_{C,\text{hom}}(t) = \E^{-\gamma \, t} \left(A \cos(\omega \, t) + B \sin(\omega \, t)\right).
+\end{equation*}
+Dabei ist $\omega = \sqrt{\gamma^2 - \omega_0^2}$. Diese Lösung klingt exponentiell mit der 
+Zeit ab. Es wird im Folgenden das Verhalten der erzwungenen Schwingung nach dem Einschwingvorgang
+betrachtet. \\
+Es muss noch die partikuläre Lösung von \autoref{eqn:U_dgl}  
+bestimmt werden. Dazu wird folgender Ansatz gemacht:
+\begin{equation*}
+    U_C(t) = U(\Omega) \, \E^{\I \Omega t}.
+\end{equation*}
+Einsetzen in \autoref{eqn:U_dgl} ergibt
+\begin{equation*}
+    \left(- \Omega^2  + \I  \Omega \frac{R}{L} + \frac{1}{LC} \right) U(\Omega) \E^{\I \Omega t} = \frac{U_0}{LC} \, \E^{\I \Omega t}.
+\end{equation*}
+Auflösen nach $U(\Omega)$ ergibt:
+\begin{equation*}
+    U(\Omega) = \frac{U_0}{1- LC \Omega^2 + \I \Omega RC}.
+\end{equation*}
+Es wird nun $\abs{U(\Omega)}$ gebildet, um die Frequenzabhängigkeit der Amplitude (Resonanzkurve) zu bestimmen:
+\begin{equation}
+    \abs{U(\Omega)} = \frac{U_0}{\sqrt{(1-LC \Omega^2)^2 + \Omega^2 R^2 C^2}}.
+\end{equation}
+
+\subsubsection{Diskussion der Resonanzkurve}
+Interessante Eigenschaften der Resonanzkurve bei schwacher Dämpfung, d.\,h. $\frac{R^2}{2L^2} \ll \frac{1}{LC}$, sind:
+\begin{description}
+    \item[Grenzverhalten]{Wie verhält sich die Amplitude für sehr große und sehr kleie $\Omega$ ?}
+    \begin{align*}
+         \lim_{\Omega \to \infty} \, \abs{U} &= 0 \\
+         \lim_{\Omega \to 0} \, \abs{U} &= U_0
+    \end{align*}
+    \item[Resonanzfrequenz]{Bei welcher Frequenz $\Omega_{\text{res}}$ wird das Maximum der Amplitude erreicht}
+    \begin{equation*}
+        \Omega_{\text{res}} = \sqrt{\frac{1}{LC}-\frac{R^2}{2L^2}} = \sqrt{\omega_0^2 - 2\gamma^2}
+    \end{equation*}
+    \item[Güte]{Um welchen Faktor $q$ übertrifft die Amplitude $U_0$}
+        \begin{equation*}
+            q = \frac{1}{\omega_0 RC}
+        \end{equation*}
+    \item[Breite]{Wie groß ist die Differenz der Frequenzen $\Omega_+$ und $\Omega_-$, bei denen die maximale Amplitude 
+                um den Faktor $\frac{1}{\sqrt{2}}$ abgenommen hat}
+    \begin{equation*}
+        \Omega_+ - \Omega_- \approx \frac{R}{L}
+    \end{equation*}
+\end{description}
