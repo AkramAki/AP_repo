@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import uncertainties.unumpy as unp
 from ucurve_fit import ucurve_fit
+from uncertainties import ufloat as uf
 
 
 # theory functions
@@ -11,6 +12,7 @@ def amplitude(t, A, B):
 
 # data
 t, V = np.genfromtxt("data/a.txt", unpack=True)
+L, dL, C, dC, R1, dR1, R2, dR2 = np.genfromtxt("data/geraet1.txt", unpack=True)
 
 # errors
 dt = 0.2 * 50 * 1e-6
@@ -19,6 +21,16 @@ dV = 0.2 * 5
 # scale data
 t *= 50 * 1e-6
 V *= 5
+L *= 1e-3
+dL *= 1e-3
+C *= 1e-9
+dC *= 1e-9
+
+# create ufloats
+L = uf(L, dL)
+C = uf(C, dC)
+R1 = uf(R1, dR1)
+R2 = uf(R2, dR2)
 
 # get upper and lower curve
 t_upper = t[0::2]
@@ -27,9 +39,9 @@ t_lower = t[1::2]
 V_lower = V[1::2]
 
 # t_upper = unp.uarray(t_upper, dt)
-# V_upper = unp.uarray(V_upper, dV)
+V_upper = unp.uarray(V_upper, dV)
 # t_lower = unp.uarray(t_lower, dt)
-# V_lower = unp.uarray(V_lower, dV)
+V_lower = unp.uarray(V_lower, dV)
 
 # curve fit
 params_upper = ucurve_fit(amplitude, t_upper, V_upper)
@@ -73,6 +85,10 @@ print(f"Parameter B_lower = {params_lower[1]}")
 
 A = np.mean([params_upper[0], -params_lower[0]])
 B = np.mean([params_upper[1], params_lower[1]])
+R = 2 * B * L
+R_ap = 2 * unp.sqrt(L / C)
 
 print(f"Parameter A = {A}")
 print(f"Parameter B = {B}")
+print(f"R = {R}")
+print(f"R_ap = {R_ap}")

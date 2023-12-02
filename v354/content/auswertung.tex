@@ -34,29 +34,27 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+In \autoref{tab:technische_Daten} sind die Technischen Daten des Schwingkreises gegeben.
+\begin{table}
+    \centering
+    \caption{Technische Daten der im Schwingkreis verbauten Teile.}
+    \label{tab:technische_Daten}
+    \begin{tblr}{
+        colspec = {c c},
+        row{1} = {guard}
+    }
+        \toprule 
+        Bauteil & Wert \\
+        \midrule
+        Induktivität $L$ & (16.87 \pm 0.05)\unit{\milli\henry} \\
+        Kapazität $C$ & (2.060 \pm 0.003)\unit{\nano\farad} \\
+        Widerstand $R_1$ & (67.2 \pm 0.1)\unit{\ohm} \\
+        Widerstand $R_2$ & (682 \pm 0.5)\unit{\ohm} \\
+        \bottomrule
+    \end{tblr}
+\end{table}
 
-%In \autoref{} sind die Technischen Daten des Schwingkreises gegeben.
-%\begin{table}
-%    \centering
-%    \caption{Technische Daten der im Schwingkreis verbauten Teile.}
-%    \label{tab:technische_Daten}
-%    \begin{tblr}{
-%        colspec = {c c},
-%        row{1} = {guard}
-%    }
-%        \toprule 
-%        Bauteil & Wert \\
-%        \midrule
-%        Induktivität $L$ & (16.87 \pm 0.05)\unit{\milli\henry} \\
-%        Kapazität $C$ & (2.060 \pm 0.003)\unit{\nano\farad} \\
-%        Widerstand $R_1$ & (67.2 \pm 0.1)\unit{\ohm} \\
-%        Widerstand $R_2$ & (682 \pm 0.5)\unit{\ohm} \\
-%        \bottomrule
-%    \end{tblr}
-%\end{table}
-
-
-\subsection{Temperaturabhängigkeit der Amplitude einer gedämpften Schwingung}
+\subsection{Frequenzabhängigkeit der Amplitude einer gedämpften Schwingung}
 Es soll nun die Zeitabhängigkeit der Amplitude der Spannung im $RLC$-Kreis bestimmt 
 werden. Da $U \propto I$ wird erwartet, dass sich die Spannung gemäß \autoref{eqn:I_t}
 verhalten wird. In \autoref{tab:amplitude} 
@@ -81,7 +79,15 @@ Die Regression ergibt für die Parameter $A$ und $\gamma$:
     A_{+} &= \qty{13.73 \pm 0.12}{\volt} & \gamma_{+} &= \qty{6.2(0.1)e3}{\second}^{-1}  \\
     A_{-} &= \qty{-13.74 \pm 0.13}{\volt} & \gamma_{-} &= \qty{6.57(0.11)e3}{\second}^{-1}.
 \end{align*}
-
+Die Mittelwerte $A$ und $\gamma$ sind demnach
+\begin{align*}
+    A &= \qty{13.73(0.09)}{\volt} & \gamma = \qty{6.38(0.07)e3}{\second}^{-1}.
+\end{align*}
+Aus der Theorie ist bekannt, dass 
+\begin{equation*}
+    \gamma = \frac{R}{2L} \Leftrightarrow R = 2\gamma L. 
+\end{equation*}
+Werden nun die ermittelten Werte eingesetz folgt $R = \qty{215.3(2.6)}{\ohm}$. In diesem Versuchsteil wurde $R_1 = \qty{67.2(0.1)}{\ohm}$ verwendet. 
 \begin{table}
     \centering
     \caption{Messung der Amplituden einer gedämpften Schwingung.}
@@ -92,7 +98,7 @@ Die Regression ergibt für die Parameter $A$ und $\gamma$:
         row{1} = {guard, mode = math}
     }
         \toprule 
-        t \mathbin{/} \unit{\second} & U \mathbin{/} \unit{\volt} \\
+        t \mathbin{/} \unit{\micro\second} & U \mathbin{/} \unit{\volt} \\
         \midrule
         7.5  & 13.00 \\
         20.0 & -12.00\\
@@ -116,6 +122,21 @@ Die Regression ergibt für die Parameter $A$ und $\gamma$:
         \bottomrule
     \end{tblr}
 \end{table}
+
+\subsection{Aperiodische Grenzfall}
+Man erwartet, dass der Aperiodische Grenzfall eintritt, wenn gilt:
+\begin{align*}
+    \gamma^2 &= \omega_0^2 \\
+    \implies R_{\text{ap,Theorie}} = 2 &\sqrt{\frac{L}{C}} = \qty{5.723(0.009)}{\kilo\ohm}.
+\end{align*}
+Gemessen wurde:
+\begin{equation*}
+    R_{\text{ap}} = \qty{4.5(1.0)}{\kilo\ohm}. 
+\end{equation*}
+Der Messfehler wurde so hoch abgeschätzt, da bei Veränderung des Widerstands in der Nähe des
+aperiodischen Grenzfalls keine sichtbaren Veränderungen des Schwingverhaltens wahrgenommen werden 
+konnten. Außerdem war am benutzen Messgerät die Ablesemakierung nicht mehr vorhanden.
+
 \newpage
 
 \subsection{Frequenzabhängigkeit der Kondensatorspannung}

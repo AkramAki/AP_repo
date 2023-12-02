@@ -1,0 +1,3 @@
+# L dl C dC R1 dR1 R2 dR2
+# mH mH nF nF ohm ohm ohm ohm
+16.87 0.05 2.060 0.003 67.2 0.1 682.0 0.5

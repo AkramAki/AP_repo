@@ -14,7 +14,7 @@ build/c.pdf: c.py ../matplotlibrc ../header-matplotlib.tex | build
 	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python c.py
 
 # hier weitere Abhängigkeiten für build/v354.pdf deklarieren:
-build/v354.pdf: build/plot.pdf
+build/v354.pdf: build/plot.pdf build/c.pdf
 
 build/v354.pdf: FORCE | build
 	# to find header and bib files in the main directory
