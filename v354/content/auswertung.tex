@@ -35,6 +35,26 @@
 %    \end{center}
 %\end{wrapfigure}
 
+%In \autoref{} sind die Technischen Daten des Schwingkreises gegeben.
+%\begin{table}
+%    \centering
+%    \caption{Technische Daten der im Schwingkreis verbauten Teile.}
+%    \label{tab:technische_Daten}
+%    \begin{tblr}{
+%        colspec = {c c},
+%        row{1} = {guard}
+%    }
+%        \toprule 
+%        Bauteil & Wert \\
+%        \midrule
+%        Induktivität $L$ & (16.87 \pm 0.05)\unit{\milli\henry} \\
+%        Kapazität $C$ & (2.060 \pm 0.003)\unit{\nano\farad} \\
+%        Widerstand $R_1$ & (67.2 \pm 0.1)\unit{\ohm} \\
+%        Widerstand $R_2$ & (682 \pm 0.5)\unit{\ohm} \\
+%        \bottomrule
+%    \end{tblr}
+%\end{table}
+
 
 \subsection{Temperaturabhängigkeit der Amplitude einer gedämpften Schwingung}
 Es soll nun die Zeitabhängigkeit der Amplitude der Spannung im $RLC$-Kreis bestimmt 
@@ -96,3 +116,36 @@ Die Regression ergibt für die Parameter $A$ und $\gamma$:
         \bottomrule
     \end{tblr}
 \end{table}
+\newpage
+
+\subsection{Frequenzabhängigkeit der Kondensatorspannung}
+Um die Frequenzabhängigkeit der Kondensatorspannung im Serienresonanzkreis zu analysieren, wurden Messungen im Bereich 
+von $\qty{10}{\kilo\hertz}$ bis $\qty{50}{\kilo\hertz}$ durchgeführt. Die Theoriekurve basiert auf \autoref{eqn:frequenzabh} und wurde gemeinsam 
+mit den gemessenen Werten in \autoref{fig:c} visualisiert.
+Zur Ermittlung der theoretischen Resonanzfrequenz $f_{\text{res,theo}}$ wurde \autoref{eqn:frequenzabh} verwendet. 
+Die experimentell ermittelte Resonanzfrequenz $f_{\text{res,exp}}$ wurde aus dem Plot abgelesen.
+\begin{equation*}
+    f_{\text{res,theo}} = \qty{2.661(0.004)e4}{\hertz}   \quad \quad f_{\text{res,exp}} = \qty{2.6e4}{\hertz}
+\end{equation*}
+
+Des Weiteren wurden die theoretische Güte $q_{\text{theo}}$ und die experimentelle Güte $q_{\text{exp}}$ bestimmt. 
+Die theoretische Güte wurde mithilfe der Formel 
+\begin{equation*}
+    q_{text{theo}} = \frac{1}{\omega_0 RC},
+\end{equation*}
+welche in \autoref{seq:diskussion} erklärt wurde, 
+berechnet. Die praktische Güte wurde aus dem Verhältnis der experimentellen Resonanzfrequenz
+\begin{equation*}
+    q_{\text{exp}} = \frac{U_{\text{c,max}}}{U_0}
+\end{equation*}
+ermittelt.
+\begin{equation*}
+    q_{\text{theo}} = \qty{4.196(0.008)}   \quad \quad q_{\text{exp}} = \qty{3.269}\\
+\end{equation*}
+
+\begin{figure}
+    \centering
+    \includegraphics{build/c.pdf}
+    \caption{Die Frequenzabhängigkeit der Amplitude von $U_c$.}
+    \label{fig:c}
+\end{figure}

@@ -1,2 +1,45 @@
 \section{Durchführung}
 \label{sec:Durchführung}
+\subsection{Messung des Effektivwiderstandes eines RLC-Kreises}
+Es soll der effektive Dämpfungswiederstand $R_{\text{eff}}$ berechnet werden. Dazu wird die Schaltung in \autoref{fig:Aufbau_1} 
+aufgebaut und die Abklingdauer $T_{\text{ab}}$ bestimmt. Der Widerstand $R$ wird nicht variiert. An den Kondensator wird
+eine Rechtecksspannung angelegt mit Frequenz $f_{\text{gen}}$. Die Frequenz wird so eingestellt, dass ein Abfall 
+der Spannungsamplitude $U_{\text{C,max}}$ um einen Faktor 3 bis 8 beobachtbar ist. Das Oszilloskop, welches so eingestellt wird,
+dass der gesamte Graph sichtbar ist, trägt die gemessene Spannung gegen die Zeit auf.
+Es werden am Spannungsverlauf Wertepaare ${U_{\text{C}}}_i$ mit $t_i$ abgelesen und notiert.
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.8]{figures/Aufbau_v354_1}
+    \caption{Schaltung zur Bestimmung der Zeitabhängigkeit der Amplitude eines $RLC$ Kreises \cite{Versuchsanleitung}.}
+    \label{fig:Aufbau_1}
+\end{figure}
+
+\subsection{Messung des aperiodischen Grenzfall Wiederstandes $R_{\text{ap}}$}
+Um den Dämpfungswiderstand $R_{\text{ap}}$ im aperiodischen Grenzfall zu bestimmen, wird der feste Widerstand $R$ aus
+\autoref{fig:Aufbau_2} durch einen variierbaren Widerstand ersetzt. Die Spannung am Oszilloskop wird gegen die Zeit aufgetragen.
+Der variierbare Widerstand wird auf den höchst möglichen Wert eingestellt. Anschließend erfolgt eine schrittweise 
+Reduzierung des Widerstands, während die Spannung am Oszilloskop beobachtet wird. Ziel ist es, eine sichtbare 
+Überschwingung zu erzeugen. Sobald die Überschwingung erkennbar ist, wird der Widerstand langsam zurückgedreht, bis die 
+Überschwingung gerade verschwindet.
+Der dabei eingestellte Widerstandswert $R_{\text{ap}}$ im aperiodischen Grenzfall wird abgelesen.
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.8]{figures/Aufbau_v354_2}
+    \caption{Schaltung zur Bestimmung des aperiodischen Grenzwiderstandes $R_{\text{ap}}$ eines $RLC$ Kreises \cite{Versuchsanleitung}.}
+    \label{fig:Aufbau_2}
+\end{figure}
+
+\subsection{Messung der Frequenzabhängigkeit der Kondensatorspannung}
+Um die Frequenzabhängigkeit der Kondensatorspannung an einem Serienresonanzkreis zu messen wird der Aufbau aus \autoref{fig:Aufbau_3} genutzt. Um die Ergebnisse bestmöglich Auswerten zu können wird 
+die optimale Erregerfrequenz $f$ grob abgeschätzt. Dies geschieht indem die Spannung über dem Kondensator am Osziloskop beobachtet und $f$ so einstellt, dass die Spannung in etwa maximiert wird. In dem Aufgeführt Versuch ist $f_{\text{optimal}} \thickapprox \qty{25}{\kilo\hertz}$ weshalb um dieses $f$ mehr Messerwerte aufgenommen werden.
+Zu Beginn wird die Spannung des Erregers $U_0$ auf $\qty{5.2}{\volt}$ eingestellt.
+Die Messungen beginnen mit $\qty{5}{\kilo\hertz}$-Schritten von $\qty{10}{\kilo\hertz}$ bis $\qty{20}{\kilo\hertz}$
+Dabei werden Wertepaare von Erregerfrequenz $f$ und Kondensatorspannung $U_{\text{gen}}$ aufgezeichnet.
+Die Schrittweite wird nahe $\qty{25}{\kilo\hertz}$ auf $1$ bis $2$ $\unit{\kilo\hertz}$ angepasst. Nach Erreichen von $\qty{30}{\kilo\hertz}$ wird die Schrittweite auf $\qty{5}{\kilo\hertz}$ erhöht und die Messungen bis $\qty{50}{\kilo\hertz}$ fortgesetzt.
+Parallel dazu wird die Volt Division des Oszilloskops für jede Messung notiert. 
+\begin{figure}
+    \centering
+    \includegraphics[scale=0.8]{figures/Aufbau_v354_3}
+    \caption{Schaltung zur Bestimmung der Frequenzabhängigkeit der Kodensatorspannung \cite{Versuchsanleitung}.}
+    \label{fig:Aufbau_3}
+\end{figure}
