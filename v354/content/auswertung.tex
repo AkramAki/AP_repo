@@ -123,6 +123,8 @@ Werden nun die ermittelten Werte eingesetz folgt $R = \qty{215.3(2.6)}{\ohm}$. I
     \end{tblr}
 \end{table}
 
+\newpage
+
 \subsection{Aperiodische Grenzfall}
 Man erwartet, dass der Aperiodische Grenzfall eintritt, wenn gilt:
 \begin{align*}
@@ -137,11 +139,10 @@ Der Messfehler wurde so hoch abgeschätzt, da bei Veränderung des Widerstands i
 aperiodischen Grenzfalls keine sichtbaren Veränderungen des Schwingverhaltens wahrgenommen werden 
 konnten. Außerdem war am benutzen Messgerät die Ablesemakierung nicht mehr vorhanden.
 
-\newpage
-
 \subsection{Frequenzabhängigkeit der Kondensatorspannung}
 Um die Frequenzabhängigkeit der Kondensatorspannung im Serienresonanzkreis zu analysieren, wurden Messungen im Bereich 
-von $\qty{10}{\kilo\hertz}$ bis $\qty{50}{\kilo\hertz}$ durchgeführt. Die Theoriekurve basiert auf \autoref{eqn:frequenzabh} und wurde gemeinsam 
+von $\qty{10}{\kilo\hertz}$ bis $\qty{50}{\kilo\hertz}$ durchgeführt. Die gemessenen Werte sind in \autoref{tab:freq} 
+aufgetragen. Die Theoriekurve basiert auf \autoref{eqn:frequenzabh} und wurde gemeinsam 
 mit den gemessenen Werten in \autoref{fig:c} visualisiert.
 Zur Ermittlung der theoretischen Resonanzfrequenz $f_{\text{res,theo}}$ wurde \autoref{eqn:frequenzabh} verwendet. 
 Die experimentell ermittelte Resonanzfrequenz $f_{\text{res,exp}}$ wurde aus dem Plot abgelesen.
@@ -165,13 +166,17 @@ berechnet. Die experimentelle Güte wurde aus dem Verhältnis der experimentelle
 \end{equation*}
 ermittelt.
 \begin{equation*}
-    q_{\text{theo}} = \qty{4.196(0.008)}   \quad \quad q_{\text{exp}} = \qty{3.269}  \quad \quad 
+    q_{\text{theo}} = \qty{4.196(0.008)}   \quad \quad q_{\text{exp}} = \qty{3.269}\\
 \end{equation*}
 Der relative Fehler berechnet sich zu
 \begin{equation*}
     1-\frac{q_{\text{theo}}}{q_{\text{exp}}} = \qty{0.2835(0.0023)} = \qty{28.35(0.23)}{\percent}.
 \end{equation*}
-
+Da die Eigenschaften aus \autoref{seq:diskussion} nur für schwache Dämpfungen
+aussagekräftig sind, wird $\frac{R^2}{2L^2} << \frac{1}{LC}$ überprüft und in der Diskussion diskutiert.
+\begin{equation*}
+    \frac{R^2}{2L^2} = \qty{8.17(0.05)e8}{\ohm\squared\per\henry\squared}   \quad \quad \frac{1}{LC} = \qty{2.878(0.01)e10}{\per\farad\per\henry}
+\end{equation*}
 
 \begin{figure}
     \centering
@@ -179,3 +184,32 @@ Der relative Fehler berechnet sich zu
     \caption{Die Frequenzabhängigkeit der Amplitude von $U_c$.}
     \label{fig:c}
 \end{figure}
+
+\begin{table}
+    \centering
+    \caption{Messung der Frequenzabhängigkeit der Kondensatorspannung $U_{\text{c}}$ in einem Serienresonanzkreis.}
+    \label{tab:freq}
+    \begin{tblr}{
+        colspec = {S[table-format = 2.0] S[table-format = 1.2]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        f_{\text{Erreger}} \mathbin{/} \unit{\kilo\hertz} & U_{\text{c}} \mathbin{/} \unit{\volt} \\
+        \midrule
+        10  &  5.25 \\
+        15  &  6.5  \\
+        20  &  9.5  \\
+        22  &  12.0 \\
+        24  &  15.0 \\
+        25  &  16.5 \\
+        26  &  17.0 \\
+        27  &  16.0 \\
+        28  &  14.0 \\
+        30  &  10.0 \\
+        35  &  5.0  \\
+        40  &  3.0  \\
+        45  &  2.0  \\
+        50  &  1.6  \\
+        \bottomrule
+    \end{tblr}
+\end{table}
