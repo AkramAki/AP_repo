@@ -50,7 +50,7 @@ params_lower = ucurve_fit(amplitude, t_lower, V_lower)
 # plots
 fig, ax = plt.subplots(layout="constrained")
 t_plot = np.linspace(t[0], t[-1])
-ax.plot(t * 1e6, V, "x", label="Messwerte")
+ax.errorbar(t * 1e6, V, xerr=dt * 1e6, yerr=dV, fmt=".", label="Messwerte")
 ax.set(
     xlabel=r"$t \mathbin{/} \unit{\micro\second}$",
     ylabel=r"$U \mathbin{/} \unit{\volt}$",

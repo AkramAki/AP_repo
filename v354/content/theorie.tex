@@ -5,7 +5,7 @@
 Kondensatoren und Spulen wirken in elektrischen Kreisen als Energiespeicher.
 Zusammen in einem $LC$ Kreis, wie in \autoref{fig:lc} 
 dargestellt, bilden sie ein schwingungsfähiges System.
-In der Realität ist ein solcher Schwingkreis nicht zu realisierbar, da elektrische 
+In der Realität ist ein solcher Schwingkreis nicht realisierbar, da elektrische 
 Bauteile einen Widerstand besitzen. Folglich wird aus dem $LC$-Kreis ein $RLC$-Kreis. Dieser ist
 in \autoref{fig:rlc} dargestellt.
 \begin{figure}
@@ -28,18 +28,18 @@ Es soll nun mathematisch das Verhalten des $RLC$-Kreises bestimmt werden.
 Dazu wird mithilfe der Kirchhoff'schen Gesetze die DGL bestimmt, die den
 $RLC$-Kreis beschreibt:
 \begin{equation}
-    U_R + U_L + U_C = 0
+    U_R + U_L + U_C = 0.
     \label{eqn:rlc_dgl}
 \end{equation}
 Wir verwenden nun, dass
 \begin{align*}
     U_R &= RI &
     U_L &= L\dot{I} &
-    U_C &= \frac{Q}{C}
+    U_C &= \frac{Q}{C}.
 \end{align*}
 Damit kann \autoref{eqn:rlc_dgl}  mit $\dot{Q} = I$ umgeschrieben werden zu
 \begin{equation*}
-    \ddot{I} + \frac{R}{L} \, \dot{I} + \frac{1}{LC} \, I = 0
+    \ddot{I} + \frac{R}{L} \, \dot{I} + \frac{1}{LC} \, I = 0.
 \end{equation*}
 Wir führen nun die Größen 
 \begin{align*}
@@ -51,18 +51,18 @@ die DGL zu
     \ddot{I} + 2 \, \gamma \, \dot{I} + \omega_0^2 \, I = 0
     \label{eqn:rlc}
 \end{equation}
-Zur Lösung der DGL wird ein exponential Ansatz gemacht
+Zur Lösung der DGL wird ein exponentieller Ansatz gemacht
 \begin{equation*}
-    I(t) = A \, \E^{\Omega \,t}
+    I(t) = A \, \E^{\Omega \,t}.
 \end{equation*}
 Einsetzen in \autoref{eqn:rlc} ergibt
 \begin{equation*}
     \Omega^2 + 2 \, \gamma \, \Omega + \Omega_0^2 = 0
-    \implies \Omega_{1/2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}
+    \implies \Omega_{1/2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}.
 \end{equation*}
-Die Lösung lässt sich mit $\omega \defeq \sqrt{\gamma^2 - \omega_0^2}$ schreiben als
+Die Lösung lässt sich folglich mit $\omega \defeq \sqrt{\gamma^2 - \omega_0^2}$ schreiben als
 \begin{equation}
-    I(t) = \E^{-\gamma \, t} \left(A_1 \, \E^{\omega \, t} + A_2 \, \E^{- \omega \, t}\right)
+    I(t) = \E^{-\gamma \, t} \left(A_1 \, \E^{\omega \, t} + A_2 \, \E^{- \omega \, t}\right).
     \label{eqn:I_t}
 \end{equation}
 Das Physikalische Verhalten des $RLC$-Kreises hängt stark von
@@ -73,7 +73,7 @@ $\omega$ ab. Es müssen nun verschiedene Fälle unterschieden werden.
 Ist $\omega$ imaginär, d.\,h. $\omega_0^2 < \gamma^2$, so kann \autoref{eqn:I_t} mithilfe 
 der Eulerschen Formel umgeschrieben werden zu 
 \begin{equation}
-    I(t) = \E^{-\gamma \, t} \left(A \cos(\omega \, t) + B \sin(\omega \, t)\right)
+    I(t) = \E^{-\gamma \, t} \left(A \cos(\omega \, t) + B \sin(\omega \, t)\right).
     \label{eqn:schwingfall}
 \end{equation}
 Es ergibt sich somit eine harmonische Schwingung der Frequenz $\omega$, deren Amplitude mit der Zeit
@@ -95,7 +95,7 @@ ist die Amplitude auf den $\E$-ten Teil des ursprünglichen Wertes gefallen.
 Ist $\omega$ reel, d.\,h. $\omega_0^2 > \gamma^2$, so bleibt \autoref{eqn:I_t} in der
 oberen Form
 \begin{equation*}
-    I(t) = A_1 \, \E^{(-\gamma + \omega) \, t} + A_2 \, \E^{-(\gamma + \omega) \, t}
+    I(t) = A_1 \, \E^{(-\gamma + \omega) \, t} + A_2 \, \E^{-(\gamma + \omega) \, t}.
 \end{equation*}
 Da $\gamma > \omega = \sqrt{\gamma^2 - \omega_0^2}$ sind alle Exponenten der $\E$-Funktionen negativ, wodurch 
 I(t) nicht mehr schwingt, sonder wie in \autoref{fig:kriechfall} dargestellt exponentiell abfällt.
@@ -109,12 +109,12 @@ I(t) nicht mehr schwingt, sonder wie in \autoref{fig:kriechfall} dargestellt exp
 \subsubsection{Der aperiodische Grenfall}
 Ist $\omega = 0$, d.\,h. $\omega_0^2= \gamma^2$, so folgt für \autoref{eqn:I_t}
 \begin{equation*}
-    I(t) = A \E^{- \gamma \, t}
+    I(t) = A \E^{- \gamma \, t}.
 \end{equation*}
 Da eine DGL zweiter Ordnung immer zwei linear unabhängige Lösungen besitzt, fehlt an dieser
 Stelle ein Term. Die allgemeine Lösung lautet
 \begin{equation*}
-    I(t) = \E^{- \gamma \, t} \, (A + B \, t )
+    I(t) = \E^{- \gamma \, t} \, (A + B \, t ).
 \end{equation*}
 Der Aperiodische Grenzfall ist in \autoref{fig:kriechfall} 
 als gestrichelte Kurve dargestellt. Er beschreibt den Fall der kleinsten Dämpfung, bei der keine 
@@ -136,7 +136,7 @@ periodische Erregerspannung angeregt wird.
 Mit $U(t) = U_0 \, \E^{\I \, \Omega \, t}$ als Erregerspannung ergibt sich 
 aus den Kirchhoff'schen Gesetzen
 \begin{equation*}
-    U_R + U_L + U_C = U_0 \, \E^{\I \, \Omega \, t}
+    U_R + U_L + U_C = U_0 \, \E^{\I \, \Omega \, t}.
 \end{equation*} 
 Mit 
 \begin{align*}
@@ -145,7 +145,7 @@ Mit
 \end{align*}
 folgt für die DGL
 \begin{equation}
-    \ddot{U}_C + \frac{R}{L} \, \dot{U}_C + \frac{1}{LC} \, U_C = \frac{U_0}{LC} \, \E^{\I \Omega t}
+    \ddot{U}_C + \frac{R}{L} \, \dot{U}_C + \frac{1}{LC} \, U_C = \frac{U_0}{LC} \, \E^{\I \Omega t}.
     \label{eqn:U_dgl}
  \end{equation}
 In Analogie zu \autoref{eqn:rlc} werden die Größen
