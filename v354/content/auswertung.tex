@@ -54,7 +54,7 @@ In \autoref{tab:technische_Daten} sind die Technischen Daten des Schwingkreises 
     \end{tblr}
 \end{table}
 
-\subsection{Frequenzabhängigkeit der Amplitude einer gedämpften Schwingung}
+\subsection{Zeitabhängigkeit der Amplitude einer gedämpften Schwingung}
 Es soll nun die Zeitabhängigkeit der Amplitude der Spannung im $RLC$-Kreis bestimmt 
 werden. Da $U \propto I$ wird erwartet, dass sich die Spannung gemäß \autoref{eqn:I_t}
 verhalten wird. In \autoref{tab:amplitude} 
@@ -65,8 +65,8 @@ einen Verlauf der Form
 \end{equation*}
 besitzen.
 Im Folgenden wird, mithilfe der Funktion \textit{curvefit} aus der Python Bibliothek \textit{Scipy}
-\cite{scipy}, eine exponentielle Regression der Messwerte durchgeführt \ref{fig:amplitude}.
-Dabei wird jeweils eine Regression für die positiven und negativen Amplituden durchgeführt.
+\cite{scipy}, eine exponentielle Regression der Messwerte durchgeführt. Diese ist in  \autoref{fig:amplitude}
+dargestellt. Dabei wird jeweils eine Regression für die positiven und negativen Amplituden durchgeführt.
 \begin{figure}
     \centering
     \includegraphics{build/a.pdf}
