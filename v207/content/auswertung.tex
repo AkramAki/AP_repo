@@ -28,58 +28,73 @@
 %\end{figure}
 
 Zur Auswertung der Messwerte wird die Messunsicherheit als Summe der statistischen und systematischen 
-Messunsicherheiten angenommen. Die systematischen Messunsicherheit ist $\increment d = \qty{0.005}{\milli\meter}$.
+Messunsicherheiten angenommen. Die systematische Messunsicherheit ist $\increment d = \qty{0.005}{\milli\meter}$.
 
 \subsection{Bestimmung Apparaturkonstante}
-Um die Apparaturkonstante der Großen Kugel zu bestimmen, wird \autoref{eqn:viscosity} nach K 
-umgestellt und es ergibt sich: 
+Um die Apparaturkonstante der Großen Kugel zu bestimmen, wird \autoref{eqn:viscosity} nach $K$
+umgestellt und es ergibt sich
 \begin{equation}
-    K = \frac{\eta}{\l( \rho_{\text{K}} - \rho_{\text{Fl}} \r) \cdot t} 
+    K = \frac{\eta}{\l( \rho_{\text{K}} - \rho_{\text{Fl}} \r) \cdot t}. 
     \label{eqn:auswertung_K}
 \end{equation}
 Die Bestimmung von $K$ für die große Kugel erfordert die Messung von 
 $\eta$, $\rho_{\text{K}}$, $\rho_{\text{Fl}}$ und $t$.
-Im folgenden werden die notwendigen Größen berechnet.  
-
+Im Folgenden werden die notwendigen Größen berechnet, dazu werden alle Größen die von fehlerbehafteten Werten abhängen 
+mithilfe der Gaußschen Fehlerfortpflanzung aus \autoref{sec:Messunsicherheiten} 
+berechnet.
 Die mittleren Fallzeiten der kleinen und großen Kugel ergeben sich aus \autoref{tab:K_gross}
-zu $\overline{t_{\text{klein}}} = \qty{12.0795(0.3336)}{\second}$ und $\overline{t_{\text{groß}}} = \qty{34.08(0.48)}{\second}$.
+zu $\overline{t}_{\text{klein}} = \qty{12.0795(0.0836)}{\second}$ und $\overline{t}_{\text{groß}} = \qty{34.08(0.23)}{\second}$.
+
 Durch Verwendung der gegebenen Massen und gemessenen Radien beider Kugeln werden die Dichten der Kugeln über die
 Formeln
-\begin{equation}
-    V = \frac{4}{3}\pi r^3 \quad \mathrm{und} \quad \rho = \frac{m}{V}
-\end{equation}
+\begin{align}
+    V &= \frac{4}{3}\pi r^3 
+    \intertext{und}
+    \rho &= \frac{m}{V}
+\end{align}
 bestimmt.
 
+Die gegebenen Massen und gemessenen Radien sind
 \begin{align*}
-    m_{\text{klein}} &= \qty{4.4531}{\gram}  &  R_{\text{klein}} &= \qty{15.595(0.005)}{\milli\meter}\\
-    m_{\text{groß}} &= \qty{4.9528}{\gram}   &  R_{\text{groß}} &= \qty{15.77(0.005)}{\milli\meter} 
+    m_{\text{klein}} &= \qty{4.4531}{\gram},  & &\hphantom{und} &  R_{\text{klein}} &= \qty{15.595(0.005)}{\milli\meter},\\
+    m_{\text{groß}} &= \qty{4.9528}{\gram}  & &\text{und}   &  R_{\text{groß}} &= \qty{15.77(0.005)}{\milli\meter}.
 \end{align*}
 
 Die Volumina berechnen sich zu 
 \begin{equation*}
     V_{\text{klein}} = \qty{1.99(0.04)}{\centi\meter\cubed} \quad \mathrm{und} \quad
-    V_{\text{groß}} = \qty{2.05(0.04)}{\centi\meter\cubed}
+    V_{\text{groß}} = \qty{2.05(0.04)}{\centi\meter\cubed}.
 \end{equation*}
 
 Daraus berechnen sich 
 \begin{equation*}
     \rho_{\text{klein}} = \qty{2.24(0.04)}{\gram\per\centi\meter\cubed} \quad \mathrm{und} \quad
-    \rho_{\text{groß}} = \qty{2.41(0.05)}{\gram\per\centi\meter\cubed}
+    \rho_{\text{groß}} = \qty{2.41(0.05)}{\gram\per\centi\meter\cubed}.
 \end{equation*}
 
 Die Apparturkonstante der kleinen Kugel ist als 
-$K_{\text{kl}} = \qty{0.07640}{\meter\pascal\centi\meter\cubed\per\gram}$ gegeben.
+\begin{equation*}
+    K_{\text{kl}} = \qty{0.07640}{\meter\pascal\centi\meter\cubed\per\gram}
+\end{equation*} 
+gegeben \cite{Versuchsanleitung}.
 Bei Raumtemperatur von $\qty{20.5}{\celsius}$, ist die Dichte von Wasser 
-$\rho_{\text{Fl}} = \qty{0.998}{\gram\per\centi\meter\cubed}$.
+\begin{equation*}
+    \rho_{\text{Fl}} = \qty{0.998}{\gram\per\centi\meter\cubed} \text{\cite{Wasserdichte}}.
+\end{equation*}
 
-Mit $K_{\text{kl}}$, $\rho_{\text{klein}}$, $\rho_{\text{Fl}}$ und $\overline{t_{\text{klein}}}$
-wird über \autoref{eqn:viscosity} $\eta = \qty{1.15(0.05)}{\meter\pascal\second}$ 
+Mit $K_{\text{kl}}$, $\rho_{\text{klein}}$, $\rho_{\text{Fl}}$ und $\overline{t}_{\text{klein}}$
+wird über \autoref{eqn:viscosity} die Viskosität 
+\begin{equation*}
+    \eta = \qty{1.15(0.05)}{\meter\pascal\second}
+\end{equation*}
 berechnet.
 
 Durch Verwendung von \autoref{eqn:auswertung_K} wird mit $\rho_{\text{groß}}$, $\rho_{\text{Fl}}$, 
-$\overline{t_{\text{groß}}}$ und der errechneten Viskosität $\eta$ ergibt sich
-$K_{\text{gr}} = \qty{0.0238(0.0014)}{\meter\pascal\centi\meter\cubed\per\gram}$.
-
+$\overline{t}_{\text{groß}}$ und der errechneten Viskosität $\eta$ die Apparturkonstante der großen Kugel zu
+\begin{equation*}
+    K_{\text{gr}} = \qty{0.0238(0.0014)}{\meter\pascal\centi\meter\cubed\per\gram}
+\end{equation*}
+bestimmt.
 
 %%%%%           start table KugelGross            %%%%%
 \begin{table}
@@ -211,20 +226,20 @@ Dabei entspricht $m$ der zu bestimmenden Größe $B$. $A$ ergibt sich aus $b$ zu
 \end{table}
 \newpage
 \subsection{Bestimmung der Reynoldszahl}
-Es muss noch überprüft werden, ob die Strömungen in diesem Versuch laminar waren. Dazu betrachten wir die
-Reynoldssche Zahl. Bei der kleinen Kugel nur für den Fall $T = \qty{20.5}{\celsius}$, also 
+Es muss noch überprüft werden, ob die Strömungen in diesem Versuch laminar waren. Dazu wird die  
+Reynoldssche Zahl betrachtet. Bei der kleinen Kugel nur für den Fall $T = \qty{20.5}{\celsius}$, also 
 Raumtemperatur. Für die große Kugel, die bei verschiedenen Temperaturen genutzt wurde, kann folgende Überlegung
-gemacht werden. Die Reynoldsche Zahl wird durch \autoref{eqn:reynold} beschrieben.
+gemacht werden. Die Reynoldsche Zahl wird durch \autoref{eqn:reynold} beschrieben. Die Reynoldszahl ist
 \begin{equation}
-    Re = \frac{d \cdot \rho_{\text{Fl}} \cdot v}{\eta} = \frac{d \cdot \rho_{\text{Fl}} \cdot s}{\eta \cdot t}
+    Re = \frac{d \cdot \rho_{\text{Fl}} \cdot v}{\eta} = \frac{d \cdot \rho_{\text{Fl}} \cdot s}{\eta \cdot t} ,
 \end{equation} 
 wobei $d = \qty{15.9417}{\milli\meter}$ der Durchmesser des Fallrohrs ist. $Re$ ist proportional zu $v$ und antiproportional zu $\eta$. Da mit
 steigender Temperatur die Fallgeschwindigkeit steigt und die Viskosität abnimmt, wird die Strömung bei maximaler
 Temperatur am turbulentesten. Ist diese Strömung laminar, so sind alle anderen es auch.
-Die berechneten Werte lauten:
+Die berechneten Werte lauten
 \begin{equation*}
-    Re_{\text{klein}} = 57 \pm 4 \quad \quad \quad 
-    Re_{\text{groß,max}} = 72 \pm 5
+    Re_{\text{klein}} = 57 \pm 4 \quad \quad \text{und} \quad \quad
+    Re_{\text{groß,max}} = 72 \pm 5 .
 \end{equation*}
 Da der kritische Wert von 2300 deutlich unterschritten wird, lässt sich folgern, dass die Strömungen in diesem
-Versuch durchgehend laminar waren.
+Versuch durchgehend laminar sind.
