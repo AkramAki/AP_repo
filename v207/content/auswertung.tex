@@ -28,11 +28,7 @@
 %\end{figure}
 
 Zur Auswertung der Messwerte wird die Messunsicherheit als Summe der statistischen und systematischen 
-Messunsicherheiten angenommen. Die systematischen Messunsicherheiten sind:
-\begin{itemize}
-    \item{Abschätzung der Reaktionszeit $\increment t =\qty{250}{\milli\second}$}
-    \item{$\increment d = \qty{0.005}{\milli\meter}$}
-\end{itemize}
+Messunsicherheiten angenommen. Die systematischen Messunsicherheit ist $\increment d = \qty{0.005}{\milli\meter}$.
 
 \subsection{Bestimmung Apparaturkonstante}
 Um die Apparaturkonstante der Großen Kugel zu bestimmen, wird \autoref{eqn:viscosity} nach K 
@@ -144,23 +140,15 @@ die Temperaturen in Kelvin umgerechnet werden. Mit diesen Werten wird eine linea
 \newpage
 Die Regression liefert die Steigung $m$ und den y-Achsenabschnitt $b$ der Geraden
 \begin{align*}
-    m &= -12.5 \pm 0.07 &
+    m &= \qty{1683 \pm 23}{\kelvin} &
     b &= -12.5 \pm 0.07
 \end{align*}
 Dabei entspricht $m$ der zu bestimmenden Größe $B$. $A$ ergibt sich aus $b$ zu
 \begin{align*}
-    A = \exp(b) &= \qty{3.71(0.27)e-6}{\pascal\second} \\
+    A = \exp(b) &= \qty{3.72(0.27)e-6}{\pascal\second} \\
     B &= -12.5 \pm 0.07
 \end{align*}
-Es werden außerdem die gemessenen Viskositäten aus \autoref{tab:temperaturen_mittel} mit
-den Literaturwerten \cite{Viskositaet_wasser} verglichen.
-\begin{figure}
-    \centering
-    \includegraphics{build/viskos.pdf}
-    \caption{Vergleich der gemessenen Viskosität mit den Literaturwerten.}
-    \label{fig:fehler}
-\end{figure}
-\newpage
+
 \begin{table}
     \centering
     \caption{Messwerte der Fallzeit für verschiedene Temperaturen.}
@@ -208,16 +196,16 @@ den Literaturwerten \cite{Viskositaet_wasser} verglichen.
         \SetCell[c=2]{c} \eta \mathbin{/} \unit{\milli\pascal\second} & &
         \SetCell[c=2]{c} \ln\left(\frac{\eta}{\unit{\hecto\pascal\second}}\right) &\\
         \midrule
-        299.9 & 3.334 & 30.553 & 0.479 & 0.997 & 1.027 & 0.069 & -6.881 & 0.067\\
-        302.5 & 3.306 & 28.648 & 0.436 & 0.996 & 0.964 & 0.064 & -6.944 & 0.067\\
-        306.0 & 3.268 & 27.110 & 0.570 & 0.995 & 0.913 & 0.062 & -6.999 & 0.068\\
-        308.6 & 3.240 & 25.457 & 0.408 & 0.994 & 0.858 & 0.057 & -7.061 & 0.067\\
-        311.5 & 3.210 & 24.515 & 0.389 & 0.993 & 0.827 & 0.055 & -7.098 & 0.067\\
-        314.4 & 3.181 & 23.285 & 0.328 & 0.992 & 0.786 & 0.052 & -7.149 & 0.067\\
-        317.5 & 3.150 & 22.043 & 0.396 & 0.991 & 0.744 & 0.050 & -7.203 & 0.067\\
-        320.4 & 3.121 & 20.998 & 0.381 & 0.989 & 0.710 & 0.048 & -7.250 & 0.067\\
-        323.5 & 3.091 & 19.962 & 0.275 & 0.988 & 0.676 & 0.045 & -7.300 & 0.066\\
-        326.4 & 3.064 & 19.128 & 0.392 & 0.987 & 0.648 & 0.044 & -7.342 & 0.068\\
+        299.9 & 3.334 & 30.553 & 0.229 & 0.997 & 1.027 & 0.069 & -6.881 & 0.067\\
+        302.5 & 3.306 & 28.648 & 0.186 & 0.996 & 0.964 & 0.064 & -6.944 & 0.067\\
+        306.0 & 3.268 & 27.110 & 0.320 & 0.995 & 0.913 & 0.062 & -6.999 & 0.068\\
+        308.6 & 3.240 & 25.457 & 0.158 & 0.994 & 0.858 & 0.057 & -7.061 & 0.067\\
+        311.5 & 3.210 & 24.515 & 0.139 & 0.993 & 0.827 & 0.055 & -7.098 & 0.067\\
+        314.4 & 3.181 & 23.285 & 0.078 & 0.992 & 0.786 & 0.052 & -7.149 & 0.067\\
+        317.5 & 3.150 & 22.043 & 0.146 & 0.991 & 0.744 & 0.050 & -7.203 & 0.067\\
+        320.4 & 3.121 & 20.998 & 0.131 & 0.989 & 0.710 & 0.048 & -7.250 & 0.067\\
+        323.5 & 3.091 & 19.962 & 0.025 & 0.988 & 0.676 & 0.045 & -7.300 & 0.066\\
+        326.4 & 3.064 & 19.128 & 0.142 & 0.987 & 0.648 & 0.044 & -7.342 & 0.068\\
         \bottomrule 
     \end{tblr}
 \end{table}
