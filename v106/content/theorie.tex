@@ -1,2 +1,152 @@
 \section{Theorie}
 \label{sec:Theorie}
+Vor der Vertiefung in die Versuchsdurchführung werden grundlegende Konzepte erläutert.
+Hierzu gehören die Pendelschwingung, harmonische Bewegung sowie die Kopplung von Schwingungen, die zu gleichsinnigen,
+gegensinnigen oder Schwebungsschwingungen führen kann, jeweils begleitet von Phasenverschiebung.
+
+\subsection{Physikalische Pendel}
+Ein Pendel, bestehend aus einem Faden mit länge $l$ und einer Masse $m$, schwingt harmonisch bei geringen Auslenkungen und 
+Vernachlässigung der Reibung. Das bedeutet, dass der Auslenkungswinkel proportional zum rücktreibenden Drehmoment
+\begin{equation}
+    \v{D} = \v{l} \times \v{F}
+\end{equation}
+ist. Die Kraft $\v{F}$ beschreibt die benötigte Kraft das Pendel um den Winkel $\phi$ auszulenken.
+Die daraus folgende Bewegungsgleichung ergibt sich zu
+\begin{equation}
+    \ddot \phi + \omega_0^2 \phi = 0,
+\end{equation}
+mit $\omega_0 = \sqrt{\frac{D_\text{P}}{J}} = \sqrt{\frac{g}{l}}$.
+Die allgemeine Lösung lautet 
+\begin{equation}
+    \phi \l( t \r) = \symup{A}_0 \cos \l( {\omega_0 t + \symup{\phi}_0} \r),
+\end{equation}
+wobei $\symup{A}_0$ die maximale Amplitude, $\symup{\phi}_0$ die Phasenverschiebung bei $t=0$ und $\omega_0$ die Eigenfrequenz ist.
+Für kleine Winkel ist die Schwingungsdauer unabhängig von der Pendelmasse und vom Auslenkwinkel.
+
+\subsection{Kopplung von Schwingungen}
+Werden zwei identische Pendel durch eine Feder gekoppelt entsteht eine Kopplungsschwingung.
+Die Eigenfrequenzen und Amplituden bei dem selben Auslenkwinkel sind, bei identischen Pendel, gleich. 
+Durch die Kopplung entsteht ein zusätzliches Drehmoment 
+\begin{align}
+    M_1 &= D_{\text{F}} \l( \phi_2 - \phi_1 \r)
+    \intertext{bzw}
+    M_2 &= D_{\text{F}} \l( \phi_1 - \phi_2 \r).
+\end{align}
+Die resultierenden Bewegungsgleichungen
+\begin{align}
+    J \ddot{\phi}_1 + D \phi_1 &= D_{\text{F}} \l( \phi_2 - \phi_1 \r) \\ 
+    J \ddot{\phi}_2 + D \phi_2 &= D_{\text{F}} \l( \phi_1 - \phi_2 \r)
+\end{align} 
+beschreiben links vom Gleichheitszeichen weiterhin die Schwingung eines einzelnen Pendels, während die Kopplung
+auf der rechten Seiten berücksichtigt wird.
+Hierbei repräsentieren $\phi_1$ und $\phi_2$ die Auslenkwinkel, $D$ das Drehmoment eines einzelnen Pendels und 
+$D_{\text{F}}$ die Kopplungskonstante der Feder.
+Die Differentialgleichungen lassen sich, durch geschickte Substitution, als Überlagerung zweier Eigenschwingungen darstellen und entkoppeln.
+Die Lösungen der Bewegungsgleichungen ergeben sich zu
+\begin{align}
+    \phi_1 &= \symup{A} \cos \l( {\omega_{+} \cdot t + \symup{\phi}_1} \r) + \symup{B} \cos \l( {\omega_{-} \cdot t + \symup{\phi}_2} \r) \\
+    \phi_1 &= \symup{A} \cos \l( {\omega_{+} \cdot t + \symup{\phi}_1} \r) - \symup{B} \cos \l( {\omega_{-} \cdot t + \symup{\phi}_2} \r) ,
+\end{align}
+wobei $\symup{A}$, $\symup{B}$, $\symup{\phi}_1$ und $\symup{\phi}_2$ beliebige reelle Konstanten sind, die sich aus den Anfangsbedingungen ergeben.
+Die Schwingungsfrequenzen $\omega_{+}$ und $\omega_{-}$ ergeben sich aus der Gleichphasigen und der Gegenphasigen Eigenschwingung
+des gekoppelten Systems.
+
+\subsection{Schwingungsarten}
+Die Gekoppelte Schwingung der zwei, über eine Feder, gekoppelten identischen Pendel kann als Superposition der Eigenschwingung
+gesehen werden.
+\subsubsection{Gleichphasige Eigenschwingung}
+\begin{wrapfigure}[22]{r}{0.37\textwidth}
+    \centering
+    \vspace{-18pt}
+    \includegraphics[width =0.3\textwidth]{figures/Gleichphasig.PNG}
+    \caption{Gleichphasige Schwingung zweier Pendel zu einem Zeitpunkt $t$ \cite{Versuchsanleitung}.}
+    \label{fig:gleichphasig}
+\end{wrapfigure}
+Im Falle der gleichphasigen Eigenschwingung,wie in \autoref{fig:gleichphasig} zu sehen,
+werden beide Pendel um den gleichen Auslenkwinkel $\phi_0$ ausgelenkt und 
+gleichzeitig losgelassen. Dies führt dazu, dass die beiden Pendel phasengleich schwingen. Das System schwingt mit der 
+Eigenfrequenz 
+\begin{equation}
+    \omega_{+} = \sqrt{\frac{g}{l}}
+    \label{eqn:omega_plus}
+\end{equation} 
+der Gleichphasigen Eigenschwingung, welche identisch ist mit den Eigenfrequenzen der einzelnen 
+Pendel. Da beide Pendel ihren Abstand zueinander nicht verändern, entsteht keine Elongation der Feder. 
+Die Rücktreibende Kraft wird nur durch die Gravitation verursacht, daher könnte die Feder weggelassen werden.
+Über den Zusammenhang 
+\begin{equation}
+    \frac{2 \symup{\pi}}{T} = \omega
+    \label{eqn:omegaZuPeriodendauer}
+\end{equation} 
+ergibt sich die Schwingungsdauer $T_{+}$ zu
+\begin{equation}
+    T_{+} = 2 \symup{\pi} \sqrt{\frac{l}{g}}.
+    \label{eqn:T_plus}
+\end{equation}
+
+\subsubsection{Gegenphasige Eigenschwingung}
+\begin{wrapfigure}[17]{r}{0.37\textwidth}
+    \centering
+    \vspace{-18pt}
+    \includegraphics[width =0.3\textwidth]{figures/Gegenphasig.PNG}
+    \caption{Gegenphasige Schwingung zweier Pendel zu einem Zeitpunkt $t$ \cite{Versuchsanleitung}.}
+    \label{fig:gegenphasig}
+\end{wrapfigure}
+Im Falle der gegenphasigen Eigenschwingung, wie in \autoref{fig:gegenphasig} zu sehen,
+werden die beiden identischen Pendel um entgegengesetzte Winkel $\phi_0$ von der 
+Ruhelage ausgelenkt und gleichzeitig losgelassen. Dies führt zu einer symmetrischen Schwingung, bei der die Kopplungsfeder 
+periodisch gestaucht und gedehnt wird. Die Feder spielt, anders als bei der gleichphasigen Schwingung, eine wichtige Rolle für
+das Schwingverhalten und erhöht die Frequenz der Schwingung welche als $\omega_{-}$ gekennzeichnet ist.
+In diesem Szenario wirkt die Feder die gesamte Zeit über ein zusätzliches Drehmoment, in Richtung des rücktreibenden 
+Drehmoments, auf die beiden Pendel aus.
+Das Systeme schwingt daher mit der Eigenfrequenz
+\begin{equation}
+    \omega_{-} = \sqrt{\frac{g}{l} \cdot \frac{1+K}{1-K}}
+    \label{omega_minus}
+\end{equation}
+und der, über \autoref{eqn:omegaZuPeriodendauer} bestimmten, Schwingungsdauer 
+\begin{equation}
+    T_{-} = 2 \symup{\pi} \sqrt{\frac{l}{g} \cdot \frac{1-K}{1+K}}.
+    \label{T_minus}
+\end{equation}
+$K$ ist die im nächsten Unterabschnitt definierte Kopplungskonstante der Feder.
+
+\subsection{Gekoppelte Schwingung}
+\begin{wrapfigure}[11]{r}{0.37\textwidth}
+    \centering
+    \vspace{-18pt}
+    \includegraphics[width =0.3\textwidth]{figures/Gekoppelte.PNG}
+    \caption{Gekoppelte Schwingung~zweier Pendel zu einem Zeitpunkt $t$ \cite{Versuchsanleitung}.}
+    \label{fig:gekoppelt}
+\end{wrapfigure}
+Die gekoppelte Schwingung von zwei identischen Pendeln, verbunden durch eine Feder, ist das Ergebnis der Überlagerung der 
+Gleichphasigen und Gegenphasigen Eigenschwingungen. In \autoref{fig:gekoppelt} ist 
+dies für einen Zeitpunkt $t$ dargestellt.
+In diesem Szenario wird ein Pendel in Ruheposition gehalten 
+($\phi_1 = 0$), während das andere Pendel um einen Winkel $\phi_2 \neq 0$ ausgelenkt wird. 
+Nach dem Loslassen des zweiten Pendels beginnt es zu schwingen und überträgt seine Energie auf das ruhende Pendel. 
+Dieser Prozess wiederholt sich zyklisch, wobei die Amplitude des ruhenden Pendels zunimmt und ihr Maximum erreicht, 
+wenn das schwingende Pendel zur Ruhe kommt. Ein wichtiger Aspekt ist noch die Schwebung, die als die Zeit zwischen 
+zwei aufeinanderfolgenden Stillständen definiert ist. 
+Die Schwebungsfrequenz
+\begin{equation}
+    \omega_{\text{S}} = \omega_{-} - \omega_{+} = \sqrt{\frac{g}{l}} \l(\frac{1+K}{1-K} - 1 \r)
+    \label{eqn:omega_schwebung}
+\end{equation}
+liefert dann die Schwingungsdauer 
+\begin{equation}
+    T_{\text{S}} = \frac{T_{+} \cdot T_{-}}{T_{+} - T_{-}}
+    = \frac{2 \symup{\pi} \sqrt{\frac{l}{g}} \sqrt{\frac{1-K}{1+K}}}{1-\sqrt{\frac{1-K}{1+K}}}
+    = \frac{2 \symup{\pi} \sqrt{\frac{l}{g}}}{\sqrt{\frac{1+K}{1-K}}-1}.
+    \label{T_schwebung}
+\end{equation}
+Die Schwebung bietet Einblicke in die dynamische Energieübertragung innerhalb
+des gekoppelten Pendelsystems. 
+Die Kopplungskonstante $K$ dient als Maß für die Stärke der Kopplung zwischen den beiden Fadenpendeln und wird
+durch 
+\begin{equation}
+    K = \frac{\omega_+^2 - \omega_-^2}{\omega_+^2 + \omega_-^2} = \frac{T_+^2 - T_-^2}{T_+^2 + T_-^2}
+    \label{eqn:Kopplungs_K}
+\end{equation}
+definiert. Diese Konstante ermöglicht eine quantitative Einschätzung der Kopplung und gibt Aufschluss darüber, wie stark 
+die Schwingungen der beiden Pendel miteinander verbunden sind.
