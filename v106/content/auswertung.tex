@@ -34,3 +34,185 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+\subsection{Pendellänge 1}
+Es werden im Folgenden die Messwerte für ein gekoppeltes Pendel der Länge \\ $l =\qty{58.3(0.1)}{\centi\meter}$
+ausgewertet.
+
+\subsubsection{Messung der Periodendauer des gekoppelten Federpendels der Länge $l = \qty{58.3}{\centi\meter}$.}
+In \autoref{tab:l1_a} sind die gemessenen Schwingungsdauern $T_1$ und $T_2$ aufgetragen.
+\begin{table}
+    \centering
+    \caption{Messung der Schwingungsdauer beider Pendel.}
+    \label{tab:l1_a}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T_1 \mathbin{/} \unit{\second} & T_2 \mathbin{/} \unit{\second} &\\
+        \midrule
+        7.83 & 7.62 \\
+        7.61 & 7.62 \\
+        7.76 & 7.67 \\
+        7.75 & 7.64 \\
+        7.71 & 7.65 \\
+        7.68 & 7.68 \\
+        7.73 & 7.58 \\
+        7.68 & 7.71 \\
+        7.68 & 7.67 \\
+        7.65 & 7.70 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Im Folgenden ergeben sich gemäß \autoref{eqn:mean} und \autoref{eqn:std}
+die Mittelwerte und deren Standardabweichungen.
+\begin{align*}
+    \overline{T}_1 &= \qty{7.708(0.019)}{\second} & \overline{T}_2 &= \qty{7.654(0.012)}{\second}.
+\end{align*} 
+
+\subsubsection{Messung der gleichsinnigen und gegensinnigen Periodendauer}
+In \autoref{tab:l1_b} sind die gemessenen Periodendauern $T_+$ der gleichsinnigen und $T_-$ der 
+gegensinnigen Schwingung aufgetragen.
+\begin{table}
+    \centering
+    \caption{Messung der Periodendauer von gleichsinnigen und gegensinnigen Schwingungen eines gekoppelten Pendels der Länge $l = \qty{58.3}{\centi\meter}$.}
+    \label{tab:l1_b}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T_+ \mathbin{/} \unit{\second} & T_- \mathbin{/} \unit{\second} & \\
+        \midrule
+        7.61 & 6.77 \\
+        7.55 & 6.73 \\
+        7.81 & 6.71 \\
+        7.53 & 6.80 \\
+        7.73 & 6.75 \\
+        7.58 & 6.71 \\
+        7.59 & 6.78 \\
+        7.58 & 6.92 \\
+        7.63 & 6.78 \\
+        7.65 & 6.77 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Aus den Messwerten folgen die Mittelwerte und deren Standardabweichung. Mit diesen Werten
+können die Schwingungsfrequenzen $\omega_+$ und $\omega_-$  aus \autoref{eqn:omegaZuPeriodendauer}
+bestimmt werden.
+\begin{align*}
+    \overline{T}_+ &= \qty{7.626(0.026)}{\second} & \overline{T}_- &= \qty{6.772(0.018)}{\second}\\
+    \omega_+ &= \qty{0.8293(0.0028)}{\second}^{-1} &  \omega_- &= \qty{0.9278(0.0025)}{\second}^{-1}
+\end{align*}
+Es sollen nun die von der Theorie vorhergesagten Werte errechnet werden. Dazu ist die Kopplungskonstante
+$K$ der Feder von Nöten. Diese wird durch \autoref{eqn:Kopplungs_K} ermittelt. Da $T_+$ und 
+$T_-$ fehlerbehaftet sind, muss mithilfe der Gaußschen Fehlerfortpflanzung der Fehler  $\increment K$
+gemäß \autoref{eqn:gauß} berechnet werden. Die partiellen Ableitungen von \autoref{eqn:Kopplungs_K}
+sind
+\begin{align*}
+    \frac{\partial K}{\partial T_+} &= \frac{4 T_+ T_-^2}{(T_+^2 + T_-^2)^2} &&\text{und}& \frac{\partial K}{\partial T_-} &= -\frac{4 T_- T_+^2}{(T_+^2 + T_-^2)^2}. 
+\end{align*}
+Daraus folgt mit $\increment \overline{T}_+ = \qty{0.026}{\second}$ und $\increment \overline{T}_- = \qty{0.018}{\second}$
+\begin{equation*}
+    \increment K = \sqrt{\left(\frac{\partial K}{\partial T_+} \, \increment \overline{T}_+\right)^2 +
+                         \left(\frac{\partial K}{\partial T_-} \, \increment \overline{T}_-\right)^2} = \num{4.26e-3}.
+\end{equation*}
+Es ergibt sich $K$ nach \autoref{eqn:Kopplungs_K} zu
+\begin{equation*}
+    K = \num{0.118(0.004)}.
+\end{equation*}
+Nun können $\omega_+$ und $\omega_-$ durch \autoref{eqn:omega_plus} und \autoref{eqn:omega_minus} 
+berechnet werden.
+\begin{align*}
+    \omega_{+\text{,theo}} &= \qty{4.1020(0.0035)}{\second}^{-1} & \omega_{-\text{,theo}} &= \qty{4.962(0.021)}{\second}^{-1} 
+\end{align*}
+
+
+\subsection{Pendellänge 2}
+Es werden im Folgenden die Messwerte für ein gekoppeltes Pendel der Länge \\ $l =\qty{67.45(0.1)}{\centi\meter}$
+ausgewertet.
+
+\subsubsection{Messung der Periodendauer beider Pendel}
+In \autoref{tab:l2_a} sind die gemessenen Schwingungsdauern $T_1$ und $T_2$ aufgetragen.
+\begin{table}
+    \centering
+    \caption{Messung der Periodendauer des gekoppelten Federpendels der Länge $l = \qty{67.45}{\centi\meter}$.}
+    \label{tab:l2_a}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T_1 \mathbin{/} \unit{\second} & T_2 \mathbin{/} \unit{\second} &\\
+        \midrule
+        7.83 & 7.62 \\
+        7.61 & 7.62 \\
+        7.76 & 7.67 \\
+        7.75 & 7.64 \\
+        7.71 & 7.65 \\
+        7.68 & 7.68 \\
+        7.73 & 7.58 \\
+        7.68 & 7.71 \\
+        7.68 & 7.67 \\
+        7.65 & 7.70 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Die Mittelwerte und deren Standardabweichungen ergeben sich zu
+\begin{align*}
+    \overline{T}_1 &= \qty{7.708(0.019)}{\second} & \overline{T}_2 &= \qty{7.654(0.012)}{\second}.
+\end{align*} 
+
+\subsubsection{Messung der gleichsinnigen und gegensinnigen Periodendauer}
+In \autoref{tab:l2_b} 
+sind die gemessenen Periodendauern $T_+$ der gleichsinnigen und $T_-$ der gegensinnigen Schwingung aufgetragen.
+\begin{table}
+    \centering
+    \caption{Messung der Periodendauer von gleichsinnigen und gegensinnigen Schwingungen eines gekoppelten Pendels der Länge $l = \qty{67.45}{\centi\meter}$.}
+    \label{tab:l2_b}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T_+ \mathbin{/} \unit{\second} & T_- \mathbin{/} \unit{\second} & \\
+        \midrule
+        7.61 & 6.77 \\
+        7.55 & 6.73 \\
+        7.81 & 6.71 \\
+        7.53 & 6.80 \\
+        7.73 & 6.75 \\
+        7.58 & 6.71 \\
+        7.59 & 6.78 \\
+        7.58 & 6.92 \\
+        7.63 & 6.78 \\
+        7.65 & 6.77 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Aus den Messwerten folgen die Mittelwerte und deren Standardabweichung. Mit diesen Werten
+können die Schwingungsfrequenzen $\omega_+$ und $\omega_-$  aus \autoref{eqn:omegaZuPeriodendauer}
+bestimmt werden.
+\begin{align*}
+    \overline{T}_+ &= \qty{7.626(0.026)}{\second} & \overline{T}_- &= \qty{6.772(0.018)}{\second}\\
+    \omega_+ &= \qty{0.8293(0.0028)}{\second}^{-1} &  \omega_- &= \qty{0.9278(0.0025)}{\second}^{-1}
+\end{align*}
+Es sollen nun die von der Theorie vorhergesagten Werte errechnet werden. Dazu ist wieder die Kopplungskonstante
+$K$ der Feder von Nöten, welche durch \autoref{eqn:Kopplungs_K} ermittelt wird.
+\begin{equation*}
+    K = \num{0.118(0.004)}.
+\end{equation*}
+Nun können $\omega_+$ und $\omega_-$ durch \autoref{eqn:omega_plus} und \autoref{eqn:omega_minus} 
+berechnet werden.
+\begin{align*}
+    \omega_{+\text{,theo}} &= \qty{4.1020(0.0035)}{\second}^{-1} & \omega_{-\text{,theo}} &= \qty{4.962(0.021)}{\second}^{-1} 
+\end{align*}
