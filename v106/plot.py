@@ -6,6 +6,8 @@ import matplotlib.pyplot as plt
 import scipy.constants as const
 
 
+def relativError(x_exp, x_theo):
+    return (np.abs(x_exp) - np.abs(x_theo)) / np.abs(x_exp)
 # theory
 def K(x, y):
     return (x**2 - y**2) / (x**2 + y**2)
@@ -47,6 +49,9 @@ w_ptheo = unp.sqrt(g / l1)
 w_ntheo = unp.sqrt((g * (1 + k)) / (l1 * (1 - k)))
 T_ptheo = 2 * np.pi * unp.sqrt(l1 / g)
 T_ntheo = 2 * np.pi * unp.sqrt((l1 * (1 - k)) / (g * (1 + k)))
+w_sb = 2 * np.pi / T_sb
+w_sbtheo = w_ptheo - w_ntheo
+T_sbtheo = 2 * np.pi / w_sbtheo
 
 # print data
 print("L1")
@@ -63,6 +68,16 @@ print(f"T_ptheo = {T_ptheo}")
 print(f"T_ntheo = {T_ntheo}")
 print(f"w_ptheo = {w_ptheo}")
 print(f"w_ntheo = {w_ntheo}")
+print(f"w_sb = {w_sb}")
+print(f"T_sb = {T_sb}")
+print(f"w_sbtheo = {w_sbtheo}")
+print(f"T_sbtheo = {T_sbtheo}")
+print(f"Relative Error T_plus  = {relativError(T_plus, T_ptheo)}")
+print(f"Relative Error T_minus  = {relativError(T_minus, T_ntheo)}")
+print(f"Relative Error w_plus  = {relativError(w_plus, w_ptheo)}")
+print(f"Relative Error w_minus  = {relativError(w_minus, w_ntheo)}")
+print(f"Relative Error T_s  = {relativError(T_sb, T_sbtheo)}")
+print(f"Relative Error w_s  = {relativError(w_sb, w_sbtheo)}")
 
 
 # data for l2
@@ -101,6 +116,9 @@ w_ptheo = unp.sqrt(g / l2)
 w_ntheo = unp.sqrt((g * (1 + k)) / (l2 * (1 - k)))
 T_ptheo = 2 * np.pi * unp.sqrt(l2 / g)
 T_ntheo = 2 * np.pi * unp.sqrt((l2 * (1 - k)) / (g * (1 + k)))
+w_sb = 2 * np.pi / T_sb
+w_sbtheo = w_ptheo - w_ntheo
+T_sbtheo = 2 * np.pi / w_sbtheo
 
 # print data
 print("\nL2")
@@ -117,3 +135,13 @@ print(f"T_ptheo = {T_ptheo}")
 print(f"T_ntheo = {T_ntheo}")
 print(f"w_ptheo = {w_ptheo}")
 print(f"w_ntheo = {w_ntheo}")
+print(f"w_sb = {w_sb}")
+print(f"T_sb = {T_sb}")
+print(f"w_sbtheo = {w_sbtheo}")
+print(f"T_sbtheo = {T_sbtheo}")
+print(f"Relative Error T_plus  = {relativError(T_plus, T_ptheo)}")
+print(f"Relative Error T_minus  = {relativError(T_minus, T_ntheo)}")
+print(f"Relative Error w_plus  = {relativError(w_plus, w_ptheo)}")
+print(f"Relative Error w_minus  = {relativError(w_minus, w_ntheo)}")
+print(f"Relative Error T_s  = {relativError(T_sb, T_sbtheo)}")
+print(f"Relative Error w_s  = {relativError(w_sb, w_sbtheo)}")
