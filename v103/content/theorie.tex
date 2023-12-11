@@ -1,0 +1,40 @@
+\section{Theorie}
+\label{sec:Theorie}
+
+Für das Verständnis der Elastizitätsmodul soll zunächst das 
+Verhalten von Festkörpern unter dem Einfluss einer Kraft, welche an der Oberfläche des
+Festkörpers angreift, betrachtet werden. Dazu werden im Folgenden wichtige Begriffe 
+erklärt.
+
+\subsection{Grundlagen}
+Es macht Sinn die Kraft $F$, welche an der Oberfläche des Festkörpers angreift, auf das
+Flächenelement $A$ auf welche es wirkt zu beziehen. Diese Größe wird als \textbf{Spannung} $S$ bezeichnet und hat
+die Form
+\begin{equation*}
+    S = \frac{F}{A}.
+\end{equation*}
+Die Spannung kann in ihren tangentialen und orthogonalen Anteil zur Fläche $A$ aufgeteilt werden.
+Der tangentiale Teil wird als \textbf{Tangential} oder auch \textbf{Schubspannung} bezeichnet
+und kann als 
+\begin{equation*}
+    S_{\parallel} = \frac{F_{\parallel}}{A}
+\end{equation*}
+geschrieben werden. Der orthogonale Anteil wird als \textbf{Normalspannung} $\sigma$ bezeichnet 
+und hat die Form
+\begin{equation}
+    \sigma = S_{\perp} = \frac{F_{\perp}}{A}.
+\end{equation}
+Spannungen können einen Festkörper verformen.
+
+\subsection{Das Hookesche Gesetz}
+Es soll nun ein Festkörper betrachtet werden, auf welchen eine Normalspannung $\sigma$ wirkt, die 
+an den Stirnflächen des Körpers angreift. Des weiteren entspreche die durch $\sigma$ hervorgerufene Deformation des
+Körpers einer relativen Änderung $\sfrac{\increment L}{L}$ einer Körperdimension $L$, welche als hinreichend
+klein angesehen werden kann. So beobachtet man bei den meisten Festkörpern folgenden Zusammenhang zwischen 
+der Deformation $\sfrac{\increment L}{L}$ und er Normalspannung $\sigma$:
+\begin{equation}
+    \sigma = E \, \frac{\increment L}{L}.
+\end{equation}
+Dieser Zusammenhang ist als \textbf{Hookesches Gesetz} bekannt. Dabei kommt die Proportionallitätskonstante
+$E$ vor, der sogenannte \textbf{Elastizitätsmodul}. Mithilfe des Hookeschen Gesetzes soll im Folgenden eine Methode
+zum berechnen des Elastizitätsmodul entwickelt werden.
