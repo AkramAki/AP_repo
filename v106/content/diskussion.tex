@@ -4,58 +4,68 @@ Die durchgeführte Auswertung des Messwerte für ein gekoppeltes Pendel der Län
 sowie $l = \qty{67.45(0.1)}{\centi\meter}$ wird im folgenden Diskutiert.
 \subsection{Gründe für Messfehler} \label{sec:gruende}
 Um die Ergebnisse sinnvoll mit der Theorie zu vergleichen, müssen erst die Unterschiede zwischen theoretischen Annahme und 
-experimentellen Tatsachen erläuterte werden. In der Theorie werden die Fäden als masselos und somit auch Reibungsfrei betrachtet,
-was nicht realisierbar ist. In dem Versuch wurde ein Stab wurde als Faden genutzt und länger ist als der Abstand der Masse
-zur Aufhängung. Dies führt zu einem verändertem Schwingverhalten und durch den Luftwiderstand auch eine leichte Dämpfung.
-Des Weiteren wurden die Massen der Pendel nicht als punktmassen behandelt, sondern besitzen eine Ausdehnung. Diese Ausdehnung
+experimentellen Tatsachen erläuterte werden. 
+
+In der Theorie werden die Fäden als masselos sowie die Bewegung als Reibungsfrei angenommen.
+In dem Versuch wurde jedoch eine Metallstange als Faden genutzt. Die theoretisch angenommene Länge entspricht dabei dem Abstand der
+Punktmasse zur Aufhängung, die Metallstange ist jedoch länger.
+
+Des Weiteren wurden die Massen der Pendel als punktmassen behandelt, jedoch besitzen sie eine Ausdehnung. Diese Ausdehnung
 kann zu komplexeren Schwingungsmoden führen, die in den theoretischen Berechnungen nicht berücksichtigt sind.
+
 Im Versuch reduziert die Aufhängung der Pendel zwar die Reibung, eliminiert sie jedoch nicht vollständig. Hieraus können 
 systematische Fehler bei der Messung der Schwingungsdauern resultieren. 
-In der Theorie werden bei Pendel als Identisch angenommen und haben daher die selbe Länge und Masse. Da
-die Längen im Versuch mit einem Maßstab eingestellt wurde, sind die Längen nur bis auf eine gewisse Messunsicherheit gleich.
-Eine geringen Höhendifferenz verändert die effektive Länge eines Pendels und somit auch die Schwingungsdauer.
-Wie in der Vorbereitung erwähnt, wird eine klein Winkelnäherung angenommen, welche für Auslenkwinkel ungleich 0 immer einen
-Fehler mit sich bringen. Dieser ist eigentlich vernachlässigbar klein aber kann in Kombination mit allen genannten Fehlern 
+
+In der Theorie werden beide Pendel als Identisch angenommen und haben daher die selbe Länge und Masse. Da
+die Längen im Versuch mit einem Maßstab eingestellt wurden, sind die Längen nur bis auf eine gewisse Messunsicherheit gleich.
+Eine geringe Höhendifferenz verändert die effektive Länge eines Pendels und somit auch die Schwingungsdauer.
+
+Wie in der Vorbereitung erwähnt, wird eine Kleinwinkelnäherung angenommen, welche für Auslenkwinkel ungleich 0 immer einen
+Fehler mit sich bringen. Dieser ist vernachlässigbar klein, kann aber in Kombination mit allen genannten Fehlern 
 auch die Messergebnisse verfälschen.
-Ein weiterer relevanter Aspekt ist die manuelle Durchführung des Auslenkens und Zeitstoppen der Pendel, was zu menschlichen
+
+Ein weiterer relevanter Aspekt ist die manuelle Durchführung des Auslenkens und des Zeitstoppens der Pendel, was zu menschlichen
 Fehlern führen kann. Dies könnte besonders bei der genauen Bestimmung von Zeitintervallen zu Unsicherheiten führen. 
+
+Diese Annahmen vereinfachen die theoretische Vorhersage des realen Systems, jedoch verringern sie die Aussagekraft der theoretischen Vorhersage.
+Es kann dementsprechend mit Abweichungen der Messungen vom Theoriewert gerechnet werden.
 Trotz dieser experimentellen Unsicherheiten bieten die Ergebnisse wertvolle Einblicke in die Schwingungscharakteristiken
 gekoppelter Pendel.
 \subsection{Diskussion der Messwerte}
 \begin{table}
     \centering
-    \caption{Vergleich experimenteller und theoretischer Werte für zwei Pendellängen.}
+    \caption{Vergleich experimenteller und theoretischer Werte für die Pendellängen $l_1 = \qty{58.3(0.01)}{\centi\meter}$ und $l_2 = \qty{67.45(0.01)}{\centi\meter}$.}
     \begin{tblr}{
-        colspec = {c c c c c},
+        colspec = {c c c c},
         row{1} = {guard}
     }
         \toprule 
-        \textbf{Größe} & \textbf{Experimentell} & \textbf{Theoretisch} & \textbf{Relative Abweichung} & \textbf{Länge} $l$\\
+        \textbf{Größe} & \textbf{Experimentell} & \textbf{Theoretisch} & \textbf{Relative Abweichung}\\
         \midrule
-        $T_+$               & $\qty{1.525(0.005)}{\second}$               & $\qty{1.5320(0.0013)}{\second}$             & $\qty{0.44(0.35)}{\percent}$ & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        $T_-$               & $\qty{1.354(0.004)}{\second}$               & $\qty{1.267(0.005)}{\second}$               & $\qty{6.5(0.5)}{\percent}$   & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        $\omega_+$          & $\qty{4.120(0.0014)}{}\unit{\second}^{-1}$  & $\qty{4.1013(0.0035)}{}\unit{\second}^{-1}$ & $\qty{0.44(0.35)}{\percent}$ & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        $\omega_-$          & $\qty{4.639(0.0012)}{}\unit{\second}^{-1}$  & $\qty{4.961(0.021)}{}\unit{\second}^{-1}$   & $\qty{6.9(0.5)}{\percent}$   & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        $T_{\text{s}}$      & $\qty{12.971(0.028)}{\second}$              & $\qty{7.31(0.18)}{\second}$                 & $\qty{43.6(1.4)}{\percent}$      & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        $\omega_{\text{s}}$ & $\qty{0.4844(0.0011)}{}\unit{\second}^{-1}$ & $\qty{0.860(0.021)}{}\unit{\second}^{-1}$   & $\qty{77(4)}{\percent}$   & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        %$K$                 & $\qty{0.118(0.004)}{}$                      &                                             &  & $\qty{58.3(0.01)}{\centi\meter}$  \\
-        $T_+$               & $\qty{1.625(0.005)}{\second}$               & $(1.6478 \pm 0.0012)\unit{\second}$         & $\qty{1.4(0.34)}{\percent} $ & $\qty{67.45(0.01)}{\centi\meter}$ \\
-        $T_-$               & $\qty{1.481(0.006)}{\second}$               & $(1.5010 \pm 0.0028)\unit{\second}$         & $\qty{1.4(0.34)}{\percent} $ & $\qty{67.45(0.01)}{\centi\meter}$ \\
-        $\omega_+$          & $\qty{3.867(0.0013)}{}\unit{\second}^{-1}$  & $\qty{3.8130(0.0028)}{}\unit{\second}^{-1}$ & $\qty{1.39(0.33)}{\percent} $ & $\qty{67.45(0.01)}{\centi\meter}$ \\
-        $\omega_-$          & $(4.244 \pm 0.016)\unit{\second}^{-1}$      & $\qty{4.185(0.021)}{}\unit{\second}^{-1}$   & $\qty{1.39(0.33)}{\percent} $ & $\qty{67.45(0.01)}{\centi\meter}$ \\
-        $T_{\text{s}}$      & $\qty{16.318(0.026)}{\second}$              & $\qty{16.318(0.026)}{\second}$              & $\qty{4(6)}{\percent}       $ & $\qty{67.45(0.01)}{\centi\meter}$ \\
-        $\omega_{\text{s}}$ & $\qty{0.3850(0.0006)}{}\unit{\second}^{-1}$ & $\qty{0.372(0.021)}{}\unit{\second}^{-1}$   & $\qty{3(5)}{\percent}       $ & $\qty{67.45(0.01)}{\centi\meter}$ \\
-        %$K$                 & $\qty{0.093(0.005)}$                        &                                             &  &  $\qty{67.45(0.01)}{\centi\meter}$ \\
+        $T_{+,l_1}$               & $\qty{1.525(0.005)}{\second}$               & $\qty{1.5320(0.0013)}{\second}$             & $\qty{0.44(0.35)}{\percent}$  \\
+        $T_{-,l_1}$               & $\qty{1.354(0.004)}{\second}$               & $\qty{1.267(0.005)}{\second}$               & $\qty{6.5(0.5)}{\percent}$    \\
+        $\omega_{+,l_1}$          & $\qty{4.120(0.0014)}{}\unit{\second}^{-1}$  & $\qty{4.1013(0.0035)}{}\unit{\second}^{-1}$ & $\qty{0.44(0.35)}{\percent}$  \\
+        $\omega_{-,l_1}$          & $\qty{4.639(0.0012)}{}\unit{\second}^{-1}$  & $\qty{4.961(0.021)}{}\unit{\second}^{-1}$   & $\qty{6.9(0.5)}{\percent}$    \\
+        $T_{\text{s},l_1}$        & $\qty{12.971(0.028)}{\second}$              & $\qty{7.31(0.18)}{\second}$                 & $\qty{43.6(1.4)}{\percent}$   \\
+        $\omega_{\text{s},l_1}$   & $\qty{0.4844(0.0011)}{}\unit{\second}^{-1}$ & $\qty{0.860(0.021)}{}\unit{\second}^{-1}$   & $\qty{77(4)}{\percent}$       \\
+        $K_{l_1}$                 & $\num{0.118(0.004)}$                        & /                                           &    /                          \\
+        $T_{+,l_2}$               & $\qty{1.625(0.005)}{\second}$               & $(1.6478 \pm 0.0012)\unit{\second}$         & $\qty{1.4(0.34)}{\percent}  $ \\
+        $T_{-,l_2}$               & $\qty{1.481(0.006)}{\second}$               & $(1.5010 \pm 0.0028)\unit{\second}$         & $\qty{1.4(0.34)}{\percent}  $ \\
+        $\omega_{+,l_2}$          & $\qty{3.867(0.0013)}{}\unit{\second}^{-1}$  & $\qty{3.8130(0.0028)}{}\unit{\second}^{-1}$ & $\qty{1.39(0.33)}{\percent} $ \\
+        $\omega_{-,l_2}$          & $(4.244 \pm 0.016)\unit{\second}^{-1}$      & $\qty{4.185(0.021)}{}\unit{\second}^{-1}$   & $\qty{1.39(0.33)}{\percent} $ \\
+        $T_{\text{s},l_2}$        & $\qty{16.318(0.026)}{\second}$              & $\qty{16.9(1.0)}{\second}$                  & $\qty{4(6)}{\percent}       $ \\
+        $\omega_{\text{s},l_2}$   & $\qty{0.3850(0.0006)}{}\unit{\second}^{-1}$ & $\qty{0.372(0.021)}{}\unit{\second}^{-1}$   & $\qty{3(5)}{\percent}       $ \\
+        $K_{l_2}$                 & $\num{0.093(0.005)}$                        & /                                           &    /                          \\
         \bottomrule 
     \end{tblr}
 \end{table}
-Im zweiten Versuchsteil weichen die Ergebnisse nur geringfügig von den theoretischen Vorhersagen ab. 
+Die Messergebnisse von $l_2$ weichen von den theoretischen Werten nur geringfügig ab. 
 Obschon die Resultate nicht innerhalb der vorgegebenen Messunsicherheiten liegen, lassen sich die Abweichungen fast 
 vollständig auf die in \autoref{sec:gruende} aufgeführten Faktoren zurückführen,
 die in den Berechnungen nicht berücksichtigt wurden. Diese Faktoren sind ausreichend, um die festgestellten Diskrepanzen 
 zu erklären.
-Im ersten Versuchsteil sind einige Abweichungen jedoch signifikant größer. Auch hier lassen sie sich auf die 
+Die Messergebnisse von $l_1$ weichen im Vergleich jedoch stärker ab. Auch hier lassen sich die Abweichungen auf die 
 Nichtberücksichtigung der in \autoref{sec:gruende} genannten Einflüsse 
 zurückführen. Die Ursache für die stärkeren Abweichungen liegt möglicherweise im Unterschied der Pendellängen zwischen 
-Versuch 1 und Versuch 2. Die Schwingungsdauer verlängert sich mit zunehmender Länge $l$, wodurch systematische Fehler, 
+$l_1$ und $l_2$. Die Schwingungsdauer verlängert sich mit zunehmender Länge $l$, wodurch systematische Fehler, 
 beispielsweise beim Zeitstoppen, bei größeren Längen weniger stark ins Gewicht fallen.

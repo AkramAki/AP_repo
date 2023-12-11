@@ -20,7 +20,6 @@ T_sb, T_sg = np.genfromtxt("data/l1_c.txt", unpack=True)
 l1, l2, dl = np.genfromtxt("data/l.txt", unpack=True)
 q = 1 / np.sqrt(10)
 g = const.g  # gravity constans on earth
-k = ufloat(0.188, 0.004)
 
 # scale data
 l1 *= 1e-2
@@ -43,6 +42,7 @@ T_sg = unp.uarray(np.mean(T_sg), q * np.std(T_sg))
 l1 = ufloat(l1, dl)
 
 # calculate the frequencies and T
+k = (T_plus**2 - T_minus**2) / (T_plus**2 + T_minus**2)
 w_plus = 2 * np.pi / T_plus
 w_minus = 2 * np.pi / T_minus
 w_ptheo = unp.sqrt(g / l1)
@@ -50,7 +50,7 @@ w_ntheo = unp.sqrt((g * (1 + k)) / (l1 * (1 - k)))
 T_ptheo = 2 * np.pi * unp.sqrt(l1 / g)
 T_ntheo = 2 * np.pi * unp.sqrt((l1 * (1 - k)) / (g * (1 + k)))
 w_sb = 2 * np.pi / T_sb
-w_sbtheo = w_ptheo - w_ntheo
+w_sbtheo =  w_ntheo - w_ptheo
 T_sbtheo = 2 * np.pi / w_sbtheo
 
 # print data
