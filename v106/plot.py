@@ -7,7 +7,7 @@ import scipy.constants as const
 
 
 def relativError(x_exp, x_theo):
-    return (np.abs(x_exp) - np.abs(x_theo)) / np.abs(x_exp)
+    return (np.abs(x_exp) - np.abs(x_theo)) / np.abs(x_exp) * 100
 # theory
 def K(x, y):
     return (x**2 - y**2) / (x**2 + y**2)

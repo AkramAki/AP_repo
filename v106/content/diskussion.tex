@@ -31,10 +31,12 @@ Diese Annahmen vereinfachen die theoretische Vorhersage des realen Systems, jedo
 Es kann dementsprechend mit Abweichungen der Messungen vom Theoriewert gerechnet werden.
 Trotz dieser experimentellen Unsicherheiten bieten die Ergebnisse wertvolle Einblicke in die Schwingungscharakteristiken
 gekoppelter Pendel.
+\newpage
 \subsection{Diskussion der Messwerte}
 \begin{table}
     \centering
     \caption{Vergleich experimenteller und theoretischer Werte für die Pendellängen $l_1 = \qty{58.3(0.01)}{\centi\meter}$ und $l_2 = \qty{67.45(0.01)}{\centi\meter}$.}
+    \label{tab:werte}
     \begin{tblr}{
         colspec = {c c c c},
         row{1} = {guard}
@@ -43,11 +45,11 @@ gekoppelter Pendel.
         \textbf{Größe} & \textbf{Experimentell} & \textbf{Theoretisch} & \textbf{Relative Abweichung}\\
         \midrule
         $T_{+,l_1}$               & $\qty{1.525(0.005)}{\second}$               & $\qty{1.5320(0.0013)}{\second}$             & $\qty{0.44(0.35)}{\percent}$  \\
-        $T_{-,l_1}$               & $\qty{1.354(0.004)}{\second}$               & $\qty{1.267(0.005)}{\second}$               & $\qty{6.5(0.5)}{\percent}$    \\
+        $T_{-,l_1}$               & $\qty{1.354(0.004)}{\second}$               & $\qty{1.360(0.006)}{\second}$               & $\qty{0.44(0.35)}{\percent}$  \\
         $\omega_{+,l_1}$          & $\qty{4.120(0.0014)}{}\unit{\second}^{-1}$  & $\qty{4.1013(0.0035)}{}\unit{\second}^{-1}$ & $\qty{0.44(0.35)}{\percent}$  \\
-        $\omega_{-,l_1}$          & $\qty{4.639(0.0012)}{}\unit{\second}^{-1}$  & $\qty{4.961(0.021)}{}\unit{\second}^{-1}$   & $\qty{6.9(0.5)}{\percent}$    \\
-        $T_{\text{s},l_1}$        & $\qty{12.971(0.028)}{\second}$              & $\qty{7.31(0.18)}{\second}$                 & $\qty{43.6(1.4)}{\percent}$   \\
-        $\omega_{\text{s},l_1}$   & $\qty{0.4844(0.0011)}{}\unit{\second}^{-1}$ & $\qty{0.860(0.021)}{}\unit{\second}^{-1}$   & $\qty{77(4)}{\percent}$       \\
+        $\omega_{-,l_1}$          & $\qty{4.639(0.0012)}{}\unit{\second}^{-1}$  & $\qty{4.619(0.020)}{}\unit{\second}^{-1}$   & $\qty{0.44(0.35)}{\percent}$  \\
+        $T_{\text{s},l_1}$        & $\qty{12.971(0.028)}{\second}$              & $\qty{12.1(0.5)}{\second}$                  & $\qty{6(4)}{\percent}$        \\
+        $\omega_{\text{s},l_1}$   & $\qty{0.4844(0.0011)}{}\unit{\second}^{-1}$ & $\qty{0.517(0.020)}{}\unit{\second}^{-1}$   & $\qty{7(4)}{\percent}$        \\
         $K_{l_1}$                 & $\num{0.118(0.004)}$                        & /                                           &    /                          \\
         $T_{+,l_2}$               & $\qty{1.625(0.005)}{\second}$               & $(1.6478 \pm 0.0012)\unit{\second}$         & $\qty{1.4(0.34)}{\percent}  $ \\
         $T_{-,l_2}$               & $\qty{1.481(0.006)}{\second}$               & $(1.5010 \pm 0.0028)\unit{\second}$         & $\qty{1.4(0.34)}{\percent}  $ \\
@@ -59,13 +61,12 @@ gekoppelter Pendel.
         \bottomrule 
     \end{tblr}
 \end{table}
-Die Messergebnisse von $l_2$ weichen von den theoretischen Werten nur geringfügig ab. 
+Die Messergebnisse, gegeben in \autoref{tab:werte}, 
+weichen von den theoretischen Werten nur geringfügig ab. Dabei wurden die relativen Abweichungen wie folgt berechnet:
+\begin{equation*}
+    \frac{\increment x}{x} = \frac{x_{\text{exp}} - x_{\text{theo}}}{x_{\text{exp}}}
+\end{equation*}
 Obschon die Resultate nicht innerhalb der vorgegebenen Messunsicherheiten liegen, lassen sich die Abweichungen fast 
 vollständig auf die in \autoref{sec:gruende} aufgeführten Faktoren zurückführen,
 die in den Berechnungen nicht berücksichtigt wurden. Diese Faktoren sind ausreichend, um die festgestellten Diskrepanzen 
 zu erklären.
-Die Messergebnisse von $l_1$ weichen im Vergleich jedoch stärker ab. Auch hier lassen sich die Abweichungen auf die 
-Nichtberücksichtigung der in \autoref{sec:gruende} genannten Einflüsse 
-zurückführen. Die Ursache für die stärkeren Abweichungen liegt möglicherweise im Unterschied der Pendellängen zwischen 
-$l_1$ und $l_2$. Die Schwingungsdauer verlängert sich mit zunehmender Länge $l$, wodurch systematische Fehler, 
-beispielsweise beim Zeitstoppen, bei größeren Längen weniger stark ins Gewicht fallen.
