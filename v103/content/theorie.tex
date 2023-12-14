@@ -1,7 +1,7 @@
 \section{Theorie}
 \label{sec:Theorie}
 
-Für das Verständnis der Elastizitätsmodul soll zunächst das 
+Für das Verständnis des Elastizitätsmodules soll zunächst das 
 Verhalten von Festkörpern unter dem Einfluss einer Kraft, welche an der Oberfläche des
 Festkörpers angreift, betrachtet werden. Dazu werden im Folgenden wichtige Begriffe 
 erklärt.
@@ -26,15 +26,125 @@ und hat die Form
 \end{equation}
 Spannungen können einen Festkörper verformen.
 
-\subsection{Das Hookesche Gesetz}
-Es soll nun ein Festkörper betrachtet werden, auf welchen eine Normalspannung $\sigma$ wirkt, die 
+\subsection{Das Hookesche Gesetz} \label{subsec:hook}
+Es soll nun ein Festkörper wie in in \autoref{fig:hook}
+dargestellt betrachtet werden, auf welchen eine Normalspannung $\sigma$ wirkt, die 
 an den Stirnflächen des Körpers angreift. Des weiteren entspreche die durch $\sigma$ hervorgerufene Deformation des
 Körpers einer relativen Änderung $\sfrac{\increment L}{L}$ einer Körperdimension $L$, welche als hinreichend
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/hook.jpeg}
+    \caption{Deformation eines Körpers im Rahmen des Hookschen Gesetz \cite{Versuchsanleitung}.}
+    \label{fig:hook}
+\end{figure}
 klein angesehen werden kann. So beobachtet man bei den meisten Festkörpern folgenden Zusammenhang zwischen 
 der Deformation $\sfrac{\increment L}{L}$ und er Normalspannung $\sigma$:
 \begin{equation}
     \sigma = E \, \frac{\increment L}{L}.
+    \label{eqn:hook}
 \end{equation}
 Dieser Zusammenhang ist als \textbf{Hookesches Gesetz} bekannt. Dabei kommt die Proportionallitätskonstante
 $E$ vor, der sogenannte \textbf{Elastizitätsmodul}. Mithilfe des Hookeschen Gesetzes soll im Folgenden eine Methode
 zum berechnen des Elastizitätsmodul entwickelt werden.
+
+\subsection{Bestimmung des Elastizitätsmoduls}
+Es ist im Allgemeinen möglich den Elastizitätsmodul über eine Verformung wie in \autoref{subsec:hook}
+erläutert zu bestimmen. Jedoch sind solch kleine Längenänderungen schwer zu messen. Stattdessen werden
+stabförmige Metallproben elastisch gebogen um, aus der Durchbiegung $D$ den Elastizitätsmodul zu 
+bestimmen.
+
+\subsubsection{Einseitige Einspannung}
+Eine Möglichkeit einen Metallstab zu biegen ist in \autoref{fig:einseitig} dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/einseitig.jpeg}
+    \caption{Durchbiegung $D$ eines einseitig eingespannten Metallstabes \cite{Versuchsanleitung}.}
+    \label{fig:einseitig}
+\end{figure}
+Eine Kraft $F$ greift an der nicht eingespannten Seite des Stabes an. Dies führt zu einer
+Durchbiegung $D(x)$, wobei $D$ den Abstand der Oberseite des Stabes vom unbelasteten zum belasteten Zustand misst und
+$x$dem Abstand zur Einspannung entspricht. Es soll nun die Funktion $D(x)$ theoretisch hergeleitet
+werden, um daraus einen Zusammenhang für das Elastizitätsmodul zu erhalten.
+
+Es soll dazu eine Querschnittsfläche $Q$ des Stabes betrachtet werden, welche sich im Abstand
+$x$ zur Einspannung befindet. Aufgrund der Kraft $F$ wirkt ein Drehmoment $M_F$ auf $Q$, welches 
+$Q$ verdreht. Diesem externen Drehmoment wirken innere Normalspannungen entgegen. Diese sind Zugspannungen
+an der Oberseite und Druckspannungen an der Unterseite des Stabes, welche ein Drehmoment erzeugen. Es wird
+sich somit ein Drehmomentgleichgewicht einstellen. In \autoref{fig:Normalspannung}
+sind diese Normalspannungen $\sigma$ dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/normalspannung.jpeg}
+    \caption{Normalspannungen der Querschnittsfläche $Q$ \cite{Versuchsanleitung}.}
+    \label{fig:Normalspannung}
+\end{figure}
+Den Stab durchzieht eine \textbf{neutrale Faser} in welcher keine Normalspannungen wirken.
+Diese Faser ist in \autoref{fig:Normalspannung}
+gestrichelt eingezeichnet. Von ihr aus wird das aufgrund der Normalspannungen auftretende 
+Drehmoment $M_{\sigma}$ definiert:
+\begin{equation*}
+    M_{\sigma} = \int_Q y \, \sigma(y) \, \dif{q}.
+\end{equation*}
+$y$ entspreche dabei dem Abstand eines Flächenelements auf $Q$ zur neutralen Faser.
+Im Drehmomentgleichgewicht gilt:
+\begin{equation*}
+    M_F = M_{\sigma}.
+\end{equation*}
+Der Hebelarm von $F$ an Q ist bei einer einseitigen Einspannung $L-x$. Somit gilt
+\begin{equation}
+    F(L-x) = \int_Q y \, \sigma(y) \, \dif{q}
+    \label{eqn:gleichweicht}
+\end{equation}
+Nun wird die Zugspannung mithilfe des Hookeschen Gesetzes nach \autoref{eqn:hook}
+berechnet:
+\begin{equation*}
+    \sigma(y) = E \, \frac{\delta x}{\increment \, x}.
+\end{equation*}
+$\delta x$ entspreche der Längenänderungen eines Stabes der Länge $\increment \, x$. 
+wobei $\delta x  \ll \, x$. In \autoref{fig:deltax} 
+ist diese Deformation dargestellt, bei der es sich um eine Krümmung mit Krümmungsradius $R$ handelt. 
+Für $\delta x$ folgt somit
+\begin{align*}
+    \delta x = y \, \increment \varphi &= y \, \frac{\increment x}{R}\\
+    \implies \sigma(y) &= E \, \frac{y}{R}.
+\end{align*}
+Aus der Differentialgeometrie ist eine Näherung bei kleinen Kurvenkrümmungen ($R \gg 1$) für $\sfrac{1}{R}$
+bekannt:
+\begin{equation*}
+    \frac{1}{R} \approx \frac{\symup{d}^2 \, D}{\dif{x}^2}, \quad \text{falls} \quad \left(\frac{\dif{D}}{\dif{x}}\right)^2 \ll 1.
+\end{equation*}
+\begin{figure}
+    \centering
+    \includegraphics[width =0.5\textwidth]{figures/deltax.jpeg}
+    \caption{Deformation des Stabes bei Biegung \cite{Versuchsanleitung}.}
+    \label{fig:deltax}
+\end{figure}
+Somit ergibt sich \autoref{eqn:gleichweicht} zu 
+\begin{equation}
+    E \, \frac{\symup{d}^2 \, D}{\dif{x}^2} \, \int_Q  \, y^2 \, \dif{q} = F(L-x).
+    \label{eqn:dgl}
+\end{equation}
+Dabei ist 
+\begin{equation*}
+    I \defeq \int_Q  \, y^2 \, \dif{q} 
+\end{equation*}
+das sogenannte \textbf{Flächenträgheitsmoment}. In diesem Versuch werden ein zylindrischer Stab mit Durchmesser
+$d$ und ein quadratisch Stab mit Seitenlänge $a$ verwendet. Für diese Geometrien ergibt sich $I$ um die
+Rotationsachse zu:
+\begin{align}
+    I_{\text{Zylinder}} &= \frac{\pi \, d^4}{64} \\
+    I_{\text{Rechteck}} &= \frac{a^4}{12}.
+\end{align}
+Durch zweifache Integration von \autoref{eqn:dgl} 
+mit den Integrationskonstanten 
+\begin{align*}
+    D(0) &= 0 \\ 
+    \left.\frac{\dif{D}}{\dif{x}}\right\rvert_{x=0}&=0
+\end{align*}
+die sich aus der Überlegung ergeben, dass der Stab horizontal eingespannt ist 
+und die Durchbiegung an der Einspannung null ist, folgt für $D$
+\begin{equation}
+    D(x) = \frac{F}{2\,E\,I} \, \left(L\,x^2 - \frac{x^3}{3}\right).
+\end{equation}
+
+
