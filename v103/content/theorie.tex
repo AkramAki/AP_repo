@@ -147,4 +147,43 @@ und die Durchbiegung an der Einspannung null ist, folgt für $D$
     D(x) = \frac{F}{2\,E\,I} \, \left(L\,x^2 - \frac{x^3}{3}\right).
 \end{equation}
 
+\newpage
 
+\subsection{Beidseitige Einspannung}
+Bei einer beidseitigen Einspannung ist der Stab an beiden Enden aufgelegt, wobei eine Kraft $F$ in 
+der Stabmitte angreift. Ein solche Einspannung ist in \autoref{fig:beidseitig} dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.5\textwidth]{figures/beidseitig.jpeg}
+    \caption{Duchbiegung des Stabes bei beidseitiger Einspannung \cite{Versuchsanleitung}.}
+    \label{fig:beidseitig}
+\end{figure} 
+Die angreifende Kraft wird gleichmäßig auf die Auflagepunkte verteilt. Der Hebelarm der
+Kraft $\sfrac{F}{2}$ der linken Stabhälfte ist $x$ und der Hebelarm der rechten Stabhälfte 
+$(L-x)$. Somit kann das Drehmoment $M_F$ auf $Q$ geschrieben werden als
+\begin{equation*}
+    M_F = \begin{dcases}
+            -\frac{F}{2} \, x & \text{für} \quad 0 \leq x \leq \frac{L}{2} \\
+            -\frac{F}{2} \, (L-x) & \text{für} \quad \frac{L}{2} \leq x \leq L.
+        \end{dcases}
+\end{equation*}
+
+Es folgt für das Drehmomentgleichgewicht aus \autoref{eqn:dgl}
+\begin{align*}
+    \frac{\symup{d}^2 \, D}{\dif{x}^2} = \frac{F}{2\, E \, I} \, x \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2} \\
+    \frac{\symup{d}^2 \, D}{\dif{x}^2} = - \frac{F}{2 \, E \, I} \, (L-x) \quad &\text{für} \quad \frac{L}{2} \leq x \leq L. 
+\end{align*}
+Durch zweifache Integration dieser Gleichungen ergeben sich Ausdrücke für $D(x)$. Dabei wird für die Bestimmung der 
+auftretenden Integrationskonstanten folgende Bedingungen genutzt
+\begin{align*}
+    \left. \frac{\dif{D}}{\dif{x}} \right\rvert_{x = \frac{L}{2}} &= 0 \\
+    D(L) = D(0) &= 0.
+\end{align*}
+Es folgt damit 
+\begin{equation}
+    D(x) = 
+    \begin{dcases}
+        \frac{F}{48 \, E \, I} \, \left(3\,L^2\,x-4\,x^3\right) \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2} \\
+        \frac{F}{48\,E\,I} \, \left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \quad &\text{für} \quad \frac{L}{2} \leq x \leq L. 
+    \end{dcases}
+\end{equation}

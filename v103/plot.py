@@ -4,79 +4,108 @@ from uncertainties import ufloat
 import uncertainties.unumpy as unp
 import matplotlib.pyplot as plt
 import scipy.constants as const
-from ucurve_fit import ucurve_fit  #Self defined curvefit that works with ufloats
+from ucurve_fit import ucurve_fit  # Self defined curvefit that works with ufloats
 
-#Get Parameters of quad rod used and change them to SI units
-q_laenge, q_breite, q_hoehe, q_masse =  np.genfromtxt("data/quader_specs.txt", unpack=True)
-q_laenge = ufloat(q_laenge[0], q_laenge[1]) * 1e-2 #convert cm in meter
-q_breite = ufloat(q_breite[0], q_breite[1]) * 1e-2 #convert cm in meter
-q_hoehe = ufloat(q_hoehe[0], q_hoehe[1]) * 1e-2    #convert cm in meter
-q_masse = ufloat(q_masse[0], q_masse[1]) * 1e-3    #convert gram in kg    
+# Get Parameters of quad rod used and change them to SI units
+q_laenge, q_breite, q_hoehe, q_masse = np.genfromtxt(
+    "data/quader_specs.txt", unpack=True
+)
+q_laenge = ufloat(q_laenge[0], q_laenge[1]) * 1e-2  # convert cm in meter
+q_breite = ufloat(q_breite[0], q_breite[1]) * 1e-2  # convert cm in meter
+q_hoehe = ufloat(q_hoehe[0], q_hoehe[1]) * 1e-2  # convert cm in meter
+q_masse = ufloat(q_masse[0], q_masse[1]) * 1e-3  # convert gram in kg
 
-#Get Parameters of Zylidner rod used and change them to SI units
-z_laenge, z_durchmesser, z_masse =  np.genfromtxt("data/zylinder_specs.txt", unpack=True)
-z_laenge = ufloat(z_laenge[0], z_laenge[1]) * 1e-2                #convert cm in meter
-z_durchmesser = ufloat(z_durchmesser[0], z_durchmesser[1]) * 1e-2 #convert cm in meter
-z_masse = ufloat(z_masse[0], z_masse[1]) * 1e-3                   #convert gram in kg    
+# Get Parameters of Zylidner rod used and change them to SI units
+z_laenge, z_durchmesser, z_masse = np.genfromtxt("data/zylinder_specs.txt", unpack=True)
+z_laenge = ufloat(z_laenge[0], z_laenge[1]) * 1e-2  # convert cm in meter
+z_durchmesser = ufloat(z_durchmesser[0], z_durchmesser[1]) * 1e-2  # convert cm in meter
+z_masse = ufloat(z_masse[0], z_masse[1]) * 1e-3  # convert gram in kg
 
-#Get the experiment paramters for quad rod and zylinder rod and change them to SI units
-#einspannung_links, einspannung_rechts_einseitig, einspannung_rechts_zweiseitig, Gewicht_einseitig, Gewicht_zweiseitig
+# Get the experiment paramters for quad rod and zylinder rod and change them to SI units
+# einspannung_links, einspannung_rechts_einseitig, einspannung_rechts_zweiseitig, Gewicht_einseitig, Gewicht_zweiseitig
 l, r1, r2, m1, m2 = np.genfromtxt("data/groessen.txt", unpack=True)
-#Quader Versuchsgroessen mit Messunsicherheiten
-q_l = ufloat(l[0],l[2])  * 1e-2   #convert cm in meter
-q_r1 = ufloat(r1[0],r1[2]) * 1e-2 #convert cm in meter  
-q_r2 = ufloat(r2[0],r2[2]) * 1e-2 #convert cm in meter  
-q_m1 = ufloat(m1[0],m1[2]) * 1e-3 #convert gram in kg     
-q_m2 = ufloat(m2[0],m2[2]) * 1e-3 #convert gram in kg     
+# Quader Versuchsgroessen mit Messunsicherheiten
+q_l = ufloat(l[0], l[2]) * 1e-2  # convert cm in meter
+q_r1 = ufloat(r1[0], r1[2]) * 1e-2  # convert cm in meter
+q_r2 = ufloat(r2[0], r2[2]) * 1e-2  # convert cm in meter
+q_m1 = ufloat(m1[0], m1[2]) * 1e-3  # convert gram in kg
+q_m2 = ufloat(m2[0], m2[2]) * 1e-3  # convert gram in kg
 
-#Zylinder Versuchsgroessen mit Messunsicherheiten
-z_l = ufloat(l[1],l[2])  * 1e-2   #convert cm in meter
-z_r1 = ufloat(r1[1],r1[2]) * 1e-2 #convert cm in meter  
-z_r2 = ufloat(r2[1],r2[2]) * 1e-2 #convert cm in meter  
-z_m1 = ufloat(m1[1],m1[2]) * 1e-3 #convert gram in kg     
-z_m2 = ufloat(m2[1],m2[2]) * 1e-3 #convert gram in kg     
+# Zylinder Versuchsgroessen mit Messunsicherheiten
+z_l = ufloat(l[1], l[2]) * 1e-2  # convert cm in meter
+z_r1 = ufloat(r1[1], r1[2]) * 1e-2  # convert cm in meter
+z_r2 = ufloat(r2[1], r2[2]) * 1e-2  # convert cm in meter
+z_m1 = ufloat(m1[1], m1[2]) * 1e-3  # convert gram in kg
+z_m2 = ufloat(m2[1], m2[2]) * 1e-3  # convert gram in kg
+
+# Flächenträgheitsmomente
+a = np.mean([q_breite, q_hoehe])
+I_q = a**4 / 12
+I_z = (np.pi * z_durchmesser**4) / 64
+print(f"a = {a}")
+print(f"z_durchmesser = {z_durchmesser}")
+print(f"I_q = {I_q}")
+print(f"I_z = {I_z}")
+
+# Kräfte
+Fq_1 = const.g * q_m1
+Fq_2 = const.g * q_m2
+Fz_1 = const.g * z_m1
+Fz_2 = const.g * z_m2
 
 
 #####         Define Theory functions         #####
-#The function is for 0 <= x <= L
+# The function is for 0 <= x <= L
 def D_einseitig(x, F, E, I, L):
-    return (F)/(2*E*I)*(L*x*x - (x**3/3))
+    return (F) / (2 * E * I) * (L * x * x - (x**3 / 3))
 
-#The function is for 0 <= x <= L/2
-def D_zweiseitig_rechts(x, F, E, I, L):
-    return (F)/(48*E*I)*(3*L*L*x - 4*(x**3))
 
-#The function is for L/2 <= x <= L
+# The function is for 0 <= x <= L/2
 def D_zweiseitig_links(x, F, E, I, L):
-    return (F)/(48*E*I)*(4 * (x**3) - 12*L*x*x + 9*L*L*x - L**3)
+    return (F) / (48 * E * I) * (3 * L * L * x - 4 * (x**3))
+
+
+# The function is for L/2 <= x <= L
+def D_zweiseitig_rechts(x, F, E, I, L):
+    return (F) / (48 * E * I) * (4 * (x**3) - 12 * L * x * x + 9 * L * L * x - L**3)
+
 
 #
 def x_trafo_einseitig(x, L):
-    return L*x*x - (x**3/3)
+    return L * x * x - (x**3 / 3)
+
 
 #
-def x_trafo_zweiseitig(x, L):
-    return 3*L*L*x - 4*(x**3)
+def x_trafo_zweiseitigl(x, L):
+    return 3 * L * L * x - 4 * (x**3)
+
+
+def x_trafo_zweiseitigr(x, L):
+    return 4 * (x**3) - 12 * L * x * x + 9 * L * L * x - L**3
+
+
 #####       End Define Theory functions       #####
 
 
 #####         Onesided quad rod measurements         #####
-#dh0 is displacment without the mass. dh1 is displacement with the mass. 
-#The mass is q_m1 which stands for "quad mass onesided"
+# dh0 is displacment without the mass. dh1 is displacement with the mass.
+# The mass is q_m1 which stands for "quad mass onesided"
 x, dh0, dh1 = np.genfromtxt("data/q_einseitig.txt", unpack=True)
 dh0 = unp.uarray(dh0, 1)
 dh1 = unp.uarray(dh1, 1)
-x *= 1e-2 #convert cm to m
-dh0 *= 1e-5  #convert 10micrometers to m
-dh1 *= 1e-5  #convert 10micrometers to m
-#Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
+x *= 1e-2  # convert cm to m
+dh0 *= 1e-5  # convert 10micrometers to m
+dh1 *= 1e-5  # convert 10micrometers to m
+# Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
 L = q_laenge - q_l - q_r1
 x_with_trafo = x_trafo_einseitig(x, L)
 x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
-x_plot = np.linspace(x_with_trafo_nominal[0],x_with_trafo_nominal[-1], 150)
+x_plot = np.linspace(x_with_trafo_nominal[0], x_with_trafo_nominal[-1], 150)
+
 
 def linearReg(x, m, b):
-    return m*x + b
+    return m * x + b
+
 
 m, b = ucurve_fit(linearReg, x_with_trafo_nominal, dh1 - dh0)
 
@@ -89,16 +118,12 @@ ax.errorbar(
     label="Messwerte",
 )
 
-ax.plot(
-    x_plot,
-    unp.nominal_values(linearReg(x_plot, m, b)),
-    label="Fit"
-)
+ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)), label="Fit")
 
 print(m)
-E = 1/m
+E = 1 / m
 print(E)
-q_Volume = q_laenge * q_breite * q_hoehe  * 1e6
+q_Volume = q_laenge * q_breite * q_hoehe * 1e6
 q_dichte = q_masse * 1e3 / q_Volume
 print(q_dichte)
 
@@ -112,3 +137,169 @@ fig.savefig("build/something.pdf")
 
 
 #####       End Onesided quad rod measurements       #####
+
+
+#####         Twosided quad rod measurements         #####
+# get data
+x_links, dh0l, dh1l, x_rechts, dh0r, dh1r = np.genfromtxt(
+    "data/q_zweiseitig.txt", unpack=True
+)
+
+# uarrays for error quantities
+dh0l = unp.uarray(dh0l, 1)
+dh1l = unp.uarray(dh1l, 1)
+dh0r = unp.uarray(dh0r, 1)
+dh1r = unp.uarray(dh1r, 1)
+
+# scale data
+x_links *= 1e-2
+x_rechts *= 1e-2
+dh0l *= 1e-5
+dh1l *= 1e-5
+dh0r *= 1e-5
+dh1r *= 1e-5
+
+# calculate quantities
+L = q_laenge - q_r2 - q_l
+x_ltransformed = x_trafo_zweiseitigl(x_links, L)
+x_rtransformed = x_trafo_zweiseitigr(x_rechts, L)
+x_lplot = np.linspace(
+    unp.nominal_values(x_ltransformed)[0], unp.nominal_values(x_ltransformed)[-1]
+)
+x_rplot = np.linspace(
+    unp.nominal_values(x_rtransformed)[0], unp.nominal_values(x_rtransformed)[-1]
+)
+
+# plot linReg left
+print("\nzweiseitig quad links")
+m_l, b_l = ucurve_fit(linearReg, unp.nominal_values(x_ltransformed), dh1l - dh0l)
+E = (Fq_2) / (48 * m_l * I_q)
+print(f"E = {E}")
+print(f"m_l = {m_l}")
+print(f"b_l = {b_l}")
+fig, ax = plt.subplots(layout="constrained")
+ax.errorbar(
+    unp.nominal_values(x_ltransformed),
+    unp.nominal_values(dh1l - dh0l) * 1e6,
+    yerr=10,
+    fmt=".",
+    label="Messwerte",
+)
+ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="Fit")
+ax.set(
+    xlabel=r"$\left(3\,L^2\,x-4\,x^3\right)$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+)
+ax.legend()
+ax.grid()
+fig.savefig("build/qzweiseitig_l.pdf")
+ax.clear()
+
+# plot linReg rigth
+print("\nzweiseitig quad rechts")
+m_r, b_r = ucurve_fit(linearReg, unp.nominal_values(x_rtransformed), dh1r - dh0r)
+E = (Fq_2) / (48 * m_r * I_q)
+print(f"E = {E}")
+print(f"m_r = {m_r}")
+print(f"b_r = {b_r}")
+fig, ax = plt.subplots(layout="constrained")
+ax.errorbar(
+    unp.nominal_values(x_rtransformed),
+    unp.nominal_values(dh1r - dh0r) * 1e6,
+    yerr=10,
+    fmt=".",
+    label="Messwerte",
+)
+ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="Fit")
+ax.set(
+    xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right)$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+)
+ax.legend()
+ax.grid()
+fig.savefig("build/qzweiseitig_r.pdf")
+
+#####       End Twosided quad rod measurements       #####
+
+
+#####         Twosided zylinder rod measurements         #####
+# get data
+x_links, dh0l, dh1l, x_rechts, dh0r, dh1r = np.genfromtxt(
+    "data/z_zweiseitig.txt", unpack=True
+)
+
+# uarrays for error quantities
+dh0l = unp.uarray(dh0l, 1)
+dh1l = unp.uarray(dh1l, 1)
+dh0r = unp.uarray(dh0r, 1)
+dh1r = unp.uarray(dh1r, 1)
+
+# scale data
+x_links *= 1e-2
+x_rechts *= 1e-2
+dh0l *= 1e-5
+dh1l *= 1e-5
+dh0r *= 1e-5
+dh1r *= 1e-5
+
+# calculate quantities
+L = z_laenge - z_r2 - z_l
+x_ltransformed = x_trafo_zweiseitigl(x_links, L)
+x_rtransformed = x_trafo_zweiseitigr(x_rechts, L)
+x_lplot = np.linspace(
+    unp.nominal_values(x_ltransformed)[0], unp.nominal_values(x_ltransformed)[-1]
+)
+x_rplot = np.linspace(
+    unp.nominal_values(x_rtransformed)[0], unp.nominal_values(x_rtransformed)[-1]
+)
+
+# plot linReg left
+print("\nzweiseitig zylinder links")
+m_l, b_l = ucurve_fit(linearReg, unp.nominal_values(x_ltransformed), dh1l - dh0l)
+E = (Fz_2) / (48 * m_l * I_z)
+print(f"E = {E}")
+print(f"m_l = {m_l}")
+print(f"b_l = {b_l}")
+fig, ax = plt.subplots(layout="constrained")
+ax.errorbar(
+    unp.nominal_values(x_ltransformed),
+    unp.nominal_values(dh1l - dh0l) * 1e6,
+    yerr=10,
+    fmt=".",
+    label="Messwerte",
+)
+ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="Fit")
+ax.set(
+    xlabel=r"$\left(3\,L^2\,x-4\,x^3\right)$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+)
+ax.legend()
+ax.grid()
+fig.savefig("build/zzweiseitig_l.pdf")
+ax.clear()
+
+# plot linReg rigth
+print("\nzweiseitig zylinder rechts")
+m_r, b_r = ucurve_fit(linearReg, unp.nominal_values(x_rtransformed), dh1r - dh0r)
+E = (Fz_2) / (48 * m_r * I_z)
+print(f"E = {E}")
+print(f"m_r = {m_r}")
+print(f"b_r = {b_r}")
+fig, ax = plt.subplots(layout="constrained")
+ax.errorbar(
+    unp.nominal_values(x_rtransformed),
+    unp.nominal_values(dh1r - dh0r) * 1e6,
+    yerr=10,
+    fmt=".",
+    label="Messwerte",
+)
+ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="Fit")
+ax.set(
+    xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right)$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+)
+ax.legend()
+ax.grid()
+fig.savefig("build/zzweiseitig_r.pdf")
+
+#####       End Twosided zylinder rod measurements       #####
