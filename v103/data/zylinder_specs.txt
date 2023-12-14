@@ -1,0 +1,5 @@
+#Zylinder_Laenge  Zylinder_Durchmesser  Zylinder_Masse
+#      cm                  cm                  g 
+      59.1                1.005              390.5
+#Messungenauigkeiten
+       0.1                 0.005              0.1

@@ -1,2 +1,114 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from uncertainties import ufloat
+import uncertainties.unumpy as unp
+import matplotlib.pyplot as plt
+import scipy.constants as const
+from ucurve_fit import ucurve_fit  #Self defined curvefit that works with ufloats
+
+#Get Parameters of quad rod used and change them to SI units
+q_laenge, q_breite, q_hoehe, q_masse =  np.genfromtxt("data/quader_specs.txt", unpack=True)
+q_laenge = ufloat(q_laenge[0], q_laenge[1]) * 1e-2 #convert cm in meter
+q_breite = ufloat(q_breite[0], q_breite[1]) * 1e-2 #convert cm in meter
+q_hoehe = ufloat(q_hoehe[0], q_hoehe[1]) * 1e-2    #convert cm in meter
+q_masse = ufloat(q_masse[0], q_masse[1]) * 1e-3    #convert gram in kg    
+
+#Get Parameters of Zylidner rod used and change them to SI units
+z_laenge, z_durchmesser, z_masse =  np.genfromtxt("data/zylinder_specs.txt", unpack=True)
+z_laenge = ufloat(z_laenge[0], z_laenge[1]) * 1e-2                #convert cm in meter
+z_durchmesser = ufloat(z_durchmesser[0], z_durchmesser[1]) * 1e-2 #convert cm in meter
+z_masse = ufloat(z_masse[0], z_masse[1]) * 1e-3                   #convert gram in kg    
+
+#Get the experiment paramters for quad rod and zylinder rod and change them to SI units
+#einspannung_links, einspannung_rechts_einseitig, einspannung_rechts_zweiseitig, Gewicht_einseitig, Gewicht_zweiseitig
+l, r1, r2, m1, m2 = np.genfromtxt("data/groessen.txt", unpack=True)
+#Quader Versuchsgroessen mit Messunsicherheiten
+q_l = ufloat(l[0],l[2])  * 1e-2   #convert cm in meter
+q_r1 = ufloat(r1[0],r1[2]) * 1e-2 #convert cm in meter  
+q_r2 = ufloat(r2[0],r2[2]) * 1e-2 #convert cm in meter  
+q_m1 = ufloat(m1[0],m1[2]) * 1e-3 #convert gram in kg     
+q_m2 = ufloat(m2[0],m2[2]) * 1e-3 #convert gram in kg     
+
+#Zylinder Versuchsgroessen mit Messunsicherheiten
+z_l = ufloat(l[1],l[2])  * 1e-2   #convert cm in meter
+z_r1 = ufloat(r1[1],r1[2]) * 1e-2 #convert cm in meter  
+z_r2 = ufloat(r2[1],r2[2]) * 1e-2 #convert cm in meter  
+z_m1 = ufloat(m1[1],m1[2]) * 1e-3 #convert gram in kg     
+z_m2 = ufloat(m2[1],m2[2]) * 1e-3 #convert gram in kg     
+
+
+#####         Define Theory functions         #####
+#The function is for 0 <= x <= L
+def D_einseitig(x, F, E, I, L):
+    return (F)/(2*E*I)*(L*x*x - (x**3/3))
+
+#The function is for 0 <= x <= L/2
+def D_zweiseitig_rechts(x, F, E, I, L):
+    return (F)/(48*E*I)*(3*L*L*x - 4*(x**3))
+
+#The function is for L/2 <= x <= L
+def D_zweiseitig_links(x, F, E, I, L):
+    return (F)/(48*E*I)*(4 * (x**3) - 12*L*x*x + 9*L*L*x - L**3)
+
+#
+def x_trafo_einseitig(x, L):
+    return L*x*x - (x**3/3)
+
+#
+def x_trafo_zweiseitig(x, L):
+    return 3*L*L*x - 4*(x**3)
+#####       End Define Theory functions       #####
+
+
+#####         Onesided quad rod measurements         #####
+#dh0 is displacment without the mass. dh1 is displacement with the mass. 
+#The mass is q_m1 which stands for "quad mass onesided"
+x, dh0, dh1 = np.genfromtxt("data/q_einseitig.txt", unpack=True)
+dh0 = unp.uarray(dh0, 1)
+dh1 = unp.uarray(dh1, 1)
+x *= 1e-2 #convert cm to m
+dh0 *= 1e-5  #convert 10micrometers to m
+dh1 *= 1e-5  #convert 10micrometers to m
+#Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
+L = q_laenge - q_l - q_r1
+x_with_trafo = x_trafo_einseitig(x, L)
+x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
+x_plot = np.linspace(x_with_trafo_nominal[0],x_with_trafo_nominal[-1], 150)
+
+def linearReg(x, m, b):
+    return m*x + b
+
+m, b = ucurve_fit(linearReg, x_with_trafo_nominal, dh1 - dh0)
+
+fig, ax = plt.subplots(layout="constrained")
+ax.errorbar(
+    x_with_trafo_nominal,
+    unp.nominal_values(dh1 - dh0),
+    yerr=unp.std_devs(dh0),
+    fmt="x",
+    label="Messwerte",
+)
+
+ax.plot(
+    x_plot,
+    unp.nominal_values(linearReg(x_plot, m, b)),
+    label="Fit"
+)
+
+print(m)
+E = 1/m
+print(E)
+q_Volume = q_laenge * q_breite * q_hoehe  * 1e6
+q_dichte = q_masse * 1e3 / q_Volume
+print(q_dichte)
+
+ax.set(
+    xlabel=r"$Lx^2 - \frac{x^3}{3}$",
+    ylabel=r"$D\left(x\right)$",
+)
+ax.legend()
+ax.grid()
+fig.savefig("build/something.pdf")
+
+
+#####       End Onesided quad rod measurements       #####

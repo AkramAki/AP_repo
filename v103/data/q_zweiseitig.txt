@@ -1,0 +1,14 @@
+# x_links  delta_h_links_Ohne  delta_h_links_Mit  x_rechts  delta_h_rechts_Ohne  delta_h_rechts_Mit
+# cm  10_micrometer  10_micrometer  cm  10_micrometer  10_micrometer
+55   0     2     3   -1    0
+53  -12   -11    5   -5   -5
+51  -31   -28    7   -9   -7
+49  -48   -44    9  -13  -10
+47  -65   -57   11  -19  -15
+45  -77   -69   13  -22  -16
+43  -95   -82   15  -29  -19
+41  -110  -95   17  -32  -19
+39  -119  -105  19  -34  -24
+37  -127  -114  21  -38  -26
+35  -135  -121  23  -37  -23
+33  -143  -128  25  -27  -13

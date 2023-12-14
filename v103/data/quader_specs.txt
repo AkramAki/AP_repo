@@ -1,0 +1,5 @@
+#Quader_Laenge  Quader_Breite  Quader_hoehe  Quader_Masse
+#      cm             cm            cm            g 
+      60.15          1.005         1.02         502.6
+#Messungenauigkeiten
+       0.1           0.005         0.005          0.1

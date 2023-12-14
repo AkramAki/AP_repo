@@ -1,0 +1,8 @@
+#einspannung_links  einspannung_rechts_einseitig  einspannung_rechts_zweiseitig  Gewicht_einseitig  Gewicht_zweiseitig
+#     cm                         cm                           cm                         g                 g 
+#Quader 
+     0.355                      5.51                         4.425                     551.1             953.9
+#Zylinder 
+     0.225                      5.525                        3.145                     551.8             954.3
+#Messungenauigkeiten
+     0.005                       0.005                       0.005                      0.1               0.1
