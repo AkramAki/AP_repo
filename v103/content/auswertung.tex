@@ -34,3 +34,50 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+Im Folgenden werden Kennwerte der verwendeten Stäbe in \autoref{tab:zylinder} 
+und \autoref{tab:quader} aufgeführt. Dabei ist $d$ der Durchmesser, $a$ die Seitenlänge, 
+$l$ die Länge, $m$ die Masse und $I$ das Flächenträgheitsmoment des jeweiligen Stabes.
+\begin{table}
+    \centering
+    \caption{Parameter des Zylinderstabes.}
+    \label{tab:zylinder}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 1.2] S S[table-format = 1.2] S[table-format = 3.1] S[table-format = 1.1]},
+        row{1} = {guard},
+        vline{2,4,6} = {2}{text=\clap{$\pm$}},
+    }
+        \toprule
+        \SetCell[c=2]{c} $d \mathbin{/} \unit{\milli\meter}$ & & 
+        \SetCell[c=2]{c} $l \mathbin{/} \unit{\centi\meter}$ & & 
+        \SetCell[c=2]{c} $m \mathbin{/} \unit{\gram}$ & &
+        \quad \quad \quad $I \mathbin{/} \unit{\meter\tothe{4}}$ &\\
+        \midrule
+        10.05 & 0.05 & 59.10 & 0.01 & 390.5 & 0.1 & \num{5.01(0.10)e-10} \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\begin{table}
+    \centering
+    \caption{Parameter des Quaderstabes.}
+    \label{tab:quader}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S[table-format = 2.3] S[table-format = 1.3] S S[table-format = 1.1] S[table-format = 3.1] S[table-format = 1.1]},
+        row{1} = {guard},
+        vline{2,4,6} = {2}{text=\clap{$\pm$}},
+    }
+        \toprule
+        \SetCell[c=2]{c} $a \mathbin{/} \unit{\milli\meter}$ & & 
+        \SetCell[c=2]{c} $l \mathbin{/} \unit{\centi\meter}$ & & 
+        \SetCell[c=2]{c} $m \mathbin{/} \unit{\gram}$ & &
+        \quad \quad \quad $I \mathbin{/} \unit{\meter\tothe{4}}$ &\\
+        \midrule
+        10.125 & 0.035 & 60.15 & 0.1 & 502.6 & 0.1 & \num{8.76(0.12)e-10} \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\subsection{Bestimmung des Elastizitätsmodul mithilfe einer zweiseitigen Einspannung}

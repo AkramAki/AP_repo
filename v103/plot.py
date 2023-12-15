@@ -14,12 +14,17 @@ q_laenge = ufloat(q_laenge[0], q_laenge[1]) * 1e-2  # convert cm in meter
 q_breite = ufloat(q_breite[0], q_breite[1]) * 1e-2  # convert cm in meter
 q_hoehe = ufloat(q_hoehe[0], q_hoehe[1]) * 1e-2  # convert cm in meter
 q_masse = ufloat(q_masse[0], q_masse[1]) * 1e-3  # convert gram in kg
+print(f"q_masse = {q_masse}")
+print(f"q_laenge = {q_laenge}")
 
 # Get Parameters of Zylidner rod used and change them to SI units
 z_laenge, z_durchmesser, z_masse = np.genfromtxt("data/zylinder_specs.txt", unpack=True)
 z_laenge = ufloat(z_laenge[0], z_laenge[1]) * 1e-2  # convert cm in meter
 z_durchmesser = ufloat(z_durchmesser[0], z_durchmesser[1]) * 1e-2  # convert cm in meter
 z_masse = ufloat(z_masse[0], z_masse[1]) * 1e-3  # convert gram in kg
+print(f"z_masse = {z_masse}")
+print(f"z_laenge = {z_laenge}")
+print(f"z_durchmesser = {z_durchmesser}")
 
 # Get the experiment paramters for quad rod and zylinder rod and change them to SI units
 # einspannung_links, einspannung_rechts_einseitig, einspannung_rechts_zweiseitig, Gewicht_einseitig, Gewicht_zweiseitig
@@ -43,7 +48,6 @@ a = np.mean([q_breite, q_hoehe])
 I_q = a**4 / 12
 I_z = (np.pi * z_durchmesser**4) / 64
 print(f"a = {a}")
-print(f"z_durchmesser = {z_durchmesser}")
 print(f"I_q = {I_q}")
 print(f"I_z = {I_z}")
 
