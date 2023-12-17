@@ -35,6 +35,8 @@ q_r1 = ufloat(r1[0], r1[2]) * 1e-2  # convert cm in meter
 q_r2 = ufloat(r2[0], r2[2]) * 1e-2  # convert cm in meter
 q_m1 = ufloat(m1[0], m1[2]) * 1e-3  # convert gram in kg
 q_m2 = ufloat(m2[0], m2[2]) * 1e-3  # convert gram in kg
+print(f"Einspannung einseitig quad = {q_l + q_r1}")
+print(f"l_quad = {q_laenge - q_l - q_r1}")
 print(f"Einspannung zweiseitig quad = {q_l + q_r2}")
 print(f"l_quad = {q_laenge - q_l - q_r2}")
 
@@ -44,6 +46,8 @@ z_r1 = ufloat(r1[1], r1[2]) * 1e-2  # convert cm in meter
 z_r2 = ufloat(r2[1], r2[2]) * 1e-2  # convert cm in meter
 z_m1 = ufloat(m1[1], m1[2]) * 1e-3  # convert gram in kg
 z_m2 = ufloat(m2[1], m2[2]) * 1e-3  # convert gram in kg
+print(f"Einspannung einseitig zylinder = {z_l + z_r1}")
+print(f"l_zylinder = {z_laenge - z_l - z_r1}")
 print(f"Einspannung zweiseitig zylinder = {z_l + z_r2}")
 print(f"l_zylinder = {z_laenge - z_l - z_r2}")
 
@@ -60,6 +64,16 @@ Fq_1 = const.g * q_m1
 Fq_2 = const.g * q_m2
 Fz_1 = const.g * z_m1
 Fz_2 = const.g * z_m2
+
+# Volumina
+# a is mean of q_breite, q_hoehe
+q_Volume = a * a * q_laenge
+q_dichte = q_masse / q_Volume
+print(f"q_dichte = {q_dichte}")
+
+z_Volume = z_laenge * const.pi * (z_durchmesser / 2)**2 
+z_dichte = z_masse / z_Volume
+print(f"z_dichte = {z_dichte}")
 
 
 #####         Define Theory functions         #####
@@ -92,6 +106,9 @@ def x_trafo_zweiseitigr(x, L):
     return 4 * (x**3) - 12 * L * x * x + 9 * L * L * x - L**3
 
 
+def linearReg(x, m, b):
+    return m * x + b
+
 #####       End Define Theory functions       #####
 
 
@@ -104,44 +121,97 @@ dh1 = unp.uarray(dh1, 1)
 x *= 1e-2  # convert cm to m
 dh0 *= 1e-5  # convert 10micrometers to m
 dh1 *= 1e-5  # convert 10micrometers to m
+dh = (dh1 - dh0) * 10 
+data = np.array([x, unp.nominal_values(dh)])
+np.savetxt("data/q_zwischenwerte.txt", np.column_stack(data), fmt="%.2f")
 # Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
 L = q_laenge - q_l - q_r1
 x_with_trafo = x_trafo_einseitig(x, L)
 x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
 x_plot = np.linspace(x_with_trafo_nominal[0], x_with_trafo_nominal[-1], 150)
 
-
-def linearReg(x, m, b):
-    return m * x + b
-
-
 m, b = ucurve_fit(linearReg, x_with_trafo_nominal, dh1 - dh0)
+
+E = (Fq_1) / (2 * m * I_q)
+print(f"E_einseitig_q = {E}")
+print(f"m = {m}")
+print(f"b = {b}") 
 
 fig, ax = plt.subplots(layout="constrained")
 ax.errorbar(
-    x_with_trafo_nominal,
-    unp.nominal_values(dh1 - dh0),
+    x_with_trafo_nominal,  
+    unp.nominal_values(dh1 - dh0) * 1e6, #convert m to nm
     yerr=unp.std_devs(dh0),
     fmt="x",
     label="Messwerte",
-)
+) 
 
-ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)), label="Fit")
+ax.plot(x_plot , unp.nominal_values(linearReg(x_plot, m, b)) * 1e6, label="Fit")
+
 ax.set(
-    xlabel=r"$Lx^2 - \frac{x^3}{3}$",
-    ylabel=r"$D\left(x\right)$",
+    xlabel=r"$Lx^2 - \frac{x^3}{3} \mathbin{/} \unit{\meter}^3$",
+    ylabel=r"$D\left(x\right)\mathbin{/} \unit{\micro\meter}$",
 )
 ax.legend()
 ax.grid()
-fig.savefig("build/something.pdf")
+fig.savefig("build/q_einseitig.pdf")
 
 
 #####       End Onesided quad rod measurements       #####
 
 
+#####         Onesided zylinder rod measurements         #####
+# dh0 is displacment without the mass. dh1 is displacement with the mass.
+# The mass is z_m1 which stands for "zylinder mass onesided"
+x, dh0, dh1 = np.genfromtxt("data/z_einseitig.txt", unpack=True)
+dh0 = unp.uarray(dh0, 1)
+dh1 = unp.uarray(dh1, 1)
+x *= 1e-2  # convert cm to m
+dh0 *= 1e-5  # convert 10micrometers to m
+dh1 *= 1e-5  # convert 10micrometers to m
+dh = (dh1 - dh0) * 10 
+data = np.array([x, unp.nominal_values(dh)])
+np.savetxt("data/z_zwischenwerte.txt", np.column_stack(data), fmt="%.2f")
+# Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
+L = z_laenge - z_l - z_r1
+x_with_trafo = x_trafo_einseitig(x, L)
+x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
+x_plot = np.linspace(x_with_trafo_nominal[0], x_with_trafo_nominal[-1], 150)
+
+m, b = ucurve_fit(linearReg, x_with_trafo_nominal, dh1 - dh0)
+
+E = (Fz_1) / (2 * m * I_z)
+print(f"E_einseitig_z = {E}")
+print(f"m = {m}")
+print(f"b = {b}")
+
+fig, ax = plt.subplots(layout="constrained")
+ax.errorbar(
+    x_with_trafo_nominal, 
+    unp.nominal_values(dh1 - dh0) * 1e6, #convert m to micrometers
+    yerr=unp.std_devs(dh0),
+    fmt="x",
+    label="Messwerte",
+)
+
+ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)) * 1e6, label="Fit")
+
+
+ax.set(
+    xlabel=r"$Lx^2 - \frac{x^3}{3} \mathbin{/} \unit{\meter}^3$",
+    ylabel=r"$D\left(x\right) \mathbin{/} \unit{\micro\meter}$",
+)
+ax.legend()
+ax.grid()
+fig.savefig("build/z_einseitig.pdf")
+
+
+#####       End Onesided zylinder rod measurements       #####
+
+
 #####         Twosided quad rod measurements         #####
 # get data
-x_links, dh0l, dh1l, x_rechts, dh0r, dh1r = np.genfromtxt(
+x_rechts, dh0l, dh1l, x_links, dh0r, dh1r = np.genfromtxt(
     "data/q_zweiseitig.txt", unpack=True
 )
 
@@ -228,7 +298,7 @@ print(f"\nE_qz = {np.mean([El,Er])}")
 
 #####         Twosided zylinder rod measurements         #####
 # get data
-x_links, dh0l, dh1l, x_rechts, dh0r, dh1r = np.genfromtxt(
+x_rechts, dh0l, dh1l, x_links, dh0r, dh1r = np.genfromtxt(
     "data/z_zweiseitig.txt", unpack=True
 )
 
