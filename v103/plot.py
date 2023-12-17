@@ -127,14 +127,6 @@ ax.errorbar(
 )
 
 ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)), label="Fit")
-
-print(m)
-E = 1 / m
-print(E)
-q_Volume = q_laenge * q_breite * q_hoehe * 1e6
-q_dichte = q_masse * 1e3 / q_Volume
-print(q_dichte)
-
 ax.set(
     xlabel=r"$Lx^2 - \frac{x^3}{3}$",
     ylabel=r"$D\left(x\right)$",
@@ -200,7 +192,7 @@ ax.errorbar(
 ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="Fit")
 ax.set(
     xlabel=r"$\left(3\,L^2\,x-4\,x^3\right) \mathbin{/} \unit{\meter}^3$",
-    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
 )
 ax.legend()
 ax.grid()
@@ -225,7 +217,7 @@ ax.errorbar(
 ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="Fit")
 ax.set(
     xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \mathbin{/} \unit{\meter}^3$",
-    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
 )
 ax.legend()
 ax.grid()
@@ -287,7 +279,7 @@ ax.errorbar(
 ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="Fit")
 ax.set(
     xlabel=r"$\left(3\,L^2\,x-4\,x^3\right) \mathbin{/} \unit{\meter}^3$",
-    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
 )
 ax.legend()
 ax.grid()
@@ -312,7 +304,7 @@ ax.errorbar(
 ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="Fit")
 ax.set(
     xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) $",
-    ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
+    ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
 )
 ax.legend()
 ax.grid()
@@ -320,3 +312,14 @@ fig.savefig("build/zzweiseitig_r.pdf")
 print(f"\nE_zz = {np.mean([El,Er])}")
 
 #####       End Twosided zylinder rod measurements       #####
+
+
+#####       Densitiy       #####
+print("\nDichten")
+q_Volume = q_laenge * q_breite * q_hoehe * 1e6
+q_dichte = q_masse * 1e3 / q_Volume
+print(f"q_dichte = {q_dichte}")
+
+z_Volume = z_laenge * np.pi * (z_durchmesser / 2) ** 2 * 1e6
+z_dichte = z_masse * 1e3 / z_Volume
+print(f"z_dichte = {z_dichte}")

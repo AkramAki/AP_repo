@@ -35,10 +35,11 @@
 %    \end{center}
 %\end{wrapfigure}
 
-Im Folgenden werden Kennwerte der verwendeten Stäbe in \autoref{tab:zylinder} 
-und \autoref{tab:quader} aufgeführt. Dabei ist $d$ der Durchmesser, $a$ die Seitenlänge, 
-$L$ die Länge, $m$ die Masse und $I$ das Flächenträgheitsmoment, welches durch \autoref{eqn:I_z} bzw. \autoref{eqn:I_q}
-berechnet wird, des jeweiligen Stabes.
+In \autoref{tab:zylinder}und \autoref{tab:quader} werden Kennwerte der verwendeten Stäbe aufgeführt.
+Dabei ist $d$ der Durchmesser, $a$ die Seitenlänge, $L$ die Länge und $m$ die Masse. Außerdem wird $I$ das Flächenträgheitsmoment,
+durch \autoref{eqn:I_z} bzw. \autoref{eqn:I_q} berechnet. Da die Parameter
+dieser Größe fehlerbehaftet sind, wird mithilfe der Gaußschen Fehlerfortpflanzung, gemäß \autoref{eqn:Gauss},  die Messunsicherheit errechnet.
+Größen errechnet.
 \begin{table}
     \centering
     \caption{Parameter des Zylinderstabes.}
@@ -53,9 +54,9 @@ berechnet wird, des jeweiligen Stabes.
         \SetCell[c=2]{c} $d \mathbin{/} \unit{\milli\meter}$ & & 
         \SetCell[c=2]{c} $L \mathbin{/} \unit{\centi\meter}$ & & 
         \SetCell[c=2]{c} $m \mathbin{/} \unit{\gram}$ & &
-        \quad \quad \quad $I \mathbin{/} \unit{\meter\tothe{4}}$ &\\
+        \quad \quad \quad $I \mathbin{/} \unit{\meter\tothe{4}}$ & \\
         \midrule
-        10.05 & 0.05 & 59.10 & 0.01 & 390.5 & 0.1 & \num{5.01(0.10)e-10} \\
+        10.05 & 0.05 & 59.10 & 0.01 & 390.5 & 0.1 & \num{5.01(0.10)e-10}\\
         \bottomrule
     \end{tblr}
 \end{table}
@@ -238,4 +239,32 @@ Die linearen Regression der rechten Stabhälfte liefert
 Der Mittelwert für den Elastizitätsmodul ergibt sich somit zu 
 \begin{equation*}
     \overline{E} = \qty{4.21(0.33)e11}{\pascal}.
+\end{equation*}
+
+\subsection{Bestimmung der Dichte}
+Die Dichte $\rho$ eines zylindrischen Stabes ergibt sich zu
+\begin{align*}
+    \rho = \frac{m}{V} = \frac{m}{L \, \pi \, R^2}
+\end{align*}
+Es wurde gemessen
+\begin{align*}
+    m &= \qty{390.5(0.1)}{\gram}, & L &= \qty{59.1(0.1)}{\centi\meter}, & &\text{und} & 2R = \qty{1.005(0.005)}{\centi\meter}. 
+\end{align*}
+Somit ergibt sich für die Dichte
+\begin{equation*}
+    \rho = \qty{8.33(0.8)}{\gram\centi\meter}^{-3}.
+\end{equation*}
+
+\subsection{Bestimmung der Dichte}
+Die Dichte $\rho$ eines quadratischen Stabes ergibt sich zu
+\begin{align*}
+    \rho = \frac{m}{V} = \frac{m}{L \, a^2}
+\end{align*}
+Es wurde gemessen
+\begin{align*}
+    m &= \qty{502.6(0.1)}{\gram}, & L &= \qty{60.15(0.1)}{\centi\meter}, & &\text{und} & a = \qty{1.0125(0.0035)}{\centi\meter}. 
+\end{align*}
+Somit ergibt sich für die Dichte
+\begin{equation*}
+    \rho = \qty{8.15(0.6)}{\gram\centi\meter}^{-3}.
 \end{equation*}
