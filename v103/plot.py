@@ -35,6 +35,8 @@ q_r1 = ufloat(r1[0], r1[2]) * 1e-2  # convert cm in meter
 q_r2 = ufloat(r2[0], r2[2]) * 1e-2  # convert cm in meter
 q_m1 = ufloat(m1[0], m1[2]) * 1e-3  # convert gram in kg
 q_m2 = ufloat(m2[0], m2[2]) * 1e-3  # convert gram in kg
+print(f"Einspannung zweiseitig quad = {q_l + q_r2}")
+print(f"l_quad = {q_laenge - q_l - q_r2}")
 
 # Zylinder Versuchsgroessen mit Messunsicherheiten
 z_l = ufloat(l[1], l[2]) * 1e-2  # convert cm in meter
@@ -42,6 +44,8 @@ z_r1 = ufloat(r1[1], r1[2]) * 1e-2  # convert cm in meter
 z_r2 = ufloat(r2[1], r2[2]) * 1e-2  # convert cm in meter
 z_m1 = ufloat(m1[1], m1[2]) * 1e-3  # convert gram in kg
 z_m2 = ufloat(m2[1], m2[2]) * 1e-3  # convert gram in kg
+print(f"Einspannung zweiseitig zylinder = {z_l + z_r2}")
+print(f"l_zylinder = {z_laenge - z_l - z_r2}")
 
 # Flächenträgheitsmomente
 a = np.mean([q_breite, q_hoehe])
@@ -154,6 +158,10 @@ dh0l = unp.uarray(dh0l, 1)
 dh1l = unp.uarray(dh1l, 1)
 dh0r = unp.uarray(dh0r, 1)
 dh1r = unp.uarray(dh1r, 1)
+dl = (dh1l - dh0l) * 10
+dr = (dh1r - dh0r) * 10
+data = np.array([x_links, unp.nominal_values(dl), x_rechts, unp.nominal_values(dr)])
+np.savetxt("data/q_zw.txt", np.column_stack(data), fmt="%.2f")
 
 # scale data
 x_links *= 1e-2
@@ -177,8 +185,8 @@ x_rplot = np.linspace(
 # plot linReg left
 print("\nzweiseitig quad links")
 m_l, b_l = ucurve_fit(linearReg, unp.nominal_values(x_ltransformed), dh1l - dh0l)
-E = (Fq_2) / (48 * m_l * I_q)
-print(f"E = {E}")
+El = (Fq_2) / (48 * m_l * I_q)
+print(f"E = {El}")
 print(f"m_l = {m_l}")
 print(f"b_l = {b_l}")
 fig, ax = plt.subplots(layout="constrained")
@@ -191,7 +199,7 @@ ax.errorbar(
 )
 ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="Fit")
 ax.set(
-    xlabel=r"$\left(3\,L^2\,x-4\,x^3\right)$",
+    xlabel=r"$\left(3\,L^2\,x-4\,x^3\right) \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
 )
 ax.legend()
@@ -202,8 +210,8 @@ ax.clear()
 # plot linReg rigth
 print("\nzweiseitig quad rechts")
 m_r, b_r = ucurve_fit(linearReg, unp.nominal_values(x_rtransformed), dh1r - dh0r)
-E = (Fq_2) / (48 * m_r * I_q)
-print(f"E = {E}")
+Er = (Fq_2) / (48 * m_r * I_q)
+print(f"E = {Er}")
 print(f"m_r = {m_r}")
 print(f"b_r = {b_r}")
 fig, ax = plt.subplots(layout="constrained")
@@ -216,15 +224,15 @@ ax.errorbar(
 )
 ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="Fit")
 ax.set(
-    xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right)$",
+    xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
 )
 ax.legend()
 ax.grid()
 fig.savefig("build/qzweiseitig_r.pdf")
+print(f"\nE_qz = {np.mean([El,Er])}")
 
 #####       End Twosided quad rod measurements       #####
-
 
 #####         Twosided zylinder rod measurements         #####
 # get data
@@ -237,6 +245,10 @@ dh0l = unp.uarray(dh0l, 1)
 dh1l = unp.uarray(dh1l, 1)
 dh0r = unp.uarray(dh0r, 1)
 dh1r = unp.uarray(dh1r, 1)
+dl = (dh1l - dh0l) * 10
+dr = (dh1r - dh0r) * 10
+data = np.array([x_links, unp.nominal_values(dl), x_rechts, unp.nominal_values(dr)])
+np.savetxt("data/z_zw.txt", np.column_stack(data), fmt="%.2f")
 
 # scale data
 x_links *= 1e-2
@@ -260,8 +272,8 @@ x_rplot = np.linspace(
 # plot linReg left
 print("\nzweiseitig zylinder links")
 m_l, b_l = ucurve_fit(linearReg, unp.nominal_values(x_ltransformed), dh1l - dh0l)
-E = (Fz_2) / (48 * m_l * I_z)
-print(f"E = {E}")
+El = (Fz_2) / (48 * m_l * I_z)
+print(f"E = {El}")
 print(f"m_l = {m_l}")
 print(f"b_l = {b_l}")
 fig, ax = plt.subplots(layout="constrained")
@@ -274,7 +286,7 @@ ax.errorbar(
 )
 ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="Fit")
 ax.set(
-    xlabel=r"$\left(3\,L^2\,x-4\,x^3\right)$",
+    xlabel=r"$\left(3\,L^2\,x-4\,x^3\right) \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
 )
 ax.legend()
@@ -285,8 +297,8 @@ ax.clear()
 # plot linReg rigth
 print("\nzweiseitig zylinder rechts")
 m_r, b_r = ucurve_fit(linearReg, unp.nominal_values(x_rtransformed), dh1r - dh0r)
-E = (Fz_2) / (48 * m_r * I_z)
-print(f"E = {E}")
+Er = (Fz_2) / (48 * m_r * I_z)
+print(f"E = {Er}")
 print(f"m_r = {m_r}")
 print(f"b_r = {b_r}")
 fig, ax = plt.subplots(layout="constrained")
@@ -299,11 +311,12 @@ ax.errorbar(
 )
 ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="Fit")
 ax.set(
-    xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right)$",
+    xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) $",
     ylabel=r"$D(x) \mathbin{/} \unit{\nano\meter}$",
 )
 ax.legend()
 ax.grid()
 fig.savefig("build/zzweiseitig_r.pdf")
+print(f"\nE_zz = {np.mean([El,Er])}")
 
 #####       End Twosided zylinder rod measurements       #####

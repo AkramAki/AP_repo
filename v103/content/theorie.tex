@@ -132,8 +132,8 @@ das sogenannte \textbf{Flächenträgheitsmoment}. In diesem Versuch werden ein z
 $d$ und ein quadratisch Stab mit Seitenlänge $a$ verwendet. Für diese Geometrien ergibt sich $I$ um die
 Rotationsachse zu:
 \begin{align}
-    I_{\text{Zylinder}} &= \frac{\pi \, d^4}{64} \\
-    I_{\text{Rechteck}} &= \frac{a^4}{12}.
+    I_{\text{Zylinder}} &= \frac{\pi \, d^4}{64} \label{eqn:I_z}\\
+    I_{\text{Rechteck}} &= \frac{a^4}{12} \label{eqn:I_q}.
 \end{align}
 Durch zweifache Integration von \autoref{eqn:dgl} 
 mit den Integrationskonstanten 
@@ -164,14 +164,14 @@ $(L-x)$. Somit kann das Drehmoment $M_F$ auf $Q$ geschrieben werden als
 \begin{equation*}
     M_F = \begin{dcases}
             -\frac{F}{2} \, x & \text{für} \quad 0 \leq x \leq \frac{L}{2} \\
-            -\frac{F}{2} \, (L-x) & \text{für} \quad \frac{L}{2} \leq x \leq L.
+            -\frac{F}{2} \, (L-x) & \text{für} \quad \frac{L}{2} \less x \leq L.
         \end{dcases}
 \end{equation*}
 
 Es folgt für das Drehmomentgleichgewicht aus \autoref{eqn:dgl}
 \begin{align*}
     \frac{\symup{d}^2 \, D}{\dif{x}^2} = \frac{F}{2\, E \, I} \, x \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2} \\
-    \frac{\symup{d}^2 \, D}{\dif{x}^2} = - \frac{F}{2 \, E \, I} \, (L-x) \quad &\text{für} \quad \frac{L}{2} \leq x \leq L. 
+    \frac{\symup{d}^2 \, D}{\dif{x}^2} = - \frac{F}{2 \, E \, I} \, (L-x) \quad &\text{für} \quad \frac{L}{2} \less x \leq L. 
 \end{align*}
 Durch zweifache Integration dieser Gleichungen ergeben sich Ausdrücke für $D(x)$. Dabei wird für die Bestimmung der 
 auftretenden Integrationskonstanten folgende Bedingungen genutzt
@@ -183,7 +183,8 @@ Es folgt damit
 \begin{equation}
     D(x) = 
     \begin{dcases}
-        \frac{F}{48 \, E \, I} \, \left(3\,L^2\,x-4\,x^3\right) \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2} \\
-        \frac{F}{48\,E\,I} \, \left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \quad &\text{für} \quad \frac{L}{2} \leq x \leq L. 
+        \frac{F}{48 \, E \, I} \, \left(3\,L^2\,x-4\,x^3\right) \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2}\\
+        \frac{F}{48\,E\,I} \, \left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \quad &\text{für} \quad \frac{L}{2} \less x \leq L.
     \end{dcases}
+    \label{eqn:zweiseitig}
 \end{equation}
