@@ -211,7 +211,7 @@ fig.savefig("build/z_einseitig.pdf")
 
 #####         Twosided quad rod measurements         #####
 # get data
-x_rechts, dh0l, dh1l, x_links, dh0r, dh1r = np.genfromtxt(
+x_rechts, dh0r, dh1r, x_links, dh0l, dh1l = np.genfromtxt(
     "data/q_zweiseitig.txt", unpack=True
 )
 
@@ -298,7 +298,7 @@ print(f"\nE_qz = {np.mean([El,Er])}")
 
 #####         Twosided zylinder rod measurements         #####
 # get data
-x_rechts, dh0l, dh1l, x_links, dh0r, dh1r = np.genfromtxt(
+x_rechts, dh0r, dh1r, x_links, dh0l, dh1l = np.genfromtxt(
     "data/z_zweiseitig.txt", unpack=True
 )
 
@@ -393,3 +393,57 @@ print(f"q_dichte = {q_dichte}")
 z_Volume = z_laenge * np.pi * (z_durchmesser / 2) ** 2 * 1e6
 z_dichte = z_masse * 1e3 / z_Volume
 print(f"z_dichte = {z_dichte}")
+
+
+#q_masse = 0.50260+/-0.00010
+#q_laenge = 0.6015+/-0.0010
+#z_masse = 0.39050+/-0.00010
+#z_laenge = 0.5910+/-0.0010
+#z_durchmesser = 0.01005+/-0.00005
+#Einspannung einseitig quad = 0.05865+/-0.00007
+#l_quad = 0.5428+/-0.0010
+#Einspannung zweiseitig quad = 0.04780+/-0.00007
+#l_quad = 0.5537+/-0.0010
+#Einspannung einseitig zylinder = 0.05750+/-0.00007
+#l_zylinder = 0.5335+/-0.0010
+#Einspannung zweiseitig zylinder = 0.03370+/-0.00007
+#l_zylinder = 0.5573+/-0.0010
+#a = 0.010125+/-0.000035
+#I_q = (8.76+/-0.12)e-10
+#I_z = (5.01+/-0.10)e-10
+#q_dichte = (8.15+/-0.06)e+03
+#z_dichte = (8.33+/-0.08)e+03
+#E_einseitig_q = (8.54+/-0.12)e+10
+#m = 0.03612+/-0.00013
+#b = (2.5+/-0.6)e-05
+#E_einseitig_z = (1.081+/-0.031)e+11
+#m = 0.0500+/-0.0010
+#b = 0.00014+/-0.00004
+#
+#zweiseitig quad links
+#E = (2.07+/-0.20)e+11
+#m_l = 0.00107+/-0.00010
+#b_l = (-4.4+/-1.2)e-05
+#
+#zweiseitig quad rechts
+#E = (2.26+/-0.23)e+11
+#m_r = 0.00098+/-0.00010
+#b_r = (0.1+/-1.0)e-05
+#
+#E_qz = (2.17+/-0.15)e+11
+#
+#zweiseitig zylinder links
+#E = (2.32+/-0.17)e+11
+#m_l = 0.00168+/-0.00012
+#b_l = (-6.0+/-1.5)e-05
+#
+#zweiseitig zylinder rechts
+#E = (2.49+/-0.15)e+11
+#m_r = 0.00156+/-0.00009
+#b_r = (-9+/-9)e-06
+#
+#E_zz = (2.41+/-0.12)e+11
+#
+#Dichten
+#q_dichte = 8.15+/-0.06
+#z_dichte = 8.33+/-0.08
