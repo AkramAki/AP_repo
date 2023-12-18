@@ -1,2 +1,61 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+In \autoref{tab:ergebnisse} werden die berechneten Größen dargestellt.
+\begin{table}
+    \centering
+    \caption{Berechnete E Module des zylindrischen und quadratischen Stabes über verschiedene Aufhängungen.}
+    \label{tab:ergebnisse}
+    \sisetup{table-format = 2.0} 
+    \begin{tblr}{
+        colspec = {c c c c c},
+        row{1} = {guard},
+        row{2} = {guard}
+    }
+        \toprule 
+        \SetCell[c=2]{c} & & \SetCell[c=3]{c} Zweiseitig & & \\
+        \cmidrule[lr]{3-6}
+        Stab & $E$ Einseitig  & $E$ Links & $E$ Rechts & $\overline{E}$\\
+        \midrule
+        Quadratisch & $\qty{85.4(1.2)}{\giga\pascal}$  & $\qty{207(20)}{\giga\pascal}$ & $\qty{226(23)}{\giga\pascal}$ & $\qty{217(15)}{\giga\pascal}$ \\
+        Zylindrisch & $\qty{108.1(3.1)}{\giga\pascal}$ & $\qty{232(17)}{\giga\pascal}$ & $\qty{249(15)}{\giga\pascal}$ & $\qty{241(12)}{\giga\pascal}$ \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Die gemessenen Elastizitätsmodule für den quadratischen und zylindrischen Stab zeigen deutliche Abweichungen zwischen den 
+einseitigen und zweiseitigen Messungen. Die erhebliche Diskrepanz zwischen den einseitigen und zweiseitigen Messungen 
+könnte mehrere Ursachen haben. Eine mögliche Erklärung ist eine mögliche Nichtlinearität des Materials bei höheren Belastungen, 
+insbesondere da die zweiseitigen Messungen mit jeweils eine schwerere Masse durchgeführt wurden, um größere Auslenkungen messen zu können.
+Beachtenswert ist, dass die Auslenkungen der zweiseitigen Messungen im Bereich $(0-160) \unit{\micro\meter}$ liegen, während die einseitigen Messungen
+im Bereich von $(0-3.5) \unit{\milli\meter}$ liegen. Die Verlässlichkeit der Messuhren, die Auslenkungen in $\qty{10}{\micro\meter}$
+Schritten messen, könnte bei den zweiseitigen Messungen in Frage gestellt werden.
+Die Grobe Positionierung des Gewichts nach Augenmaß und ohne Markierungen könnte zu Ungenauigkeiten führen. Die Verwendung
+von Markierungen, beispielsweise umwickeln eines Fadens um die Stabmitte, oder einer präziseren Methode zur Gewichtsplatzierung
+könnte die Ergebnisse verbessern. Die einseitigen Messungen besaßen eine Rille, welche für die Gewichtsplatzierung genutzt 
+wurde, um die Präzision zu erhöhen.
+Die gemittelten Ergebnisse der zweiseitgen Messungen weichen um mehr als $100 \unit{\percent}$ von den einseitigen Messungen ab.
+Dies könnte auf systematische Fehler bei der Durchführung oder nicht berücksichtigte Messungenauigkeiten zurückzuführen sein.
+Es ist anzumerken, dass die Auswertung zeigt, dass die Messwerte, mit der zugehörigen 
+Transformationen, in etwa linear sind und daher Sinnvoll gemessen erscheinen, weshalb systematische Fehler noch 
+wahrscheinlicher wirken. Ruckartiges bewegen der Tische kann die Messuhren verstellen und 
+auch wenn dieser Fehler, durch das Auf- und Abhängen der Masse zwischen zwei Messpunkten, versucht wurde zu minimieren, kann es
+zwischen dem auf und abhängen der Masse, zu starken Bewegungen des Tisches gekommen sein. Das Auf- und Abhängen selbst könnte 
+die Messuhren auch verstellen.
+Trotz dieser Unsicherheiten könnte die Bestimmung des Materials mithilfe der ermittelten Dichten interessant sein.
+Die Dichten
+\begin{equation*}
+    \rho_Z = \qty{8.33(0.8)}{\gram\centi\meter}^{-3} \quad \quad \text{und} \quad \quad \rho_Q = \qty{8.15(0.6)}{\gram\centi\meter}^{-3}
+\end{equation*}
+ermöglichen einen Vergleich mit Literaturwerten, um das genutzte Material näher zu bestimmen.
+\begin{align*}
+    \rho_{\text{Messing}} &= \qty{8.4}{\gram\centi\meter}^{-3} & E_{\text{Messing}} &= 78 \quad \text{bis} \quad 123 \unit{\giga\pascal} \\
+    \rho_{\text{Kupfer}} &= \qty{8.9}{\gram\centi\meter}^{-3} & E_{\text{Kupfer}} &= 120 \unit{\giga\pascal} \\
+    \rho_{\text{Eisen}} &= \qty{7.9}{\gram\centi\meter}^{-3} & E_{\text{Eisen}} &= 210 \unit{\giga\pascal} \\
+    \rho_{\text{Bronze}} &= \qty{8.8}{\gram\centi\meter}^{-3} & E_{\text{Bronze}} &= 105 \quad \text{bis} \quad 124 \unit{\giga\pascal} \\
+\end{align*}
+Die Dichten wurden der Quelle \cite{Metalldichten} entnommen, die zugehörigen E Module wurden aus den Quellen
+\cite{E_Modul_Kupfer_Messing}, \cite{E_Modul_Stahl} und \cite{E_Modul_Bronze} entnommen. 
+Mit der berechneten Dichte und der Annahme, dass die $E$ Module der Einzelmessungen genauer sind, kann für beide Stäbe 
+Messing als Material angenommen werden. Aufgrund der Tatsache, dass das $E$ Modul der einseitigen und zweiseitigen 
+Messung sich stark Unterscheiden, können andere Materialien nicht ausgeschlossen werden. Vorallem da die beiden Stäbe 
+vom aussehen auf Unterschiedliche Materialien deuten.

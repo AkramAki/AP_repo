@@ -121,9 +121,9 @@ dh1 = unp.uarray(dh1, 1)
 x *= 1e-2  # convert cm to m
 dh0 *= 1e-5  # convert 10micrometers to m
 dh1 *= 1e-5  # convert 10micrometers to m
-dh = (dh1 - dh0) * 10 
-data = np.array([x, unp.nominal_values(dh)])
-np.savetxt("data/q_zwischenwerte.txt", np.column_stack(data), fmt="%.2f")
+dh = (dh1 - dh0)
+data = np.array([x, unp.nominal_values(dh) * 1e3])
+np.savetxt("data/q_zwischenwerte.txt", np.column_stack(data), fmt="%.4f")
 # Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
 L = q_laenge - q_l - q_r1
 x_with_trafo = x_trafo_einseitig(x, L)
@@ -140,22 +140,33 @@ print(f"b = {b}")
 fig, ax = plt.subplots(layout="constrained")
 ax.errorbar(
     x_with_trafo_nominal,  
-    unp.nominal_values(dh1 - dh0) * 1e6, #convert m to nm
-    yerr=unp.std_devs(dh0),
+    unp.nominal_values(dh1 - dh0) * 1e3, #convert m to millimeter
+    yerr=unp.std_devs(dh0) * 1e3,
     fmt="x",
     label="Messwerte",
 ) 
 
-ax.plot(x_plot , unp.nominal_values(linearReg(x_plot, m, b)) * 1e6, label="Fit")
+ax.plot(x_plot , unp.nominal_values(linearReg(x_plot, m, b)) * 1e3, label="Fit")
 
 ax.set(
     xlabel=r"$Lx^2 - \frac{x^3}{3} \mathbin{/} \unit{\meter}^3$",
-    ylabel=r"$D\left(x\right)\mathbin{/} \unit{\micro\meter}$",
+    ylabel=r"$D\left(x\right)\mathbin{/} \unit{\milli\meter}$",
 )
 ax.legend()
 ax.grid()
 fig.savefig("build/q_einseitig.pdf")
 
+x_theorie = unp.nominal_values(np.linspace(x[0], x[-1], 150))
+x_theorie_trafo = unp.nominal_values(x_trafo_einseitig(x_theorie, L))
+ax.errorbar(
+    x_theorie_trafo,  
+    unp.nominal_values(D_einseitig(x_theorie, Fq_1, E, I_q, L)) * 1e3, #convert m to millimeter
+    yerr=unp.std_devs(D_einseitig(x_theorie, Fq_1, E, I_q, L)) * 1e3,
+    label="Theoriekurve",
+) 
+ax.legend()
+ax.grid()
+fig.savefig("build/theorie_q_einseitig.pdf")
 
 #####       End Onesided quad rod measurements       #####
 
@@ -169,10 +180,10 @@ dh1 = unp.uarray(dh1, 1)
 x *= 1e-2  # convert cm to m
 dh0 *= 1e-5  # convert 10micrometers to m
 dh1 *= 1e-5  # convert 10micrometers to m
-dh = (dh1 - dh0) * 10 
-data = np.array([x, unp.nominal_values(dh)])
-np.savetxt("data/z_zwischenwerte.txt", np.column_stack(data), fmt="%.2f")
-# Stab Laenge - quad einspannung links - quad einspannung rechts einseitig
+dh = (dh1 - dh0) 
+data = np.array([x, unp.nominal_values(dh) * 1e3])
+np.savetxt("data/z_zwischenwerte.txt", np.column_stack(data), fmt="%.4f")
+# Stab Laenge - zylinder einspannung links - zylinder einspannung rechts einseitig
 L = z_laenge - z_l - z_r1
 x_with_trafo = x_trafo_einseitig(x, L)
 x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
@@ -188,22 +199,34 @@ print(f"b = {b}")
 fig, ax = plt.subplots(layout="constrained")
 ax.errorbar(
     x_with_trafo_nominal, 
-    unp.nominal_values(dh1 - dh0) * 1e6, #convert m to micrometers
-    yerr=unp.std_devs(dh0),
+    unp.nominal_values(dh1 - dh0) * 1e3, #convert m to milli meter
+    yerr=unp.std_devs(dh0) * 1e3,
     fmt="x",
     label="Messwerte",
 )
 
-ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)) * 1e6, label="Fit")
+ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)) * 1e3, label="Fit")
 
 
 ax.set(
     xlabel=r"$Lx^2 - \frac{x^3}{3} \mathbin{/} \unit{\meter}^3$",
-    ylabel=r"$D\left(x\right) \mathbin{/} \unit{\micro\meter}$",
+    ylabel=r"$D\left(x\right) \mathbin{/} \unit{\milli\meter}$",
 )
 ax.legend()
 ax.grid()
 fig.savefig("build/z_einseitig.pdf")
+
+x_theorie = unp.nominal_values(np.linspace(x[0], x[-1], 150))
+x_theorie_trafo = unp.nominal_values(x_trafo_einseitig(x_theorie, L))
+ax.errorbar(
+    x_theorie_trafo,  
+    unp.nominal_values(D_einseitig(x_theorie, Fz_1, E, I_z, L)) * 1e3, #convert m to millimeter
+    yerr=unp.std_devs(D_einseitig(x_theorie, Fz_1, E, I_z, L)) * 1e3,
+    label="Theoriekurve",
+) 
+ax.legend()
+ax.grid()
+fig.savefig("build/theorie_z_einseitig.pdf")
 
 
 #####       End Onesided zylinder rod measurements       #####
@@ -267,6 +290,20 @@ ax.set(
 ax.legend()
 ax.grid()
 fig.savefig("build/qzweiseitig_l.pdf")
+
+x_theorie = unp.nominal_values(np.linspace(x_links[0], x_links[-1], 150))
+x_theorie_trafo = unp.nominal_values(x_trafo_zweiseitigl(x_theorie, L))
+ax.errorbar(
+    x_theorie_trafo,  
+    unp.nominal_values(D_zweiseitig_links(x_theorie, Fq_2, El, I_q, L)) * 1e6, #convert m to micrometer
+    yerr=unp.std_devs(D_zweiseitig_links(x_theorie, Fq_2, El, I_q, L)) * 1e6,
+    label="Theoriekurve",
+) 
+ax.legend()
+ax.grid()
+fig.savefig("build/theorie_ql_zweiseitig.pdf")
+
+
 ax.clear()
 
 # plot linReg rigth

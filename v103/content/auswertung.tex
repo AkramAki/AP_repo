@@ -38,8 +38,9 @@
 In \autoref{tab:zylinder}und \autoref{tab:quader} werden Kennwerte der verwendeten Stäbe aufgeführt.
 Dabei ist $d$ der Durchmesser, $a$ die Seitenlänge, $L$ die Länge und $m$ die Masse. Außerdem wird $I$ das Flächenträgheitsmoment,
 durch \autoref{eqn:I_z} bzw. \autoref{eqn:I_q} berechnet. Da die Parameter
-dieser Größe fehlerbehaftet sind, wird mithilfe der Gaußschen Fehlerfortpflanzung, gemäß \autoref{eqn:Gauss},  die Messunsicherheit errechnet.
-Größen errechnet.
+dieser Größe fehlerbehaftet sind, wird mithilfe der Gaußschen Fehlerfortpflanzung, gemäß \autoref{eqn:Gauss},  die
+Messunsicherheit der Größen errechnet.
+
 \begin{table}
     \centering
     \caption{Parameter des Zylinderstabes.}
@@ -101,10 +102,18 @@ an die linke Seite des Stabes gehängt.
         \toprule 
         \SetCell[c=2]{c} 0 \leq x \leq \frac{L}{2} & & \SetCell[c=2]{c} \frac{L}{2} \less x \leq L & \\
         \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} &
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} \\
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\milli\meter} &
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\milli\meter} \\
         \midrule
-        0 & 0 & 0 & 0 \\
+        3     & 0.04 & 25   & 1.66 \\
+        5     & 0.10 & 27.5 & 1.91 \\
+        7.5   & 0.21 & 30   & 2.27 \\
+        10    & 0.34 & 32.5 & 2.58 \\
+        12.5  & 0.49 & 35   & 2.71 \\
+        15    & 0.69 & 37.5 & 3.04 \\
+        17.5  & 0.90 & 40   & 3.29 \\
+        20    & 1.12 & 42.5 & 3.55 \\
+        22.5  & 1.39 & 45   & 3.86 \\ 
         \bottomrule
     \end{tblr}
 \end{table}
@@ -159,10 +168,19 @@ an die linke Seite des Stabes gehängt.
         \toprule 
         \SetCell[c=2]{c} 0 \leq x \leq \frac{L}{2} & & \SetCell[c=2]{c} \frac{L}{2} \less x \leq L & \\
         \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} &
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} \\
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\milli\meter} &
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\milli\meter} \\
         \midrule
-        0 & 0 & 0 & 0 \\
+        2.5  & 0.02  & 27.5 & 1.25 \\
+        5    & 0.06  & 30   & 1.48 \\
+        7.5  & 0.12  & 32.5 & 1.70 \\
+        10   & 0.21  & 35   & 1.91 \\
+        12.5 & 0.31  & 37.5 & 2.17 \\
+        15   & 0.43  & 40   & 2.35 \\
+        17.5 & 0.57  & 42.5 & 2.63 \\
+        20   & 0.71  & 45   & 2.92 \\
+        22.5 & 0.89  & 47.5 & 3.16 \\
+        25   & 1.07  & 49.5 & 3.35 \\
         \bottomrule
     \end{tblr}
 \end{table}
@@ -181,7 +199,11 @@ Damit ist das Elastizitätsmodul $E$ bestimmt. In \autoref{tab:quader}
 sind die Kenngrößen des quadratischen Stabes angegeben. Von der Größe $L$ ist die Länge der Einspannungen 
 $\qty{5.865(0.007)}{\centi\meter}$ abzuziehen, sodass $L = \qty{54.28(0.1)}{\centi\meter}$ ist. Die lineare
 Regressionen ist in \autoref{fig:qlinreg} 
-dargestellt.
+dargestellt. Die linearen Regression liefert
+\begin{align*}
+    a &= \qty{3.612(0.013)e-2}{\meter}^{-2} & &\text{und} & b &= \qty{2.5(0.6)e-5}{\meter} \\
+\end{align*}
+
 \begin{figure}
     \centering
     \includegraphics{build/q_einseitig.pdf}
@@ -189,16 +211,10 @@ dargestellt.
     \label{fig:qlinreg}
 \end{figure}
 
-Die linearen Regression liefert
-\begin{align*}
-    a &= \qty{3.612(0.013)e-2}{\meter}^{-2} & &\text{und} & b &= \qty{2.5(0.6)e-5}{\meter} \\
-\end{align*}
-
 Der Elastizitätsmodul ergibt sich somit zu 
 \begin{equation*}
     E = \qty{8.54(0.12)e10}{\pascal}.
 \end{equation*}
-
 
 \subsection{Bestimmung des Elastizitätsmoduls mithilfe einer zweiseitigen Einspannung}
 \subsubsection{Für einen zylindrischen Stab}
@@ -219,8 +235,8 @@ an die Mitte des Stabes gehängt.
         \toprule 
         \SetCell[c=2]{c} 0 \leq x \leq \frac{L}{2} & & \SetCell[c=2]{c} \frac{L}{2} \less x \leq L & \\
         \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} &
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} \\
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\micro\meter} &
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\micro\meter} \\
         \midrule
        3  & 10  & 55 & 0   \\
        5  & 30  & 53 & 20  \\
@@ -267,17 +283,17 @@ Regressionen sind in \autoref{fig:linregl} und \autoref{fig:linregr} dargestellt
 
 Die linearen Regression der linken Stabhälfte liefert
 \begin{align*}
-    a &= \qty{7.9(0.5)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{1.07(0.05)e-4}{\meter} \\
-    \implies E &= \qty{4.95(0.32)e11}{\pascal}.
+    a &= \qty{16.8(1.2)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{-6.0(1.5)e-5}{\meter} \\
+    \implies E &= \qty{2.32(0.17)e11}{\pascal}.
 \end{align*}
 Die linearen Regression der rechten Stabhälfte liefert
 \begin{align*}
-    a &= \qty{8.9(0.9)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{6.1(1.1)e-5}{\meter}\\
-    \implies E &= \qty{4.4(0.5)e11}{\pascal}.
+    a &= \qty{15.6(0.9)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{9.0(9.0)e-6}{\meter}\\
+    \implies E &= \qty{2.49(0.15)e11}{\pascal}.
 \end{align*}
 Der Mittelwert für den Elastizitätsmodul ergibt sich somit zu 
 \begin{equation*}
-    \overline{E} = \qty{4.66(0.29)e11}{\pascal}.
+    \overline{E} = \qty{2.41(0.12)e11}{\pascal}.
 \end{equation*}
 
 \subsubsection{Für einen quadratischen Stab}
@@ -298,8 +314,8 @@ an die Mitte des Stabes gehängt.
         \toprule 
         \SetCell[c=2]{c} 0 \leq x \leq \frac{L}{2} & & \SetCell[c=2]{c} \frac{L}{2} \less x \leq L & \\
         \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} &
-        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\centi\meter} \\
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\micro\meter} &
+        x \mathbin{/} \unit{\centi\meter} & D \mathbin{/} \unit{\micro\meter} \\
         \midrule
         3  &  10  & 55 &  20 \\
         5  &  0   & 53 &  10 \\
@@ -347,17 +363,17 @@ und \autoref{fig:qlinregr} dargestellt.
 
 Die linearen Regression der linken Stabhälfte liefert
 \begin{align*}
-    a &= \qty{4.9(0.5)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{7.3(0.5)e-5}{\meter} \\
-    \implies E &= \qty{4.5(0.5)e11}{\pascal}.
+    a &= \qty{10.7(1.0)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{4.4(1.2)e-5}{\meter} \\
+    \implies E &= \qty{2.07(0.20)e11}{\pascal}.
 \end{align*}
 Die linearen Regression der rechten Stabhälfte liefert
 \begin{align*}
-    a &= \qty{5.7(0.7)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{3.2(0.7)e-5}{\meter}\\
-    \implies E &= \qty{3.9(0.5)e11}{\pascal}.
+    a &= \qty{9.8(1.0)e-4}{\meter}^{-2} & &\text{und} & b &= \qty{0.1(1.0)e-5}{\meter}\\
+    \implies E &= \qty{2.26(0.23)e11}{\pascal}.
 \end{align*}
 Der Mittelwert für den Elastizitätsmodul ergibt sich somit zu 
 \begin{equation*}
-    \overline{E} = \qty{4.21(0.33)e11}{\pascal}.
+    \overline{E} = \qty{2.17(0.15)e11}{\pascal}.
 \end{equation*}
 
 \subsection{Bestimmung der Dichte}
