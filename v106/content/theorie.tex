@@ -9,13 +9,13 @@ Es soll zunächst geklärt werden, was eine harmonische Schwingung ist. Quelle \
 zwei äquivalente Aussagen.
 \begin{itemize}
     \item{Der Körper bewegt sich in einer Trajektorie $x(t)$, welche der Projektion einer gleichförmigen Kreisbewegung
-    entspricht. D.\,h. die Bewegung des Körpers kann durch Linearkombination von Sinus- und Cosinusschwingungen beschrieben werden.}
+    entspricht. Das heißt die Bewegung des Körpers kann durch Linearkombination von Sinus- und Cosinusschwingungen beschrieben werden,}
     \begin{equation*}
-        x(t) = A \, \sin(\omega \, t) + B \, \cos(\omega \, t)
+        x(t) = A \, \sin(\omega \, t) + B \, \cos(\omega \, t).
     \end{equation*}
-    \item{Die wirkende rücktreibende Kraft $F_{\text{rück}}$ wächst linear mit der Auslenkung.}
+    \item{Die wirkende rücktreibende Kraft $F_{\text{rück}}$ wächst linear mit der Auslenkung,}
     \begin{equation*}
-        F_{\text{rück}} = -kx
+        F_{\text{rück}} = -kx.
     \end{equation*}
 \end{itemize}
 Oft wächst die rücktreibende Kraft sinusförmig mit der Auslenkung. Durch die Taylorentwicklung dieses Ausdruckes in linearer Ordnung kann die
@@ -23,21 +23,21 @@ rücktreibende Kraft wieder auf die Form einer harmonischen Schwingung gebracht 
 die sogenannte Kleinwinkelnäherung gilt. Quelle \cite{Kleinwinkelnäherung} setzt dazu einen Wert von $\qty{10}{\degree}$ an. 
 
 \subsection{Physikalische Pendel}
-Ein Pendel, bestehend aus einem Faden mit länge $l$ und einer Masse $m$, schwingt harmonisch bei geringen Auslenkungen und 
+Ein Pendel, bestehend aus einem Faden mit Länge $l$ und einer Masse $m$, schwingt harmonisch bei geringen Auslenkungen und 
 Vernachlässigung der Reibung. Das bedeutet, dass der Auslenkungswinkel proportional zum rücktreibenden Drehmoment
-\begin{equation}
+\begin{equation*}
     \v{D} = \v{l} \times \v{F}
-\end{equation}
+\end{equation*}
 ist. Die Kraft $\v{F}$ beschreibt die benötigte Kraft das Pendel um den Winkel $\phi$ auszulenken.
 Die daraus folgende Bewegungsgleichung ergibt sich zu
-\begin{equation}
+\begin{equation*}
     \ddot \phi + \omega_0^2 \phi = 0,
-\end{equation}
+\end{equation*}
 mit $\omega_0 = \sqrt{\frac{D_\text{P}}{J}} = \sqrt{\frac{g}{l}}$.
 Die allgemeine Lösung lautet 
-\begin{equation}
+\begin{equation*}
     \phi \l( t \r) = \symup{A}_0 \cos \l( {\omega_0 t + \symup{\phi}_0} \r),
-\end{equation}
+\end{equation*}
 wobei $\symup{A}_0$ die maximale Amplitude, $\symup{\phi}_0$ die Phasenverschiebung bei $t=0$ und $\omega_0$ die Eigenfrequenz ist.
 Für kleine Winkel ist die Schwingungsdauer unabhängig von der Pendelmasse und vom Auslenkwinkel.
 
@@ -45,28 +45,28 @@ Für kleine Winkel ist die Schwingungsdauer unabhängig von der Pendelmasse und 
 Werden zwei identische Pendel durch eine Feder gekoppelt entsteht eine Kopplungsschwingung.
 Die Eigenfrequenzen und Amplituden bei dem selben Auslenkwinkel sind, bei identischen Pendel, gleich. 
 Durch die Kopplung entsteht ein zusätzliches Drehmoment 
-\begin{align}
+\begin{align*}
     M_1 &= D_{\text{F}} \l( \phi_2 - \phi_1 \r)
-    \intertext{bzw}
+    \intertext{bzw.}
     M_2 &= D_{\text{F}} \l( \phi_1 - \phi_2 \r).
-\end{align}
+\end{align*}
 Die resultierenden Bewegungsgleichungen
-\begin{align}
+\begin{align*}
     J \ddot{\phi}_1 + D \phi_1 &= D_{\text{F}} \l( \phi_2 - \phi_1 \r) \\ 
     J \ddot{\phi}_2 + D \phi_2 &= D_{\text{F}} \l( \phi_1 - \phi_2 \r)
-\end{align} 
+\end{align*} 
 beschreiben links vom Gleichheitszeichen weiterhin die Schwingung eines einzelnen Pendels, während die Kopplung
 auf der rechten Seiten berücksichtigt wird.
 Hierbei repräsentieren $\phi_1$ und $\phi_2$ die Auslenkwinkel, $D$ das Drehmoment eines einzelnen Pendels und 
 $D_{\text{F}}$ die Kopplungskonstante der Feder.
 Die Differentialgleichungen lassen sich, durch geschickte Substitution, als Überlagerung zweier Eigenschwingungen darstellen und entkoppeln.
 Die Lösungen der Bewegungsgleichungen ergeben sich zu
-\begin{align}
-    \phi_1 &= \symup{A} \cos \l( {\omega_{+} \cdot t + \symup{\phi}_1} \r) + \symup{B} \cos \l( {\omega_{-} \cdot t + \symup{\phi}_2} \r) \\
-    \phi_2 &= \symup{A} \cos \l( {\omega_{+} \cdot t + \symup{\phi}_1} \r) - \symup{B} \cos \l( {\omega_{-} \cdot t + \symup{\phi}_2} \r) ,
-\end{align}
+\begin{align*}
+    \phi_1 &= \symup{A} \cos \l( {\omega_{+} \cdot t + \varphi_1} \r) + \symup{B} \cos \l( {\omega_{-} \cdot t + {\varphi}_2} \r) \\
+    \phi_2 &= \symup{A} \cos \l( {\omega_{+} \cdot t + \varphi_1} \r) - \symup{B} \cos \l( {\omega_{-} \cdot t + {\varphi}_2} \r) ,
+\end{align*}
 wobei $\symup{A}$, $\symup{B}$, $\symup{\phi}_1$ und $\symup{\phi}_2$ beliebige reelle Konstanten sind, die sich aus den Anfangsbedingungen ergeben.
-Die Schwingungsfrequenzen $\omega_{+}$ und $\omega_{-}$ ergeben sich aus der Gleichphasigen und der Gegenphasigen Eigenschwingung
+Die Schwingungsfrequenzen $\omega_{+}$ und $\omega_{-}$ ergeben sich aus der gleichphasigen und der gegenphasigen Eigenschwingung
 des gekoppelten Systems.
 
 \subsection{Schwingungsarten}
@@ -93,7 +93,7 @@ Pendel. Da beide Pendel ihren Abstand zueinander nicht verändern, entsteht kein
 Die Rücktreibende Kraft wird nur durch die Gravitation verursacht, daher könnte die Feder weggelassen werden.
 Über den Zusammenhang 
 \begin{equation}
-    \frac{2 \symup{\pi}}{T} = \omega
+    \omega = \frac{2 \symup{\pi}}{T}
     \label{eqn:omegaZuPeriodendauer}
 \end{equation} 
 ergibt sich die Schwingungsdauer $T_{+}$ zu
@@ -148,14 +148,12 @@ wenn das schwingende Pendel zur Ruhe kommt. Ein wichtiger Aspekt ist noch die Sc
 zwei aufeinanderfolgenden Stillständen definiert ist. 
 Die Schwebungsfrequenz
 \begin{equation}
-    \omega_{\text{S}} = \omega_{-} - \omega_{+} = \sqrt{\frac{g}{l}} \l(\sqrt{\frac{1+K}{1-K}} - 1 \r)
+    \omega_{\text{S}} = \omega_{-} - \omega_{+}
     \label{eqn:omega_schwebung}
 \end{equation}
 liefert dann die Schwingungsdauer 
 \begin{equation}
     T_{\text{S}} = \frac{T_{+} \cdot T_{-}}{T_{+} - T_{-}}
-    = \frac{2 \symup{\pi} \sqrt{\frac{l}{g}} \sqrt{\frac{1-K}{1+K}}}{1-\sqrt{\frac{1-K}{1+K}}}
-    = \frac{2 \symup{\pi} \sqrt{\frac{l}{g}}}{\sqrt{\frac{1+K}{1-K}}-1}.
     \label{eqn:T_schwebung}
 \end{equation}
 Die Schwebung bietet Einblicke in die dynamische Energieübertragung innerhalb
@@ -163,7 +161,7 @@ des gekoppelten Pendelsystems.
 Die Kopplungskonstante $K$ dient als Maß für die Stärke der Kopplung zwischen den beiden Fadenpendeln und wird
 durch 
 \begin{equation}
-    K = \frac{\omega_+^2 - \omega_-^2}{\omega_+^2 + \omega_-^2} = \frac{T_+^2 - T_-^2}{T_+^2 + T_-^2}
+    K = \frac{\omega_-^2 - \omega_+^2}{\omega_-^2 + \omega_+^2} = \frac{T_+^2 - T_-^2}{T_+^2 + T_-^2}
     \label{eqn:Kopplungs_K}
 \end{equation}
 definiert. Diese Konstante ermöglicht eine quantitative Einschätzung der Kopplung und gibt Aufschluss darüber, wie stark 
