@@ -8,6 +8,8 @@ import scipy.constants as const
 
 def relativError(x_exp, x_theo):
     return (np.abs(x_exp) - np.abs(x_theo)) / np.abs(x_exp) * 100
+
+
 # theory
 def K(x, y):
     return (x**2 - y**2) / (x**2 + y**2)
@@ -50,8 +52,9 @@ w_ntheo = unp.sqrt((g * (1 + k)) / (l1 * (1 - k)))
 T_ptheo = 2 * np.pi * unp.sqrt(l1 / g)
 T_ntheo = 2 * np.pi * unp.sqrt((l1 * (1 - k)) / (g * (1 + k)))
 w_sb = 2 * np.pi / T_sb
-w_sbtheo =  w_ntheo - w_ptheo
+w_sbtheo = w_ntheo - w_ptheo
 T_sbtheo = 2 * np.pi / w_sbtheo
+w_sg = 2 * np.pi / T_sg
 
 # print data
 print("L1")
@@ -61,6 +64,7 @@ print(f"T_plus = {T_plus}")
 print(f"T_minus = {T_minus}")
 print(f"T_sb = {T_sb}")
 print(f"T_sg = {T_sg}")
+print(f"w_sg = {w_sg}")
 print(f"w+ = {w_plus}")
 print(f"w- = {w_minus}")
 print(f"k = {K(T_plus, T_minus)}")
@@ -119,6 +123,7 @@ T_ntheo = 2 * np.pi * unp.sqrt((l2 * (1 - k)) / (g * (1 + k)))
 w_sb = 2 * np.pi / T_sb
 w_sbtheo = w_ptheo - w_ntheo
 T_sbtheo = 2 * np.pi / w_sbtheo
+w_sg = 2 * np.pi / T_sg
 
 # print data
 print("\nL2")
@@ -128,6 +133,7 @@ print(f"T_plus = {T_plus}")
 print(f"T_minus = {T_minus}")
 print(f"T_sb = {T_sb}")
 print(f"T_sg = {T_sg}")
+print(f"w_sg = {w_sg}")
 print(f"w+ = {w_plus}")
 print(f"w- = {w_minus}")
 print(f"k = {k}")
