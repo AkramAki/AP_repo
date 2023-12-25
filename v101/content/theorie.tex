@@ -1,2 +1,84 @@
 \section{Theorie}
 \label{sec:Theorie}
+
+Im Folgenden wird das Trägheitsmoment erklärt und für die Auswertung relevante Formeln aufgestellt.
+\subsection{Trägheitsmoment für Diskrete Masseverteilungen}
+Das Trägheitsmoment $I$ beschreibt die Verteilung der Masse eines starren Körpers um seine Rotationsachse und beeinflusst 
+maßgeblich sein Rotationsverhalten. Bei diskreten Masseverteilungen, beispielsweise einer Ansammlung von einzelnen 
+Massenpunkten $m_i$ im Abstand $r_i$ zur Rotationsachse, wird das Trägheitsmoment durch die Summe der einzelnen Beiträge 
+bestimmt durch
+\begin{equation*}
+    I = \sum_{i} m_i \cdot r_i^2 .
+\end{equation*}
+Dabei repräsentiert $m_i$ die Masse des i-ten Massenpunkts und $r_i$ den Abstand dieses Punkts zur Rotationsachse. Dieser Ausdruck 
+berücksichtigt die unterschiedlichen Beiträge der Masselemente zum Trägheitsmoment.
+
+\subsection{Trägheitsmoment für Kontinuierliche Masseverteilungen}
+Für kontinuierliche Masseverteilungen wird die Summe durch ein Integral ersetzt und hat dann die Form
+\begin{equation}
+    I = \int r_i^2 \, \symup{d}m.
+    \label{eqn:Traegheitsmoment_int}
+\end{equation}
+Hierbei steht $\symup{d}m$ für das infinitesimale Masselement, und das Integral erstreckt sich über die gesamte Masseverteilung. 
+Die genaue Form des Integrals hängt von der spezifischen Geometrie des Körpers ab.
+
+\subsection{Satz vom Steiner}
+Der Satz vom Steiner erweitert das Trägheitsmoment eines Körpers um seine Schwerpunktsachse auf das Trägheitsmoment bezüglich einer parallel 
+verschobenen Achse. Er lautet 
+\begin{equation}
+    I = I_{\text{s}} + M \cdot d^2
+    \label{eqn:Steiner}
+\end{equation}
+Dabei ist $I_{\text{s}}$ das Trägheitsmoment bezüglich der Schwerpunktsachse, $M$ die Gesamtmasse des Körpers und $d$ der Abstand zwischen den 
+beiden Achsen.
+
+\subsection{Zusammenhang mit der Schwingungsdauer}
+Das Trägheitsmoment spielt eine entscheidende Rolle in der Beschreibung der Schwingungsdauer $T$ eines rotierenden Körpers. Für kleine Winkel 
+$\theta$ führt das Drehmoment $M$ zur Winkelbeschleunigung $\alpha$ gemäß dem Zusammenhang $M = I \cdot \alpha$. Bei kleinen Auslenkungen wird 
+diese Beziehung durch \(M = D \cdot \theta\) ergänzt, wobei $D$ die Winkelrichtgröße ist. Für kleine Winkel kann die Schwingungsdauer als
+\begin{equation}
+    T \approx 2\pi \sqrt{\frac{I}{D}}
+    \label{eqn:T}
+\end{equation}
+approximiert werden.
+Die Formel kann nach $I$ umgestellt werden und es ergibt sich
+\begin{equation}
+    I = \frac{T^2 \cdot D}{{(2 \pi)}^2}.
+    \label{eqn:I_mitDundT}
+\end{equation}
+
+\subsection{Trägheitsmomente für verschiedene Geometrien}
+Ein Zylinder mit Höhe $h$, Radius $R$ und homogener Dichte $\rho$, dessen Bodenflächen in Richtung der z-Achse zeigen, besitzt Hauptrotationsachsen
+in Richtung der x,y und z Achse. Im Folgenden wird das Trägheitsmoment für eine Rotation um die x-Achse, für ein rechtshändiges System,
+explizit berechnet und für weiter Rotationen und Geometrien ohne Rechnung angegeben.
+Um das Trägheitsmoment zu berechnen wird \autoref{eqn:Traegheitsmoment_int} umgeschrieben zu
+\begin{equation*}
+    I = \rho \int_V {r_{\perp}}^2 \, \symup{d}r = \rho \int_0^{2\pi} \int_0^R \int_{-\frac{h}{2}}^{-\frac{h}{2}} r \cdot {r_{\perp}}^2 \, \symup{d}z \, \symup{d}r \, \symup{d}\varphi .
+\end{equation*}
+Das ${r_{\perp}}^2$ ergibt sich zu $r^2 {\sin}^2(\varphi) + z^2$, woraus
+\begin{equation*}
+    I = \rho \l (  \frac{h^3 R^2 \pi}{12} + \frac{h R^4 \pi}{4}  \r)
+\end{equation*}
+folgt. 
+Das Volumen eines Zylinder ist $\pi R^2 h$, weshalb sich das Trägheitsmoment zu
+\begin{equation}
+    I = M \l (  \frac{h^2}{12} + \frac{R^2}{4}  \r)
+    \label{eqn:I_Zylinder_komisch}
+\end{equation}
+vereinfachen lässt.
+Für eine Rotation um die z-Achse berechnet sich das Trägheitsmoment als
+\begin{equation}
+    I = \frac{M R^2}{2}.
+    \label{eqn:I_Zylinder}
+\end{equation}
+Eine Kugel besitzt das Trägheitsmoment
+\begin{equation}
+    I = \frac{2}{5} M R^2.
+    \label{eqn:I_Kugel}
+\end{equation}
+Ein Langer dünner Stab der Länge $L$, der entlang der z-Achse ausgerichtet ist, besitzt für Rotationen um die x und 
+y-Achse das Trägheitsmoment
+\begin{equation}
+    I = \frac{M L^2}{12}.
+    \label{eqn:I_Stab}
+\end{equation}
