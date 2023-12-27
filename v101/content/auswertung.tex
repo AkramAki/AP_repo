@@ -34,3 +34,89 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =0.9\textwidth]{figures/puppeAuswertung.pdf}
+    \caption{Genutzt Puppe mit Markierungen und Messdaten.}
+    \label{fig:puppe}
+\end{figure}
+\subsection{Trägheitsmoment der Puppe}
+Im folgenden wird Schritt für Schritt das theoretische Trägheitsmoment der Puppe aus \autoref{fig:puppe} bestimmt.
+\subsubsection{Volumen Approximation}
+Um das theoretische Trägheitsmoment der Puppe in unterschiedlichen Positionen zu bestimmen, müssen die Volumina der 
+einzelnen Körperteile der Puppe bestimmt werden. Das Volumen wird über mehrere Zylinder approximiert, an welchen Stellen 
+dafür Messungen aufgenommen wurden kann der \autoref{fig:puppe} entnommen werden.
+Die in \textcolor{red}{Rot} alphabetisch nummerierten Längen sind die Höhen der Zylinder. Die in Schwarz nummerierten
+Zahlen werden gemittelt um einen gemittelten Durchmesser zu erhalten. Dabei wurde dabei geachtet Messwerte so aufzunehmen, dass der Mittelwert in etwa den durchschnittlichen Durchmesser widerspiegelt. Alle gemessenen Längen 
+sind Fehlerbehaftet mit $\increment l = \pm 0.005 \unit{\centi\meter}$. Eine Achse, welche Orthogonal zum Boden ist, wird sich
+an den Mittelpunkt des Kopfes gedacht und als Hauptträgheitsachse angenommen. Diese Achse ist um $\qty{1.5(0.005)}{\centi\meter}$
+zur Rotationsachse verschoben, woraus folgt, dass der Satz von Steiner zum Schluss noch angewendet werden muss. Die Arme, Beine und
+Füße sind auch zur angenommenen Hauptträgheitsachse verschoben, weshalb jeweils an deren Mittelpunkt, wie beim Kopf, eine 
+Hauptträgheitsachse definiert wird und über einen Pythagoras der Abstand zur Rotationsachse bestimmt wird.
+Es wird 
+\begin{equation*}
+    V_{\text{Zylinder}} = \pi \cdot r^2 \cdot L
+\end{equation*}
+genutzt um die Volumina der Zylinder zu bestimmen. Dabei ist $r$ der Radius und $L$ die Länge des Zylinders.
+Die Fehlerrechnung wird der Python Bibliothek uncertainties \cite{uncertainties} überlassen.
+Die Teilvolumina ergeben sich zu
+\begin{align*}
+    V_{\text{Kopf}} &= \qty{31.37(0.09)}{\centi\meter\cubed}  \\
+    V_{\text{Brust}} &= \qty{134.19(0.19)}{\centi\meter\cubed}  \\
+    V_{\text{Bauch}} &= \qty{13.98(0.06)}{\centi\meter\cubed}  \\
+    V_{\text{Hüfte}} &= \qty{62.29(0.13)}{\centi\meter\cubed}  \\
+    V_{\text{Bein}} &= \qty{66.10(0.16)}{\centi\meter\cubed}  \\
+    V_{\text{Arm}} &= \qty{38.78(0.11)}{\centi\meter\cubed}  \\
+    V_{\text{Fuß}} &= \qty{8.432(0.025)}{\centi\meter\cubed}  \\
+    \intertext{woras das gesammte Volumen als}  \\
+    V_{\text{Gesamt}} &= \qty{468.5(0.5)}{\centi\meter\cubed}
+\end{align*}
+folgt. Beim berechnen von $V_{\text{Gesamt}}$ wurden Arme, Beine und Füße zweimal gezählt.
+\subsubsection{Massenbestimmung der Körperteile}
+Die Masse des Körpers wurde über eine Waage als $M = \qty{329.8(0.1)}{\gram}$ gemessen. Die Dichte des Körpers ergibt sich über
+\begin{equation*}
+    \rho = \frac{M}{V_{\text{Gesamt}}}
+\end{equation*}
+zu $\rho = \qty{0.7040(0.0007)}{\gram\per\cubic\centi\meter}$.
+Die Massen der einzelnen Körperteile bestimmen sich durch
+\begin{equation*}
+    M_{\text{Körperteil}} = \rho \cdot V_{\text{Körperteil}}
+\end{equation*}
+zu 
+\begin{align*}
+    M_{\text{Kopf}} &=   \qty{22.08(0.06)}{\gram} \\
+    M_{\text{Brust}} &=  \qty{94.47(0.13)}{\gram} \\
+    M_{\text{Bauch}} &=   \qty{9.84(0.04)}{\gram} \\
+    M_{\text{Hüfte}} &=  \qty{43.86(0.09)}{\gram} \\
+    M_{\text{Bein}} &=   \qty{46.53(0.09)}{\gram} \\
+    M_{\text{Arm}} &=    \qty{27.30(0.07)}{\gram} \\
+    M_{\text{Fuß}} &=   \qty{5.937(0.018)}{\gram}.
+\end{align*}
+\subsubsection{Trägheitsmoment}
+Die Trägheitsmomente berechnen sich durch über die Formeln \ref{eqn:I_Zylinder_komisch} und \ref{eqn:I_Zylinder} und ergeben
+\begin{align*}
+    I_{\text{S,Kopf}}      &= \qty{1.848(0.010)e{-6}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Brust}}     &= \qty{2.824(0.007)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Bauch}}     &= \qty{1.316(0.009)e{-6}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Hüfte}}     &= \qty{1.0231(0.0035)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Bein}}      &= \qty{2.547(0.011)e{-6}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Arm\_oben}}  &= \qty{7.833(0.020)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Arm\_unten}} &= \qty{9.11(0.05)e{-7}}{\kilogram\meter\squared}  \\
+    I_{\text{S,Fuß}}       &= \qty{1.547(0.006)e{-6}}{\kilogram\meter\squared}.
+\end{align*}
+Wendet man den Satz von Steiner an erhält man
+\begin{align*}
+    I_{\text{Kopf}}      &=  \qty{6.82(0.04)e{-6}}{\kilogram\meter\squared}  \\
+    I_{\text{Brust}}     &=  \qty{4.949(0.017)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{Bauch}}     &=  \qty{3.531(0.023)e{-6}}{\kilogram\meter\squared}  \\
+    I_{\text{Hüfte}}     &=  \qty{2.010(0.008)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{Bein}}      &=  \qty{2.349(0.011)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{Arm\_oben}}  &= \qty{5.502(0.014)e{-4}}{\kilogram\meter\squared}  \\
+    I_{\text{Arm\_unten}} &= \qty{4.669(0.016)e{-5}}{\kilogram\meter\squared}  \\
+    I_{\text{Fuß}}       &=  \qty{8.23(0.04)e{-6}}{\kilogram\meter\squared}.
+\end{align*}
+Das gesamt Trägheitsmomente für die Stellungen Arme oben und Arme unten ergeben sich somit zu
+\begin{equation*}
+    I_{\text{oben}} = \qty{1.2438(0.0029)e{-3}}{\kilogram\meter\squared} \quad \quad \text{und} 
+    \quad \quad I_{\text{unten}} = \qty{0.2367(0.0006)e{-3}}{\kilogram\meter\squared}.
+\end{equation*}

@@ -7,6 +7,12 @@ build/d_linreg.pdf: plot.py ../matplotlibrc ../header-matplotlib.tex | build
 	# and set the matplotlibrc
 	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python plot.py
 
+build/puppe.pdf: puppe.py ../matplotlibrc ../header-matplotlib.tex | build
+	# so that matplotlib can find the tex header when running
+	# LaTeX in the tmp directory
+	# and set the matplotlibrc
+	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python puppe.py
+
 # hier weitere Abhängigkeiten für build/v101.pdf deklarieren:
 build/v101.pdf: build/d_linreg.pdf
 

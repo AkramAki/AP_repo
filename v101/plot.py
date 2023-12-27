@@ -82,3 +82,13 @@ I_ztheo = m_z * R_z**2 / 2
 print(f"I_z = {I_z}")
 print(f"I_ztheo = {I_ztheo}")
 print(f"I_z + I_D = {I_z + I_D}")
+
+T_up = np.genfromtxt("data/puppe_up.txt", unpack=True)
+T_down = np.genfromtxt("data/puppe_down.txt", unpack=True)
+
+T_up = np.mean(T_up)
+T_down = np.mean(T_down)
+I_up = (T_up / (2 * np.pi)) ** 2 * D - I_D
+I_down = (T_down / (2 * np.pi)) ** 2 * D - I_D
+print(f"I_puppe_up = {I_up}")
+print(f"I_puppe_down = {I_down}") 
