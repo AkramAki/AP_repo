@@ -1,2 +1,37 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+
+Im Folgenden werden die Messungen und Ergebnisse der Auswertung mit den 
+theoretisch errechneten Werten verglichen und Abweichungen diskutiert.
+In \autoref{tab:theo_exp} sind diese Werte
+aufgeführt.
+\begin{table}
+    \centering
+    \caption{Gegenüberstellung der experimentellen und theoretischen Werte.}
+    \label{tab:theo_exp}
+    \begin{tblr}{
+        colspec = {S S S S},
+        row{1} = {guard}
+    }
+        \toprule 
+        Größe & Experimentell & ohne $I_{\text{D}}$ & Theoretisch \\
+        \midrule
+        $I_{\text{k}} \mathbin{/} \unit{{\kilogram\meter\squared}}$     & $\num{-2.4(0.35)e-3}$  & $\num{8.65(0.16)e-4}$   & $\num{9.132(0.015)e-4}$    \\
+        $I_{\text{z}} \mathbin{/} \unit{{\kilogram\meter\squared}}$     & $\num{-2.9(0.35)e-3}$  & $\num{3.67(0.07)e-4}$   & $\num{4.439(0.009)e-4}$     \\
+        $I_{\text{oben}} \mathbin{/} \unit{{\kilogram\meter\squared}}$  & $\num{-2.17(0.35)e-3}$ & $\num{1.092(0.021)e-3}$ & $\num{1.2438(0.0029)e{-3}}$ \\
+        $I_{\text{unten}} \mathbin{/} \unit{{\kilogram\meter\squared}}$ & $\num{-2.81(0.35)e-3}$ & $\num{4.51(0.09)e-4}$   & $\num{0.2367(0.0006)e{-3}}$ \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Die gemessen Werte weichen stark von den theoretischen Werten ab. Zusätzlich sind die Trägheitsmomente negativ, was physikalisch kein 
+Sinn macht. Es muss sich die Frage gestellt werden, warum die gemessenen Traegheitsmomente negativ sind. Der Grund dafür findet sich 
+in der Berechnung der Traegheitsmomente. Diese werden aus den Schwingungsdauern errechnet, wobei das Eigenträgheitsmoment der 
+Drillachse abgezogen wurde. Da das Eigenträgheitsmoment der Drillachse größer ist, als das jeweils gemessene, resultieren negative 
+Trägheitsmomente. Folglich muss das experimentell bestimmte Eigenträgheitsmoment zu groß sein. Ein möglicher Grund dafür ist die Annahme,
+die Stange an der die Zylinder angebracht sind sei masselos. Dies führt dazu, dass das Trägheitsmoment der Stange mit in das 
+Eigenträgheitsmoment der Drillachse eingerechnet wird. Da die Stange jedoch im darauf Folgenden nicht weiter genutzt wird, führt dies
+zur oben genannten Abweichung. In \autoref{tab:theo_exp} sind ebenfalls die gemessenen 
+Trägheitsmomente ohne Berücksichtigung von $I_{\text{D}}$ aufgetragen. Diese machen physikalisch mehr Sinn und liegen näher am jeweils theoretisch
+ermittelten Wert. Sie sind trotz dessen nicht konsistent in Anbetracht der Messunsicherheit. Dies kann jedoch dadurch erklärt werden, dass 
+zusätzliche Messunsicherheiten durch die Reaktionsverzögerung des Experimentators hinzukommen, welche eine Größenordnung kleiner als die Schwingungsdauern 
+sind. Durch Messung mehrerer Schwingungen und anschließendes teilen durch die Anzahl an Schwingungen, hätten diese Messunsicherheiten verringert werden können.

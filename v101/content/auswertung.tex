@@ -34,13 +34,172 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
-\begin{figure}[H]
+
+\subsection{Bestimmung der Apparatekonstanten}
+Zur Bestimmung der Winkelrichtgröße $D$ wurde das Drehmoment auf die Drillachse, 
+unter einer Verdrehung um den Winkel $\varphi$, gemessen. In \autoref{tab:d} 
+sind die Messwerte aufgetragen.
+\begin{table}
+    \centering
+    \caption{Messwerte der Kraft $F$, die unter dem Hebel $r = \qty{11.925}{\centi\meter}$ aufgewendet werden
+    muss, um die Drillachse um den Winkel $\varphi$ zu verdrehen und Umrechnung in das Drehmoment $M$.}
+    \label{tab:d}
+    \sisetup{table-format = 2.0} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 1.3] S[table-format = 1.2] S[table-format = 1.4]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \varphi \mathbin{/} \unit{\degree} & F \mathbin{/} \unit{\newton} &
+        \varphi \mathbin{/} \unit{\radian} & M \mathbin{/} \unit{\newton\meter}\\
+        \midrule
+        20  & 0.038 & 0.35 & 0.0045\\
+        30  & 0.064 & 0.52 & 0.0076\\
+        40  & 0.098 & 0.70 & 0.0117\\
+        50  & 0.132 & 0.87 & 0.0157\\
+        60  & 0.168 & 1.05 & 0.0200\\
+        70  & 0.2   & 1.22 & 0.0239\\
+        80  & 0.24  & 1.40 & 0.0286\\
+        90  & 0.27  & 1.57 & 0.0322\\
+        100 & 0.3   & 1.75 & 0.0358\\
+        110 & 0.34  & 1.92 & 0.0405\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Es wird erwartet, dass das Drehmoment $M$ linear mit $\varphi$ wächst. Zur Bestimmung der Proportionalitätskonstante $D$ des linearen Zusammenhangs
+wird eine lineare Regression von $M$ gegen $\varphi$ in $\unit{\radian}$ durchgeführt.
+\newpage
+\begin{figure}
+    \centering
+    \includegraphics[]{build/d_linreg.pdf}
+    \caption{Lineare Regression zur Bestimmung der Winkelrichtgröße $D$.}
+    \label{fig:}
+\end{figure}
+
+Aus der linearen Regression ergibt sich die Steigung $D$ und der y-Achsenabschnitt $b$ zu
+\begin{align*}
+    D &= \qty{0.0225(0.0004)}{\newton\meter} &&\text{und}& b &= \num{-0.00378(0.00032)}.
+\end{align*}
+
+Neben der Winkelrichtgröße $D$, soll ebenfalls das Eigenträgheitsmoment $I_\text{D}$ der Drillachse bestimmt 
+werden. Die Messdaten der Schwingungsdauer $T$ zum Abstand $a$ sind \autoref{tab:i_d}
+zu entnehmen.
+\begin{table}
+    \centering
+    \caption{Messung der Schwingungsdauer $T$ des Aufbaus aus \autoref{subsec:i_d} zum Abstand $a$.}
+    \label{tab:i_d}
+    \sisetup{table-format = 2.3} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 1.2] S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        a \mathbin{/} \unit{\centi\meter} & T \mathbin{/} \unit{\second} &
+        a^2 \mathbin{/} \unit{\centi\meter\squared} & T^2 \mathbin{/} \unit{\second\squared} \\
+        \midrule
+        26.53  & 7.66 & 703.84 & 58.68\\
+        24.36  & 7.15 & 593.41 & 51.12\\
+        22.415 & 6.70 & 502.43 & 44.89\\
+        20.33  & 6.30 & 413.31 & 39.69\\
+        18.51  & 5.69 & 342.62 & 32.38\\
+        16.505 & 5.24 & 272.42 & 27.46\\
+        14.465 & 4.67 & 209.24 & 21.81\\
+        12.59  & 4.18 & 158.51 & 17.47\\
+        10.41  & 3.73 & 108.37 & 13.91\\
+        8.5    & 3.26 & 72.25  & 10.63\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+\newpage
+In \autoref{eqn:I_mitDundT} entspricht $I$ dem Trägheitsmoment des jeweiligen Aufbaus. Hier
+setzt sich $I$ zusammen zu $I = I_{\text{z}} + I_{\text{D}}$. Dabei ist
+\begin{equation*}
+I_{\text{z}} = 2 \,m \left(\left(\frac{r^2}{4} + \frac{h^2}{12}\right) + a^2\right)
+\end{equation*}
+das Trägheitsmoment der angebrachten Zylinder im Abstand $a$, welches mit \autoref{eqn:I_Zylinder_komisch} und \autoref{eqn:Steiner} berechnet wurde.
+\autoref{eqn:I_mitDundT} lässt sich damit auf folgende Form bringen
+\begin{equation*}
+    T^2 = \frac{4 \, \pi^2}{D} \, \left(2 \, m \, a^2 + I_{\text{D}} + 2 \, m \,\left(\frac{r^2}{4} + \frac{h^2}{12}\right)\right).
+\end{equation*}
+Dies ist ein linearer Zusammenhang in $a^2$. Der Achsenabschnitt $b$ dieses Zusammenhangs ist
+\begin{equation*}
+    b = \frac{4 \, \pi^2}{D} \, \left(I_{\text{D}} + 2 \, m \,\left(\frac{r^2}{4} + \frac{h^2}{12}\right)\right).
+\end{equation*} 
+Aus $b$ ergibt sich somit $I_{\text{D}}$. Es wird daher eine lineare Regression der Messwerte aus \autoref{tab:i_d} 
+durchgeführt.
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/i_d_linreg.pdf}
+    \caption{Lineare Regression zur Bestimmung von $I_{\text{D}}$.}
+    \label{fig:linreg_d}
+\end{figure}
+\newpage
+Aus der linearen Regression ergibt sich die Steigung $a$ und der Achsenabschnitt $b$. Dabei ist $m = \qty{225.5(0.1)}{\gram}$, $r = \qty{1.725(0.005)}{\centi\meter}$
+und $h = \qty{3(0.005)}{\centi\meter}$.
+\begin{align*}
+    a &= \qty{769(15)}{\second\squared\centi\meter}^{-2} & &\text{und}& b &= \qty{5.8(0.6)}{\second\squared}.
+\end{align*}
+Aus $b$ folgt ein Wert für $I_{\text{D}}$ mit
+\begin{equation*}
+    I_{\text{D}} = \frac{D}{4 \, \pi^2} \, b - 2 \, m \,\left(\frac{r^2}{4} + \frac{h^2}{12}\right) = \qty{3.29(0.35)e-3}{\kilogram\meter\squared}.
+\end{equation*}
+
+\subsection{Bestimmung des Trägheitsmoments verschiedener Körper}
+$D$ und $I_{\text{D}}$ sind nun bekannt. Es kann somit aus der Schwingungsdauer $T$ eines Körpers auf der Drillachse
+das Trägheitsmoment $I$ des Körpers bestimmt werden. In \autoref{tab:kugel_zylinder} sind die 
+Schwingungsdauern verschiedener Körper aufgetragen.
+\begin{description}
+    \item[Kugel]{Masse $m_{\text{k}} = \qty{634.2(0.1)}{\gram}$, Radius $R_{\text{k}} =  \qty{6(0.005)}{\centi\meter}$, Rotation um die Schwerpunktsachse}
+    \item[Zylinder]{Masse $m_{\text{z}} = \qty{367.5}{\gram}$, Radius $R_{\text{z}} = \qty{4.915(0.005)}{\centi\meter}$, Rotationsachse $z$, siehe
+        \autoref{subsec:i}.}
+    \item[Puppe]{Die Puppe wird mit angezogenen (unten) und abgespreitzten (oben) Armen untersucht. Die theoretische Bestimmung des Trägheitsmoments findet
+        in \autoref{subsec:puppe}} statt.
+\end{description}
+
+\begin{table}
+    \centering
+    \caption{Messungen der Schwingungsdauer verschiedener Körper.}
+    \label{tab:kugel_zylinder}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S S S[table-format = 1.3] S[table-format = 1.3]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T_{\text{k}} \mathbin{/} \unit{\second} & T_{\text{z}} \mathbin{/} \unit{\second} &
+        T_{\text{oben}} \mathbin{/} \unit{\second} & T_{\text{unten}} \mathbin{/} \unit{\second} \\
+        \midrule
+        1.3  & 0.84 & 1.435 & 0.875 \\
+        1.23 & 0.75 & 1.375 & 0.88  \\
+        1.21 & 0.8  & 1.345 & 0.875 \\
+        1.21 & 0.84 & 1.335 & 0.9   \\
+        1.21 & 0.78 &  1.43 & 0.915 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+\newpage
+Über \autoref{eqn:I_mitDundT} ergibt sich somit das Trägheitsmoment der Körper. Dabei muss das Eigenträgheitsmoment $I_{\text{D}}$ der
+Drillachse abgezogen werden.
+\begin{align*}
+    I_{\text{k}} &= \qty{8.65(0.16)e-4}{\kilogram\meter\squared} - I_{\text{D}} = \qty{-2.4(0.35)e-3}{\kilogram\meter\squared} \\
+    I_{\text{z}} &= \qty{3.67(0.07)e-4}{\kilogram\meter\squared} - I_{\text{D}} = \qty{-2.9(0.35)e-3}{\kilogram\meter\squared} \\
+    I_{\text{oben}} &= \qty{1.092(0.021)e-3}{\kilogram\meter\squared} - I_{\text{D}} = \qty{-2.17(0.35)e-3}{\kilogram\meter\squared} \\
+    I_{\text{unten}} &= \qty{4.51(0.09)e-4}{\kilogram\meter\squared} - I_{\text{D}} = \qty{-2.81(0.35)e-3}{\kilogram\meter\squared}.
+\end{align*}
+Es werden nun die Trägheitsmomente der Kugel mit \autoref{eqn:I_Kugel} und des Zylinders mit \autoref{eqn:I_Zylinder} berechnet.
+\begin{align*}
+    I_{\text{k,theo}} &= \qty{9.132(0.015)e-4}{\kilogram\meter\squared} \\
+    I_{\text{z,theo}} &= \qty{4.439(0.009)e-4}{\kilogram\meter\squared}.
+\end{align*}
+
+\begin{figure}[H]d
     \centering
     \includegraphics[width =0.9\textwidth]{figures/puppeAuswertung.pdf}
     \caption{Genutzte Puppe mit Markierungen und Messdaten.}
     \label{fig:puppe}
 \end{figure}
-\subsection{Trägheitsmoment der Puppe}
+\subsection{Trägheitsmoment der Puppe} \label{subsec:puppe}
 Im folgenden wird Schritt für Schritt das theoretische Trägheitsmoment der Puppe aus \autoref{fig:puppe} bestimmt.
 \subsubsection{Volumen Approximation}
 Um das theoretische Trägheitsmoment der Puppe in unterschiedlichen Positionen zu bestimmen, müssen die Volumina der 
