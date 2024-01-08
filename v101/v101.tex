@@ -14,6 +14,7 @@
 \thispagestyle{empty}
 \tableofcontents
 \newpage
+\setcounter{page}{1}
 
 \input{content/zielsetzung.tex}
 \input{content/theorie.tex}
@@ -23,5 +24,26 @@
 \input{content/diskussion.tex}
 
 \printbibliography{}
+
+\newpage
+\section*{Anhang}
+\addcontentsline{toc}{section}{Anhang}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width = 1.2\textwidth, angle = -90]{figures/HeftBild1.jpg}
+\end{figure}
+\begin{figure}
+  \centering
+  \includegraphics[width = 1.35\textwidth, angle = -90]{figures/HeftBild2.jpg}
+\end{figure}
+\begin{figure}
+  \centering
+  \includegraphics[width = 1.35\textwidth, angle = -90]{figures/HeftBild3.jpg}
+\end{figure}
+\begin{figure}
+  \centering
+  \includegraphics[width = 1.35\textwidth, angle = -90]{figures/HeftBild4.jpg}
+\end{figure}
 
 \end{document}
