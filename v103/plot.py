@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import scipy.constants as const
 from ucurve_fit import ucurve_fit  # Self defined curvefit that works with ufloats
 
+someValue = 0.005
 # Get Parameters of quad rod used and change them to SI units
 q_laenge, q_breite, q_hoehe, q_masse = np.genfromtxt(
     "data/quader_specs.txt", unpack=True
@@ -128,7 +129,7 @@ np.savetxt("data/q_zwischenwerte.txt", np.column_stack(data), fmt="%.4f")
 L = q_laenge - q_l - q_r1
 x_with_trafo = x_trafo_einseitig(x, L)
 x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
-x_plot = np.linspace(x_with_trafo_nominal[0], x_with_trafo_nominal[-1], 150)
+x_plot = np.linspace(x_with_trafo_nominal[0] - someValue, x_with_trafo_nominal[-1] + someValue, 150)
 
 m, b = ucurve_fit(linearReg, x_with_trafo_nominal, dh1 - dh0)
 
@@ -151,12 +152,13 @@ ax.plot(x_plot , unp.nominal_values(linearReg(x_plot, m, b)) * 1e3, label="Fit")
 ax.set(
     xlabel=r"$Lx^2 - \frac{x^3}{3} \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D\left(x\right)\mathbin{/} \unit{\milli\meter}$",
+    xlim = (x_plot[0],x_plot[-1])
 )
 ax.legend()
 ax.grid()
 fig.savefig("build/q_einseitig.pdf")
 
-x_theorie = unp.nominal_values(np.linspace(x[0], x[-1], 150))
+x_theorie = unp.nominal_values(np.linspace(x[0] - someValue, x[-1] + someValue))
 x_theorie_trafo = unp.nominal_values(x_trafo_einseitig(x_theorie, L))
 ax.errorbar(
     x_theorie_trafo,  
@@ -187,7 +189,8 @@ np.savetxt("data/z_zwischenwerte.txt", np.column_stack(data), fmt="%.4f")
 L = z_laenge - z_l - z_r1
 x_with_trafo = x_trafo_einseitig(x, L)
 x_with_trafo_nominal = unp.nominal_values(x_with_trafo)
-x_plot = np.linspace(x_with_trafo_nominal[0], x_with_trafo_nominal[-1], 150)
+x_plot = np.linspace(x_with_trafo_nominal[0] - someValue, x_with_trafo_nominal[-1] + someValue, 150)
+
 
 m, b = ucurve_fit(linearReg, x_with_trafo_nominal, dh1 - dh0)
 
@@ -211,6 +214,7 @@ ax.plot(x_plot, unp.nominal_values(linearReg(x_plot, m, b)) * 1e3, label="Fit")
 ax.set(
     xlabel=r"$Lx^2 - \frac{x^3}{3} \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D\left(x\right) \mathbin{/} \unit{\milli\meter}$",
+    xlim = (x_plot[0],x_plot[-1])
 )
 ax.legend()
 ax.grid()
@@ -261,10 +265,10 @@ L = q_laenge - q_r2 - q_l
 x_ltransformed = x_trafo_zweiseitigl(x_links, L)
 x_rtransformed = x_trafo_zweiseitigr(x_rechts, L)
 x_lplot = np.linspace(
-    unp.nominal_values(x_ltransformed)[0], unp.nominal_values(x_ltransformed)[-1]
+    unp.nominal_values(x_ltransformed)[0] - someValue, unp.nominal_values(x_ltransformed)[-1] + someValue
 )
 x_rplot = np.linspace(
-    unp.nominal_values(x_rtransformed)[0], unp.nominal_values(x_rtransformed)[-1]
+    unp.nominal_values(x_rtransformed)[0] - someValue, unp.nominal_values(x_rtransformed)[-1] + someValue
 )
 
 # plot linReg left
@@ -286,6 +290,7 @@ ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="
 ax.set(
     xlabel=r"$\left(3\,L^2\,x-4\,x^3\right) \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
+    xlim = (x_lplot[0],x_lplot[-1])
 )
 ax.legend()
 ax.grid()
@@ -325,6 +330,7 @@ ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="
 ax.set(
     xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
+    xlim = (x_rplot[0],x_rplot[-1])
 )
 ax.legend()
 ax.grid()
@@ -362,10 +368,10 @@ L = z_laenge - z_r2 - z_l
 x_ltransformed = x_trafo_zweiseitigl(x_links, L)
 x_rtransformed = x_trafo_zweiseitigr(x_rechts, L)
 x_lplot = np.linspace(
-    unp.nominal_values(x_ltransformed)[0], unp.nominal_values(x_ltransformed)[-1]
+    unp.nominal_values(x_ltransformed)[0] - someValue, unp.nominal_values(x_ltransformed)[-1] + someValue
 )
 x_rplot = np.linspace(
-    unp.nominal_values(x_rtransformed)[0], unp.nominal_values(x_rtransformed)[-1]
+    unp.nominal_values(x_rtransformed)[0] - someValue, unp.nominal_values(x_rtransformed)[-1] + someValue
 )
 
 # plot linReg left
@@ -387,6 +393,7 @@ ax.plot(x_lplot, unp.nominal_values(linearReg(x_lplot, m_l, b_l)) * 1e6, label="
 ax.set(
     xlabel=r"$\left(3\,L^2\,x-4\,x^3\right) \mathbin{/} \unit{\meter}^3$",
     ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
+    xlim = (x_lplot[0],x_lplot[-1])
 )
 ax.legend()
 ax.grid()
@@ -412,6 +419,7 @@ ax.plot(x_rplot, unp.nominal_values(linearReg(x_rplot, m_r, b_r)) * 1e6, label="
 ax.set(
     xlabel=r"$\left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) $",
     ylabel=r"$D(x) \mathbin{/} \unit{\micro\meter}$",
+    xlim = (x_rplot[0],x_rplot[-1])
 )
 ax.legend()
 ax.grid()
@@ -432,55 +440,29 @@ z_dichte = z_masse * 1e3 / z_Volume
 print(f"z_dichte = {z_dichte}")
 
 
-#q_masse = 0.50260+/-0.00010
-#q_laenge = 0.6015+/-0.0010
-#z_masse = 0.39050+/-0.00010
-#z_laenge = 0.5910+/-0.0010
-#z_durchmesser = 0.01005+/-0.00005
-#Einspannung einseitig quad = 0.05865+/-0.00007
-#l_quad = 0.5428+/-0.0010
-#Einspannung zweiseitig quad = 0.04780+/-0.00007
-#l_quad = 0.5537+/-0.0010
-#Einspannung einseitig zylinder = 0.05750+/-0.00007
-#l_zylinder = 0.5335+/-0.0010
-#Einspannung zweiseitig zylinder = 0.03370+/-0.00007
-#l_zylinder = 0.5573+/-0.0010
-#a = 0.010125+/-0.000035
-#I_q = (8.76+/-0.12)e-10
-#I_z = (5.01+/-0.10)e-10
-#q_dichte = (8.15+/-0.06)e+03
-#z_dichte = (8.33+/-0.08)e+03
-#E_einseitig_q = (8.54+/-0.12)e+10
-#m = 0.03612+/-0.00013
-#b = (2.5+/-0.6)e-05
-#E_einseitig_z = (1.081+/-0.031)e+11
-#m = 0.0500+/-0.0010
-#b = 0.00014+/-0.00004
-#
-#zweiseitig quad links
-#E = (2.07+/-0.20)e+11
-#m_l = 0.00107+/-0.00010
-#b_l = (-4.4+/-1.2)e-05
-#
-#zweiseitig quad rechts
-#E = (2.26+/-0.23)e+11
-#m_r = 0.00098+/-0.00010
-#b_r = (0.1+/-1.0)e-05
-#
-#E_qz = (2.17+/-0.15)e+11
-#
-#zweiseitig zylinder links
-#E = (2.32+/-0.17)e+11
-#m_l = 0.00168+/-0.00012
-#b_l = (-6.0+/-1.5)e-05
-#
-#zweiseitig zylinder rechts
-#E = (2.49+/-0.15)e+11
-#m_r = 0.00156+/-0.00009
-#b_r = (-9+/-9)e-06
-#
-#E_zz = (2.41+/-0.12)e+11
-#
-#Dichten
-#q_dichte = 8.15+/-0.06
-#z_dichte = 8.33+/-0.08
+def relativError(xtheo, xexp):
+    return ((xexp - xtheo)/xexp) * 100
+
+dichte_messing = 8.4 
+E_messing_1 = 78
+E_messing_2 = 123
+E_q_einseitig = ufloat(85.4, 1.2)
+E_q_zweiseitig = ufloat(217, 15)
+E_z_einseitig = ufloat(108.1, 3.1)
+E_z_zweiseitig = ufloat(241, 12)
+
+
+print(f"delta_q_dichte = {relativError(dichte_messing, q_dichte)}")
+print(f"delta_z_dichte = {relativError(dichte_messing, z_dichte)}")
+
+print(f"von delta_q_E_einseitg = {relativError(E_messing_1, E_q_einseitig)}")
+print(f"bis delta_q_E_einseitg = {relativError(E_messing_2, E_q_einseitig)}")
+
+print(f"von delta_q_E_zweiseitig = {relativError(E_messing_1, E_q_zweiseitig)}")
+print(f"bis delta_q_E_zweiseitig = {relativError(E_messing_2, E_q_zweiseitig)}")
+
+print(f"von delta_z_E_einseitg = {relativError(E_messing_1, E_z_einseitig)}")
+print(f"bis delta_z_E_einseitg = {relativError(E_messing_2, E_z_einseitig)}")
+
+print(f"von delta_z_E_zweiseitig = {relativError(E_messing_1, E_z_zweiseitig)}")
+print(f"bis delta_z_E_zweiseitig = {relativError(E_messing_2, E_z_zweiseitig)}")

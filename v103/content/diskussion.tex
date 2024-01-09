@@ -44,7 +44,7 @@ die Messuhren auch verstellen.
 Trotz dieser Unsicherheiten könnte die Bestimmung des Materials mithilfe der ermittelten Dichten interessant sein.
 Die Dichten
 \begin{equation*}
-    \rho_Z = \qty{8.33(0.8)}{\gram\centi\meter}^{-3} \quad \quad \text{und} \quad \quad \rho_Q = \qty{8.15(0.6)}{\gram\centi\meter}^{-3}
+    \rho_{\text{Z}} = \qty{8.33(0.8)}{\gram\centi\meter}^{-3} \quad \quad \text{und} \quad \quad \rho_{\text{Q}} = \qty{8.15(0.6)}{\gram\centi\meter}^{-3}
 \end{equation*}
 ermöglichen einen Vergleich mit Literaturwerten, um das genutzte Material näher zu bestimmen.
 \begin{align*}
@@ -56,6 +56,21 @@ ermöglichen einen Vergleich mit Literaturwerten, um das genutzte Material nähe
 Die Dichten wurden der Quelle \cite{Metalldichten} entnommen, die zugehörigen E Module wurden aus den Quellen
 \cite{E_Modul_Kupfer_Messing}, \cite{E_Modul_Stahl} und \cite{E_Modul_Bronze} entnommen. 
 Mit der berechneten Dichte und der Annahme, dass die $E$ Module der Einzelmessungen genauer sind, kann für beide Stäbe 
-Messing als Material angenommen werden. Aufgrund der Tatsache, dass das $E$ Modul der einseitigen und zweiseitigen 
+Messing als Material angenommen werden. 
+Die relativen Abweichungen zu Messing sind
+\begin{align*}
+    \text{Quader Dichte: }& \qty{3.1(0.7)}{\percent} \\
+    \text{Zylinder Dichte: }& \qty{0.8(1.0)}{\percent} \\
+    \text{Quader Einseitig: }& \text{von } \qty{8.7(1.3)}{\percent} \text{ bis } \qty{-44.0(2.0)}{\percent} \\
+    \text{Zylinder Einseitig: }& \text{von } \qty{27.8(2.1)}{\percent} \text{ bis } \qty{-13.8(3.3)}{\percent} \\
+    \text{Quader Zweiseitig: }& \text{von } \qty{64.1(2.5)}{\percent} \text{ bis } \qty{43(4)}{\percent} \\
+    \text{Zylinder Zweiseitig: }& \text{von } \qty{67.6(1.6)}{\percent} \text{ bis } \qty{49.0(2.5)}{\percent} \\
+\end{align*}
+Die relativen Abweichungen wurden wie folgt berechnet,
+\begin{equation*}
+    \frac{\increment x}{x} = \frac{x_{\text{exp}} - x_{\text{theo}}}{x_{\text{exp}}}.
+\end{equation*}
+Aufgrund der Tatsache, dass das $E$ Modul der einseitigen und zweiseitigen 
 Messung sich stark Unterscheiden, können andere Materialien nicht ausgeschlossen werden. Vorallem da die beiden Stäbe 
 vom aussehen auf Unterschiedliche Materialien deuten.
+
