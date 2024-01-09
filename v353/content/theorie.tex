@@ -1,2 +1,84 @@
 \section{Theorie}
 \label{sec:Theorie}
+
+Im Folgenden soll das Verhalten eines Systems betrachtet werden, das
+durch Folgende Differentialgleichung beschrieben wird
+\begin{equation}
+    \dot{x} = c(x - x_{\infty} ).
+    \label{eqn:relax}
+\end{equation}
+Diese Differentialgleichung kann durch Integration gelöst werden. Mit der Anfangsbedingung
+$x(0) = x_0$ ergibt sich die Lösung zu
+\begin{equation}
+    x(t) = x_{\infty} + \left(x_0 - x_{\infty}\right) \, \exp\l(c \, t\r).
+    \label{eqn:relax_loesung}
+\end{equation}
+Es handelt sich also um ein System, welches für $c \less 0$ exponentiell gegen den Stationären
+Zustand $x = x_{\infty}$ strebt.
+
+\subsection{Auf- und Entladevorgänge des RC-Kreises}
+Ein Beispiel für ein solches System ist ein $RC$-Kreis, welcher in \autoref{fig:rc} dargestellt
+ist.
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.6 \textwidth]{figures/rc.png}
+    \caption{Entladung(Stellung 1) und Aufladung(Stellung 2) eines $RC$-Kreises.}
+    \label{fig:rc}
+\end{figure}
+
+Mithilfe der Kirchhoff'schen Gesetze ergibt sich die DGL für die Spannung $U_C(t)$ über demKondensator zu
+\begin{equation*}
+    \dot{U_C} = -\frac{1}{RC} \, U_C.
+\end{equation*} 
+Dies entspricht der Form von \autoref{eqn:relax}, wobei $U_{C,\text{\infty}} = 0$. Mit \autoref{eqn:relax_loesung} ist somit die Lösung gefunden. Dabei sind die Anfangsbedingungen 
+\begin{align*}
+    \text{Aufladen:}& \quad U_C(0) = U_0 \quad \text{und} \\
+    \text{Entladen}& \quad U_C(0) = 0.
+\end{align*}
+Die Lösungen für den Auflade- und Endladeprozess sind somit 
+\begin{align}
+    \text{Aufladen:}& \quad U_C(t) = U_0 \, \exp\l(-\frac{t}{R\,C}\r) \quad \text{und} \label{eqn:aufladen}\\
+    \text{Entladen}& \quad U_C(t) = U_0 \, \left(1 - \exp\l(-\frac{t}{R\,C}\r)\right). \label{eqn:entladen}
+\end{align}
+Es wird die Zeitkonstante $\tau = R\,C$ definiert. Sie gibt an, nach welcher Zeit $U_0$ auf 
+den $\E$-ten Teil gefallen ist. 
+
+\subsection{Der getriebene RC-Kreis}
+Es soll nun ein $RC$-Kreis betrachtet werden, an dem eine sinusförmige Spannung 
+\begin{equation*}
+    U(t) = U_0 \, \cos(\omega \,t)
+\end{equation*}
+angelegt wird. In \autoref{fig:sin} ist ein solcher Schaltkreis dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.6 \textwidth]{figures/rcsin.png}
+    \caption{Getriebener $RC$-Kreise.}
+    \label{fig:sin}
+\end{figure}
+
+Die Kirchhoff'schen Gesetze ergeben
+\begin{align*}
+    U(t) = U_R(t) + U_C(t).
+\end{align*}
+Zur Lösung der DGL wird folgender Ansatz gemacht
+\begin{equation*}
+    U_C(t) = A(\omega) \, \cos(\omega \, t + \varphi(\omega)).
+\end{equation*}
+Einsetzen des Ansatzes in die DGL ergibt für die Phase und Amplitude der Kondensatorspannung
+\begin{align}
+    \varphi(\omega) &= \arctan(-\omega \, R \, C) \quad \text{und} \label{eqn:phi}\\
+    A(\omega) &= \frac{U_0}{\sqrt{1+\omega^2 \, R^2 \, C^2}}. \label{eqn:amplitude}
+\end{align}
+Es gilt
+\begin{align*}
+    \lim_{\omega \to 0} A(\omega) &= U_0 \quad \text{und}\\
+    \lim_{\omega \to \infty} A(\omega) &= 0.
+\end{align*}
+Am Kondensator werden also hochfrequente Schwingungen geblockt, während niederfrequente Schwingungen den Kondensator
+nahezu ungestört passieren. Er wirkt als Tiefpass. Grund dafür ist der Scheinwiderstand des Kondensators. Außerdem gilt
+\begin{align*}
+    \lim_{\omega \to 0} \varphi(\omega) &= 0\quad \text{und}\\
+    \lim_{\omega \to \pm\infty} \varphi(\omega) &= \frac{\pi}{2}.
+\end{align*}
+Die Phasenverschiebung wächst von $0$ an mit steigender Frequenz, da die Periodendauer der Erregerfrequenz sich der Größenordnung von $\tau$ nähert und somit die Entladevorgänge die Schwingung wesentlicher beeinflussen. Dabei kann
+eine Phasenverschiebung von $\sfrac{\pi}{2}$ nicht überschritten werden.
