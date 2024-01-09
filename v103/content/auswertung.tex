@@ -35,7 +35,7 @@
 %    \end{center}
 %\end{wrapfigure}
 
-In \autoref{tab:zylinder}und \autoref{tab:quader} werden Kennwerte der verwendeten Stäbe aufgeführt.
+In \autoref{tab:zylinder} und \autoref{tab:quader} werden Kennwerte der verwendeten Stäbe aufgeführt.
 Dabei ist $d$ der Durchmesser, $a$ die Seitenlänge, $L$ die Länge und $m$ die Masse. Außerdem wird $I$ das Flächenträgheitsmoment,
 durch \autoref{eqn:I_z} bzw. \autoref{eqn:I_q} berechnet. Da die Parameter
 dieser Größe fehlerbehaftet sind, wird mithilfe der Gaußschen Fehlerfortpflanzung, gemäß \autoref{eqn:Gauss},  die
@@ -84,7 +84,7 @@ Messunsicherheit der Größen errechnet.
 \end{table}
 
 \subsection{Bestimmung des Elastizitätsmoduls mithilfe einer einseitigen Einspannung}
-\subsubsection{Für einen zylindrischen Stab}
+\subsubsection{Für einen zylindrischen Stab} \label{subsec:emodul}
 Es sollen im Folgenden die Messwerte der Durchbiegung $D$ bei einseitiger Einspannung,
 welche in \autoref{tab:zeinseitig} aufgeführt 
 sind, mit \autoref{eqn:einseitig} verglichen werden.Dabei wurde ein Gewicht von $m = \qty{551.8(0.1)}{\gram}$
@@ -118,7 +118,6 @@ an die linke Seite des Stabes gehängt.
     \end{tblr}
 \end{table}
 
-
 Dazu werden die $x$-Werte wie folgt transformiert
 \begin{equation*}
     x \rightarrow \left(L\,x^2 - \sfrac{x^3}{3}\right) \quad \text{für} \quad 0 \leq x \leq L.
@@ -132,17 +131,17 @@ Damit ist das Elastizitätsmodul $E$ bestimmt. In \autoref{tab:zylinder}
 sind die Kenngrößen des zylindrischen Stabes angegeben. Von der Größe $L$ ist die Länge der Einspannungen 
 $\qty{5.750(0.007)}{\centi\meter}$ abzuziehen, sodass $L = \qty{53.35(0.1)}{\centi\meter}$ ist. Die lineare
 Regressionen ist in \autoref{fig:zlinreg} 
-dargestellt.
+dargestellt
 \begin{figure}
     \centering
     \includegraphics{build/z_einseitig.pdf}
     \caption{Lineare Regression der Messwerte von $D$ des zylindrischen Stabes.}
     \label{fig:zlinreg}
 \end{figure}
-
-Die linearen Regression liefert
+\newpage
+und liefert
 \begin{align*}
-    a &= \qty{5.0(0.1)e-2}{\meter}^{-2} & &\text{und} & b &= \qty{1.4(0.4)e-4}{\meter} \\
+    a &= \qty{5.0(0.1)e-2}{\meter}^{-2} & &\text{und} & b &= \qty{1.4(0.4)e-4}{\meter}. \\
 \end{align*}
 
 Der Elastizitätsmodul ergibt sich somit zu 
@@ -150,11 +149,13 @@ Der Elastizitätsmodul ergibt sich somit zu
     E = \qty{1.081(0.031)e11}{\pascal}. 
 \end{equation*}
 
+\newpage
 \subsubsection{Für einen quadratischen Stab}
-Es sollen im Folgenden die Messwerte der Durchbiegung $D$ bei einseitiger Einspannung,
+Es werden nun die Messwerte der Durchbiegung $D$ bei einseitiger Einspannung,
 welche in \autoref{tab:qeinseitig} aufgeführt 
-sind, mit \autoref{eqn:einseitig} verglichen werden.Dabei wurde ein Gewicht von $m = \qty{551.1(0.1)}{\gram}$
-an die linke Seite des Stabes gehängt.
+sind, mit \autoref{eqn:einseitig} verglichen. Dazu wird in Analogie zu \autoref{subsec:emodul} vorgegangen. 
+Das genutzte Gewicht besitzt die Masse $m = \qty{551.1(0.1)}{\gram}$ und die Länge $L$ des Stabes abzüglich der Einspannung 
+ergibt sich zu $L = \qty{60.15(0.1)}{\centi\meter}-\qty{5.865(0.007)}{\centi\meter}= \qty{54.28(0.1)}{\centi\meter}$.
 \begin{table}
     \centering
     \caption{Messwerte der Durchbiegung $D$ eines quadratischen Stabes bei einseitiger Einspannung.}
@@ -185,43 +186,28 @@ an die linke Seite des Stabes gehängt.
     \end{tblr}
 \end{table}
 
-
-Dazu werden die $x$-Werte wie folgt transformiert
-\begin{equation*}
-    x \rightarrow \left(L\,x^2 - \sfrac{x^3}{3}\right) \quad \text{für} \quad 0 \leq x \leq L.
-\end{equation*}
-Diese Transformation bewirkt,  dass \autoref{eqn:einseitig} in den transformierten $x$-Werten linear ist. 
-Es kann somit durch eine lineare Regression die Steigung $a$ bestimmt werden, die gegeben ist durch 
-\begin{equation*}
-    a = \frac{F}{2 \, E \, I} \, \Leftrightarrow \, E = \frac{m \, g}{2 \, a \, I}
-\end{equation*}
-Damit ist das Elastizitätsmodul $E$ bestimmt. In \autoref{tab:quader} 
-sind die Kenngrößen des quadratischen Stabes angegeben. Von der Größe $L$ ist die Länge der Einspannungen 
-$\qty{5.865(0.007)}{\centi\meter}$ abzuziehen, sodass $L = \qty{54.28(0.1)}{\centi\meter}$ ist. Die lineare
-Regressionen ist in \autoref{fig:qlinreg} 
-dargestellt. Die linearen Regression liefert
-\begin{align*}
-    a &= \qty{3.612(0.013)e-2}{\meter}^{-2} & &\text{und} & b &= \qty{2.5(0.6)e-5}{\meter} \\
-\end{align*}
-
+Die lineare Regressionen ist in \autoref{fig:qlinreg} 
+dargestellt
 \begin{figure}
     \centering
     \includegraphics{build/q_einseitig.pdf}
     \caption{Lineare Regression der Messwerte von $D$ des quadratischen Stabes.}
     \label{fig:qlinreg}
 \end{figure}
-
+und liefert
+\begin{align*}
+    a &= \qty{3.612(0.013)e-2}{\meter}^{-2} & &\text{und} & b &= \qty{2.5(0.6)e-5}{\meter}.
+\end{align*}
 Der Elastizitätsmodul ergibt sich somit zu 
 \begin{equation*}
     E = \qty{8.54(0.12)e10}{\pascal}.
 \end{equation*}
-
+\newpage
 \subsection{Bestimmung des Elastizitätsmoduls mithilfe einer zweiseitigen Einspannung}
-\subsubsection{Für einen zylindrischen Stab}
-Es sollen im Folgenden die Messwerte der Durchbiegung $D$ bei beidseitiger Einspannung,
-welche in \autoref{tab:zzweiseitig} aufgeführt 
-sind, mit \autoref{eqn:zweiseitig} verglichen werden.Dabei wurde ein Gewicht von $m = \qty{954.3(0.1)}{\gram}$
-an die Mitte des Stabes gehängt.
+\subsubsection{Für einen zylindrischen Stab} \label{subsec:zweiseitig}
+In \autoref{tab:zzweiseitig} sind die
+Messwerte der Durchbiegung $D$ bei beidseitiger Einspannung aufgeführt, wobei ein Gewicht von $m = \qty{954.3(0.1)}{\gram}$ 
+an die Mitte des Stabes gehängt wurde. Die Messwerte werden im Folgenden mit \autoref{eqn:zweiseitig} verglichen.
 \begin{table}
     \centering
     \caption{Messwerte der Durchbiegung $D$ eines zylindrischen Stabes bei beidseitiger Einspannung.}
@@ -259,15 +245,13 @@ Dazu werden die $x$-Werte wie folgt transformiert
     x \rightarrow \left(3\,L^2\,x-4\,x^3\right) \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2}\\
     x \rightarrow \left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \quad &\text{für} \quad \frac{L}{2} \less x \leq L.
 \end{align*}
-Diese Transformation bewirkt, dass \autoref{eqn:zweiseitig} in den transformierten $x$-Werten linear ist. 
-Es kann somit durch eine lineare Regression die Steigung $a$ bestimmt werden, die gegeben ist durch 
+Es kann somit durch eine lineare Regression die Steigung $a$ bestimmt werden, aus dem sich das Elastizitätsmodul wie folgt bestimmen lässt
 \begin{equation*}
-    a = \frac{F}{48 \, E \, I} \, \Leftrightarrow \, E = \frac{m \, g}{48 \, a \, I}
+    a = \frac{F}{48 \, E \, I} \, \Leftrightarrow \, E = \frac{m \, g}{48 \, a \, I}.
 \end{equation*}
-Damit ist das Elastizitätsmodul $E$ bestimmt. In \autoref{tab:zylinder} 
-sind die Kenngrößen des zylindrischen Stabes angegeben. Von der Größe $L$ ist die Länge der Einspannungen 
-$\qty{3.370(0.007)}{\centi\meter}$ abzuziehen, sodass $L = \qty{55.73(0.1)}{\centi\meter}$ ist. Die linearen 
-Regressionen sind in \autoref{fig:linregl} und \autoref{fig:linregr} dargestellt.
+Wobei $L = \qty{59.1(0.01)}{\centi\meter} - \qty{3.370(0.007)}{\centi\meter}= \qty{55.73(0.1)}{\centi\meter}$.
+Die linearen Regressionen für die beiden Stabseiten sind in \autoref{fig:linregl} 
+und \autoref{fig:linregr} dargestellt.
 \begin{figure}
     \centering
     \includegraphics{build/zzweiseitig_l.pdf}
@@ -297,10 +281,10 @@ Der Mittelwert für den Elastizitätsmodul ergibt sich somit zu
 \end{equation*}
 
 \subsubsection{Für einen quadratischen Stab}
-Es sollen im Folgenden die Messwerte der Durchbiegung $D$ bei beidseitiger Einspannung,
-welche in \autoref{tab:qzweiseitig} aufgeführt 
-sind, mit \autoref{eqn:zweiseitig} verglichen werden. Dabei wurde ein Gewicht von $m = \qty{953.9(0.1)}{\gram}$
-an die Mitte des Stabes gehängt.
+Die Messwerte der Durchbiegung $D$ sind in \autoref{tab:qzweiseitig} aufgeführt 
+und werden nun mit \autoref{eqn:zweiseitig} verglichen. Es wird in Analogie zu \autoref{subsec:zweiseitig} vorgegangen.
+Das Gewicht der Masse beträgt $m = \qty{953.9(0.1)}{\gram}$ und die Länge des Stabes abzüglich der Einspannung beträgt
+$L = \qty{60.15(0.1)}{\centi\meter}-\qty{4.780(0.007)}{\centi\meter}= \qty{55.37(0.01)}{\centi\meter}$.
 \begin{table}
     \centering
     \caption{Messwerte der Durchbiegung $D$ eines quadratischen Stabes bei beidseitiger Einspannung.}
@@ -332,21 +316,7 @@ an die Mitte des Stabes gehängt.
         \bottomrule
     \end{tblr}
 \end{table}
-
-Dazu werden die $x$-Werte wie folgt transformiert
-\begin{align*}
-    x \rightarrow \left(3\,L^2\,x-4\,x^3\right) \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2}\\
-    x \rightarrow \left(4\,x^3-12\,L\,x^2+9\,L^2\,x-L^3\right) \quad &\text{für} \quad \frac{L}{2} \less x \leq L.
-\end{align*}
-Diese Transformation bewirkt, dass \autoref{eqn:zweiseitig} in den transformierten $x$-Werten linear ist. 
-Es kann somit durch eine lineare Regression die Steigung $a$ bestimmt werden, die gegeben ist durch 
-\begin{equation*}
-    a = \frac{F}{48 \, E \, I} \, \Leftrightarrow \, E = \frac{m \, g}{48 \, a \, I}
-\end{equation*}
-Damit ist das Elastizitätsmodul $E$ bestimmt. In \autoref{tab:quader} 
-sind die Kenngrößen des zylindrischen Stabes angegeben. Von der Größe $L$ ist die Länge der Einspannungen 
-$\qty{4.780(0.007)}{\centi\meter}$ abzuziehen, sodass $L = \qty{55.37(0.1)}{\centi\meter}$ ist. Die linearen 
-Regressionen sind in \autoref{fig:qlinregl} 
+Die linearen Regressionen sind in \autoref{fig:qlinregl} 
 und \autoref{fig:qlinregr} dargestellt.
 \begin{figure}
     \centering
@@ -375,7 +345,7 @@ Der Mittelwert für den Elastizitätsmodul ergibt sich somit zu
 \begin{equation*}
     \overline{E} = \qty{2.17(0.15)e11}{\pascal}.
 \end{equation*}
-
+\newpage
 \subsection{Bestimmung der Dichte}
 \subsubsection{Für einen zylindrischen Stab}
 Die Dichte $\rho$ eines zylindrischen Stabes ergibt sich zu

@@ -63,7 +63,7 @@ Eine Möglichkeit einen Metallstab zu biegen ist in \autoref{fig:einseitig} darg
 \end{figure}
 Eine Kraft $F$ greift an der nicht eingespannten Seite des Stabes an. Dies führt zu einer
 Durchbiegung $D(x)$, wobei $D$ den Abstand der Oberseite des Stabes vom unbelasteten zum belasteten Zustand misst und
-$x$dem Abstand zur Einspannung entspricht. Es soll nun die Funktion $D(x)$ theoretisch hergeleitet
+$x$ dem Abstand zur Einspannung entspricht. Es soll nun die Funktion $D(x)$ theoretisch hergeleitet
 werden, um daraus einen Zusammenhang für das Elastizitätsmodul zu erhalten.
 
 Es soll dazu eine Querschnittsfläche $Q$ des Stabes betrachtet werden, welche sich im Abstand
@@ -81,22 +81,22 @@ sind diese Normalspannungen $\sigma$ dargestellt.
 Den Stab durchzieht eine \textbf{neutrale Faser} in welcher keine Normalspannungen wirken.
 Diese Faser ist in \autoref{fig:Normalspannung}
 gestrichelt eingezeichnet. Von ihr aus wird das aufgrund der Normalspannungen auftretende 
-Drehmoment $M_{\sigma}$ definiert:
+Drehmoment $M_{\sigma}$ definiert als
 \begin{equation*}
     M_{\sigma} = \int_Q y \, \sigma(y) \, \dif{q}.
 \end{equation*}
 $y$ entspreche dabei dem Abstand eines Flächenelements auf $Q$ zur neutralen Faser.
-Im Drehmomentgleichgewicht gilt:
+Im Drehmomentgleichgewicht gilt
 \begin{equation*}
     M_F = M_{\sigma}.
 \end{equation*}
 Der Hebelarm von $F$ an Q ist bei einer einseitigen Einspannung $L-x$. Somit gilt
 \begin{equation}
-    F(L-x) = \int_Q y \, \sigma(y) \, \dif{q}
+    F(L-x) = \int_Q y \, \sigma(y) \, \dif{q}.
     \label{eqn:gleichweicht}
 \end{equation}
 Nun wird die Zugspannung mithilfe des Hookeschen Gesetzes nach \autoref{eqn:hook}
-berechnet:
+berechnet zu
 \begin{equation*}
     \sigma(y) = E \, \frac{\delta x}{\increment \, x}.
 \end{equation*}
@@ -109,7 +109,7 @@ Für $\delta x$ folgt somit
     \implies \sigma(y) &= E \, \frac{y}{R}.
 \end{align*}
 Aus der Differentialgeometrie ist eine Näherung bei kleinen Kurvenkrümmungen ($R \gg 1$) für $\sfrac{1}{R}$
-bekannt:
+bekannt
 \begin{equation*}
     \frac{1}{R} \approx \frac{\symup{d}^2 \, D}{\dif{x}^2}, \quad \text{falls} \quad \left(\frac{\dif{D}}{\dif{x}}\right)^2 \ll 1.
 \end{equation*}
@@ -130,19 +130,19 @@ Dabei ist
 \end{equation*}
 das sogenannte \textbf{Flächenträgheitsmoment}. In diesem Versuch werden ein zylindrischer Stab mit Durchmesser
 $d$ und ein quadratisch Stab mit Seitenlänge $a$ verwendet. Für diese Geometrien ergibt sich $I$ um die
-Rotationsachse zu:
+Rotationsachse zu
 \begin{align}
-    I_{\text{Zylinder}} &= \frac{\pi \, d^4}{64} \label{eqn:I_z}\\
+    I_{\text{Zylinder}} &= \frac{\pi \, d^4}{64} \label{eqn:I_z} \quad \text{und} \\
     I_{\text{Rechteck}} &= \frac{a^4}{12} \label{eqn:I_q}.
 \end{align}
 Durch zweifache Integration von \autoref{eqn:dgl} 
 mit den Integrationskonstanten 
 \begin{align*}
-    D(0) &= 0 \\ 
-    \left.\frac{\dif{D}}{\dif{x}}\right\rvert_{x=0}&=0
+    D(0) &= 0 &&\text{und}&
+    \left.\frac{\dif{D}}{\dif{x}}\right\rvert_{x=0}&=0,
 \end{align*}
 die sich aus der Überlegung ergeben, dass der Stab horizontal eingespannt ist 
-und die Durchbiegung an der Einspannung null ist, folgt für $D$
+und die Durchbiegung an der Einspannung null ist, folgt für
 \begin{equation}
     D(x) = \frac{F}{2\,E\,I} \, \left(L\,x^2 - \frac{x^3}{3}\right).
     \label{eqn:einseitig}
@@ -171,16 +171,16 @@ $(L-x)$. Somit kann das Drehmoment $M_F$ auf $Q$ geschrieben werden als
 
 Es folgt für das Drehmomentgleichgewicht aus \autoref{eqn:dgl}
 \begin{align*}
-    \frac{\symup{d}^2 \, D}{\dif{x}^2} = \frac{F}{2\, E \, I} \, x \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2} \\
+    \frac{\symup{d}^2 \, D}{\dif{x}^2} = \frac{F}{2\, E \, I} \, x \quad &\text{für} \quad 0 \leq x \leq \frac{L}{2} \quad \text{und} \\
     \frac{\symup{d}^2 \, D}{\dif{x}^2} = - \frac{F}{2 \, E \, I} \, (L-x) \quad &\text{für} \quad \frac{L}{2} \less x \leq L. 
 \end{align*}
 Durch zweifache Integration dieser Gleichungen ergeben sich Ausdrücke für $D(x)$. Dabei wird für die Bestimmung der 
-auftretenden Integrationskonstanten folgende Bedingungen genutzt
+auftretenden Integrationskonstanten die folgende Bedingungen
 \begin{align*}
-    \left. \frac{\dif{D}}{\dif{x}} \right\rvert_{x = \frac{L}{2}} &= 0 \\
-    D(L) = D(0) &= 0.
+    \left. \frac{\dif{D}}{\dif{x}} \right\rvert_{x = \frac{L}{2}} &= 0 &&\text{und}&
+    D(L) = D(0) &= 0
 \end{align*}
-Es folgt damit 
+genutzt. Es folgt damit 
 \begin{equation}
     D(x) = 
     \begin{dcases}
