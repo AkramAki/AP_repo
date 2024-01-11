@@ -53,14 +53,16 @@ print(f"RC_a = {1/a}")
 # fit for tau
 params = ucurve_fit(Amp, f, A)
 ax.clear()
-f_plot = np.linspace(f[0], f[-1])
+f_plot = np.linspace(f[0], f[-1], 200)
 ax.set(
-    xlabel=r"$f \mathbin{/} \unit{\hertz}$",
+    xlabel=r"$f \mathbin{/} \unit{\kilo\hertz}$",
     ylabel=r"$\frac{U_C}{U_0}$",
 )
 ax.set_yscale("log")
-ax.plot(f_plot, unp.nominal_values(Amp(f_plot, *params)), label="Fit")
-ax.errorbar(f, unp.nominal_values(A), yerr=unp.std_devs(A), fmt="x", label="Messwerte")
+ax.plot(1e-3 * f_plot, unp.nominal_values(Amp(f_plot, *params)), label="Fit")
+ax.errorbar(
+    1e-3 * f, unp.nominal_values(A), yerr=unp.std_devs(A), fmt="x", label="Messwerte"
+)
 ax.legend()
 fig.savefig("build/rc_fit.pdf")
 print(f"RC_a = {params[0]}")
