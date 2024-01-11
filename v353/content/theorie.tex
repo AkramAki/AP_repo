@@ -22,13 +22,13 @@ ist.
 \begin{figure}
     \centering
     \includegraphics[width = 0.6 \textwidth]{figures/rc.png}
-    \caption{Entladung(Stellung 1) und Aufladung(Stellung 2) eines $RC$-Kreises.}
+    \caption{Entladung(Stellung 1) und Aufladung(Stellung 2) eines $RC$-Kreises \cite{Versuchsanleitung}.}
     \label{fig:rc}
 \end{figure}
 
 Mithilfe der Kirchhoff'schen Gesetze ergibt sich die DGL für die Spannung $U_C(t)$ über demKondensator zu
 \begin{equation*}
-    \dot{U_C} = -\frac{1}{RC} \, U_C.
+    \dot{U}_C = -\frac{1}{RC} \, U_C.
 \end{equation*} 
 Dies entspricht der Form von \autoref{eqn:relax}, wobei $U_{C,\text{\infty}} = 0$. Mit \autoref{eqn:relax_loesung} ist somit die Lösung gefunden. Dabei sind die Anfangsbedingungen 
 \begin{align*}
@@ -52,14 +52,14 @@ angelegt wird. In \autoref{fig:sin} ist ein solcher Schaltkreis dargestellt.
 \begin{figure}
     \centering
     \includegraphics[width = 0.6 \textwidth]{figures/rcsin.png}
-    \caption{Getriebener $RC$-Kreise.}
+    \caption{Getriebener $RC$-Kreise \cite{Versuchsanleitung}.}
     \label{fig:sin}
 \end{figure}
 
-Die Kirchhoff'schen Gesetze ergeben
-\begin{align*}
-    U(t) = U_R(t) + U_C(t).
-\end{align*}
+Aus den Kirchhoff'schen Gesetze ergibt sich
+\begin{align}
+    U(t) = U_R(t) + U_C(t). \label{eqn:kirchhoff}
+\end{align}
 Zur Lösung der DGL wird folgender Ansatz gemacht
 \begin{equation*}
     U_C(t) = A(\omega) \, \cos(\omega \, t + \varphi(\omega)).
@@ -82,3 +82,12 @@ nahezu ungestört passieren. Er wirkt als Tiefpass. Grund dafür ist der Scheinw
 \end{align*}
 Die Phasenverschiebung wächst von $0$ an mit steigender Frequenz, da die Periodendauer der Erregerfrequenz sich der Größenordnung von $\tau$ nähert und somit die Entladevorgänge die Schwingung wesentlicher beeinflussen. Dabei kann
 eine Phasenverschiebung von $\sfrac{\pi}{2}$ nicht überschritten werden.
+
+\subsection{Der Tiefpass als Integrator}
+Der Aufbau aus \autoref{fig:sin} kann unter bestimmten Voraussetzungen
+das Erregersignal $U(t)$ integrieren. Zum Verständnis dieses Phänomens wird \autoref{eqn:kirchhoff}und \autoref{eqn:amplitude}
+betrachtet. Für $\omega \gg \sfrac{1}{R\,C}$ gilt $\abs{U_C} \ll \abs{U_R}$. Somit kann $U_C$ in \autoref{eqn:kirchhoff} 
+vernachlässigt werden und es folgt
+\begin{equation*}
+    U(t) \approx U_R(t) = R\,C\,\dot{U}_C(t) \quad \Leftrightarrow \quad U_C(t) = \frac{1}{R\,C} \, \int_0^t U(t') \dif{t'}.
+\end{equation*}
