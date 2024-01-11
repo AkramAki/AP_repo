@@ -1,2 +1,55 @@
+\newpage
 \section{Durchführung}
 \label{sec:Durchführung}
+
+\subsection{Bestimmung der Zeitkonstanten im RC-Kreis}
+\begin{figure}
+    \centering
+    \includegraphics[width = 1.0 \textwidth]{figures/Zeitkonstante.PNG}
+    \caption{Schaltung zur Bestimmung der Zeitkonstante des $RC$-Kreises \cite{Versuchsanleitung}.}
+    \label{fig:Zeitkonstante}
+\end{figure}
+Im ersten Teil des Experiments wird das Aufladen und Entladen eines Kondensators beobachtet, um die Zeitkonstante zu 
+bestimmen. Die Schaltung gemäß \autoref{fig:Zeitkonstante} wird mithilfe des Tiefpasses des Oszilloskops realisiert. Der Tiefpass, in 
+diesem Fall das $RC$-Glied, wird an einen Rechteckgenerator angeschlossen. Das Oszilloskop zeigt auf Channel 1 die 
+Spannung des Rechteckgenerators und auf Channel 2 die Spannung über dem Kondensator an.
+Vor dem Aufzeichnen der Messwerte wird Channel 2 geerdet und auf Nullhöhe mit dem $y_{\text{pos}}$-Regler verschoben. 
+Anschließend wird die Erdung aufgehoben. Die Frequenz des Generators wird so gewählt, dass der Kondensator während eines 
+Tiefs der Rechteckspannung ausreichend Zeit hat, sich auf das 5 bis 10-fache seiner maximalen Amplitude zu entladen.
+Die Zeit $t = 0$ wird im Moment des Beginns des Tiefs der Rechteckspannung festgelegt. Durch Feinjustierungen wird ein 
+stabiles Bild erzeugt, und es werden etwa 13 Wertepaare $(t, U_C(t))$ aufgezeichnet.
+
+\subsection{Untersuchung der Frequenzabhängigkeit von Amplitude und Phasenverschiebung}
+Im zweiten Teil des Experiments wird die Frequenzabhängigkeit der maximalen Amplitude und der Phase untersucht. 
+Hierzu wird wieder der Tiefpass genutzt, wie in \autoref{fig:Frequenz}, der nicht alle Amplituden bestimmter Frequenzen gleichmäßig durchlässt und eine 
+Phasenverschiebung zwischen $U_C(t)$ und $U_{\text{err}}(t)$ erzeugt. Dabei ist $U_{\text{err}}(t)$ die Erregerspannung des
+Generators. Um die Frequenzabhängigkeit von $U_{{\text{C,max}}}(f)$ und den Phasen $a$ und $b$ darzustellen, 
+werden Wertepaare $(f, U_{{\text{C,max}}}(f), a, b)$ aufgenommen. Hierbei ist $f$ die Frequenz des Generators, der eine 
+Sinusspannung anlegt. $U_{{\text{C,max}}}(f)$ repräsentiert die maximale Spannung für eine bestimmte Frequenz. 
+Die Größe $a$ gibt die Phasenverschiebung zwischen zwei Peaks der beiden Sinuskurven an, und $b$ ist die Periodendauer 
+einer Sinuskurve, also eine Zeit. In \autoref{fig:a_b} ist dieser Sachverhalt nochmal klar dargestellt.
+Um die Messwerte effizient aufzuzeichnen, wird die Anzeige des Oszilloskops auf den Dual-Modus gestellt.
+Die Messungen starten bei einer sehr niedrigen Frequenz von etwa $\qty{4}{\hertz}$ und werden in größer werdenden Schritten bis auf 
+$\qty{200}{\kilo\hertz}$ erhöht. Es werden ungefähr 13 Messwerte aufgenommen.
+\begin{figure}
+    \centering
+    \includegraphics[width = 1.0 \textwidth]{figures/Frequenz.PNG}
+    \caption{Schaltung zur Bestimmung der Frequenzabhängigkeit von $U_{\text{C,max}}$ und $\varphi (f)$ 
+              im $RC$-Kreis \cite{Versuchsanleitung}.}
+    \label{fig:Frequenz}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width = 1.0 \textwidth]{figures/A_B.PNG}
+    \caption{Beispielmessung die aus \autoref{fig:Frequenz}
+             folgen kann und zugehörige Anschauung wie $a,b$ abgelesen werden können \cite{Versuchsanleitung}.}
+    \label{fig:a_b}
+\end{figure}
+
+
+\subsection{RC-Kreis als Integrator}
+Im dritten Teil des Versuchs wird die integrierende Eigenschaft eines $RC$-Kreises nachgewiesen. Hierzu werden Rechteck- und 
+Dreiecksspannungen auf einem Oszilloskop nacheinander dargestellt, wobei jeweils ein $RC$-Kreis zwischengeschaltet ist.
+Auf dem Oszilloskop werden sowohl die angeschlossene Spannung als auch die Spannung am $RC$-Kreis angezeigt.
+Um die integrierende Eigenschaft zu demonstrieren, wird die Kreisfrequenz $\omega$ groß genug gewählt, hier 
+$f = \qty{10}{\kilo\hertz}$, damit $\omega \gg \frac{1}{\tau}$ gilt, wobei $\tau$ die Zeitkonstante des $RC$-Kreises ist.
