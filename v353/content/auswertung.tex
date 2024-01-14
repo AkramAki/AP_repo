@@ -112,7 +112,7 @@ beträgt dabei $U_0 = \qty{3.8}{\volt}$.
         \toprule 
         f \mathbin{/} \unit{\hertz} & \SetCell[c=2]{c} U_C \mathbin{/} \unit{\volt} & \\
         \midrule
-        4   & 2.2     & 0.2    \\
+        4      & 2.2     & 0.2    \\
         40     & 2.1     & 0.2    \\
         100    & 1.7     & 0.2    \\
         300    & 0.7     & 0.2    \\
@@ -126,13 +126,14 @@ beträgt dabei $U_0 = \qty{3.8}{\volt}$.
         150000 & 0.0022  & 0.0001 \\
         200000 & 0.0020  & 0.0001 \\
         \bottomrule
-    \end{tblr}
+    \end{tblr} 
 \end{table}
 Die Messwerte werden nun mit \autoref{eqn:amplitude} verglichen
 \begin{equation}
+    \label{eqn:amp}
     \frac{A(\omega)}{U_0} = \frac{1}{\sqrt{1+ \omega^2\,R^2\,C^2}}.
 \end{equation}
-Dazu wird eine nicht-lineare Regression der Messwerte , welche in \autoref{fig:reg} 
+Dazu wird eine nicht-lineare Regression der Messwerte, welche in \autoref{fig:reg} 
 dargestellt ist, mithilfe der Funktion \textit{curvefit} aus der Pyhton-Bibliothek \textit{scipy} \cite{scipy} durchgeführt. 
 $\tau = R\,C$ ist dabei der Regressionsparameter.
 \begin{figure}
@@ -145,3 +146,105 @@ Der Wert von $\tau$ ergibt sich aus der Regression zu
 \begin{equation*}
     \tau = \qty{16.1(1)}{\milli\second}.
 \end{equation*}
+
+\subsection{Bestimmung von $\symbf{τ}$ mithilfe der Frequenzabhängigkeit der Phasenverschiebung}
+In \autoref{tab:phase} 
+sind die Messwerte der Größen $a, b$ und der Phasenverschiebung $\varphi$, zwischen Kondensator und Erregersignal im 
+$RC$-Kreis bei verschiedenen Erregerfrequenzen $f$ aufgeführt. Die Amplitude der Erregerspannung 
+beträgt dabei $U_0 = \qty{3.8}{\volt}$.
+Die Phasenverschiebungen berechnen sich durch 
+\begin{equation*}
+    \varphi = \frac{a}{b} \cdot 2 \pi.
+\end{equation*}
+Durch die \autoref{eqn:phi} kann folgender zusammenhang hergeleitet 
+\begin{equation}
+    \label{eqn:phi_of_f}
+    \varphi(f) = \arctan(- 2\pi \cdot f \, R \, C) \iff \tan \l(  \varphi(f)  \r) = -2\pi \cdot f \cdot \tau
+\end{equation}
+und eine Lineare Regression, mit curvefit aus der Python Bibliothek scipy \cite{scipy}, durchgeführt werden. 
+Dies liefert den Wert
+\begin{equation*}
+    \tau = \qty{1.74487e-6}{\milli\second}.
+\end{equation*}
+Die erfassten Phasenverschiebungen $\varphi$ werden in einem halblogarithmischen Diagramm gegen die 
+Frequenzen $f$, in \autoref{fig:phase}, 
+aufgetragen. Zur besseren Veranschaulichung werden drei theoretische Kurven in den Graphen eingefügt. 
+Hierbei wird die in Gleichung \ref{eqn:phi_of_f} dargestellte Beziehung verwendet. Theorie1 beruht auf dem 
+für $\tau$ berechneten Wert aus der Entladungskurve, Theorie2 nutzt die Frequenzabhängigkeit der Amplitude und Theorie3 
+macht Gebrauch von der Frequenzabhängigkeit der Phasenverschiebung.
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/Phase.pdf}
+    \caption{Vergleich der gemessenen Frequenzabhängigkeit der Phasenverschiebung zu drei theoretischen vorhersagen
+    abhängig von den drei ermittelten Zeitkonstanten $\tau$.}
+    \label{fig:phase}
+\end{figure}
+
+\begin{table}
+    \centering
+    \caption{Messung der Frequenzabhängigkeit der Kondensatorspannnungsamplitude im $RC$-Kreis.}
+    \label{tab:amp}
+    \sisetup{table-format = 1.4} 
+    \begin{tblr}{
+        colspec = {S[table-format = 6.0] S S[table-format = 3.4] S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        f \mathbin{/} \unit{\hertz} & a \mathbin{/} \unit{\milli\second} & b \mathbin{/} \unit{\milli\second} & \varphi \mathbin{/} \unit{\radian}\\
+        \midrule
+        4      & 0      & 250    &  0.0    \\
+        40     & 1.4    & 25     &  0.3519 \\
+        100    & 1.4    & 10     &  0.8796 \\
+        300    & 0.7    & 3.3    &  1.3328 \\
+        500    & 0.45   & 2      &  1.4137 \\
+        1000   & 0.22   & 1.02   &  1.3552 \\
+        2000   & 0.12   & 0.5    &  1.5080 \\
+        5000   & 0.045  & 0.2    &  1.4137 \\
+        10000  & 0.024  & 0.1    &  1.5080 \\
+        50000  & 0.0035 & 0.02   &  1.0996 \\
+        100000 & 0.0015 & 0.01   &  0.9425 \\
+        150000 & 0.0009 & 0.0067 &  0.8440 \\
+        200000 & 0.0006 & 0.005  &  0.7540 \\
+        \bottomrule
+    \end{tblr} 
+\end{table}
+
+\newpage
+
+Mithilfe der Messwerte aus \autoref{tab:amp} 
+und der \autoref{eqn:amp} 
+wird ein Polarplot mit einer Theoriekurve und Messwerten erstellt, welcher in \autoref{fig:polar} 
+abgebildet ist.
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/Polar.pdf}
+    \caption{Vergleich der gemessenen Amplitudenverhältnissabhängigkeit der Phasenverschiebung zur Theoriekurve.
+    Radialanteil = Amplitudenverhältnis $U_0$ und $U_{\text{C}}$, Winkelanteil = Phasenverschiebung $U_0$ zu $U_{\text{C}}$.}
+    \label{fig:polar}
+\end{figure}
+
+\newpage
+
+\subsection{RC-Kreis als Integrator}
+In \autoref{sec:Integrator} wurde gezeigt, dass ein RC-Kreis als Integrator 
+genutzt werden kann, falls $\omega \gg \sfrac{1}{RC}$.
+Eine Durchführung wie in \autoref{sec:durchfuehrung_Integrator} erläutert, 
+liefert die Bilder
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.8 \textwidth]{figures/DreiecksSpannung.jpg}
+    \caption{Integration einer Dreieckspannung durch den RC-Kreis.}
+    \label{fig:Dreieck}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.8 \textwidth]{figures/SinusSpannung.jpg}
+    \caption{Integration einer Sinusspannung durch den RC-Kreis.}
+    \label{fig:Sinus}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.8 \textwidth]{figures/RechtecksSpannung.jpg}
+    \caption{Integration einer Rechteckspannung durch den RC-Kreis.}
+    \label{fig:Rechteck}
+\end{figure} 

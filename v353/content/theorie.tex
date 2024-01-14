@@ -84,10 +84,11 @@ Die Phasenverschiebung wächst von $0$ an mit steigender Frequenz, da die Period
 eine Phasenverschiebung von $\sfrac{\pi}{2}$ nicht überschritten werden.
 
 \subsection{Der Tiefpass als Integrator}
+\label{sec:Integrator}
 Der Aufbau aus \autoref{fig:sin} kann unter bestimmten Voraussetzungen
 das Erregersignal $U(t)$ integrieren. Zum Verständnis dieses Phänomens wird \autoref{eqn:kirchhoff}und \autoref{eqn:amplitude}
 betrachtet. Für $\omega \gg \sfrac{1}{R\,C}$ gilt $\abs{U_C} \ll \abs{U_R}$. Somit kann $U_C$ in \autoref{eqn:kirchhoff} 
 vernachlässigt werden und es folgt
 \begin{equation*}
     U(t) \approx U_R(t) = R\,C\,\dot{U}_C(t) \quad \Leftrightarrow \quad U_C(t) = \frac{1}{R\,C} \, \int_0^t U(t') \dif{t'}.
-\end{equation*}
+\end{equation*} 
