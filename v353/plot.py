@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from ucurve_fit import ucurve_fit
 import uncertainties.unumpy as unp
+import scipy.optimize
 
 
 # functions
@@ -79,7 +80,7 @@ omega = 2 * np.pi * f
 
 #Tau is -RC
 def function(omega, tau):
-    return omega * tau
+    return np.arctan(omega * tau)
 
 def phi_of_f(f, tau):
     return np.arctan(-2 * np.pi * f * tau) 
@@ -88,8 +89,8 @@ def f_of_phi(phi, tau):
     return np.tan(phi)/(-2 * np.pi * tau)
 
 # curvefit for tau
-params = ucurve_fit(function, omega, tanPhi)
-tau_3 = unp.nominal_values(-params[0])
+params, _ = scipy.optimize.curve_fit(function, omega, phi)
+tau_3 = -params[0]
 print("params  ", params)
 
 fig, ax = plt.subplots(layout="constrained")
