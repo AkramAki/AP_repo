@@ -1,2 +1,44 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+Im folgenden werden die bestimmten Werte von $\tau$ diskutiert, welche in \autoref{tab:tau} dargestellt sind.
+\begin{table}[H]
+    \centering
+    \caption{Die experimentell über drei verschiedene Methoden bestimmten Werte für $\tau$ des genutzten Oszilloskops.}
+    \label{tab:tau}
+    \begin{tblr}{
+        colspec = {c c c},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \tau_1 \mathbin{/} \unit{\milli\second} & \tau_2 \mathbin{/} \unit{\milli\second} & \tau_3 \mathbin{/} \unit{\milli\second} \\
+        \midrule
+        \qty{1.31(0.04)}{\milli\second} & \qty{16.1(0.1)}{\milli\second} & \qty{1.75}{\milli\second} \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Die Verwendung des Oszilloskops gestaltete sich aufgrund von Schwierigkeiten beim Ablesen von Spannungen und Zeiten als
+herausfordernd. Insbesondere bei niedrigen Frequenzen war die Beobachtung beeinträchtigt, da sich praktisch nur ein sich 
+langsam bewegender Punkt auf dem Bildschirm abbildete, welcher nacheinander die Generator- und Kondensatorspannung zeichnete.
+Dies führte zu Ungenauigkeiten in den Messungen. Die gemessenen Werte für 
+$\tau_1$ und $\tau_3$ liegen in der selben Größenordnung und die Abweichung von $\qty{33.59}{\percent}$ zwischen 
+den beiden kann teilweise durch die genannte Schwierigkeite erklärt werden. Ein weiterer Grund der Abweichung sind die 
+sich nicht wie erwartet Verhaltenden Phasenverschiebungen. Diese verhielten sich für große Frequenzen $f$ nicht wie erwartet.
+Die Phasenverschiebung sollte monoton steigend gegen $\sfrac{\pi}{2}$ streben, was bis $f \thickapprox 10^4 \unit{\hertz}$ 
+ziemlich gut zusehen ist, jedoch nimmt die Phasenverschiebung dann wieder ab. Dies ist ein Indiz für einen 
+Systematischenfehler, denn wir uns nicht erklären können, welcher eine weitere Messungenauigkeit von $\tau_3$ darlegt.
+Auch nach Absprache mit dem Übungsleiter ist kein Fehler im Messvorgang aufgefallen. 
+Die Abweichung von $\tau_2$ zu den anderen beiden lässt sich aber plausibel erklären.
+Es wird vermutet, dass der genutzte Generator einen nicht vernachlässigbaren Innenwiderstand besitzt, welcher
+sich aber nicht in $\tau_1$ oder $\tau_2$ äußert. Der Innenwiderstand sorgt dafür, dass am Kondensator nicht die gesamte Spannung
+$U_0$ ankommt, selbst wenn die Frequenz, wie im Experiment, bei $\qty{4}{\hertz}$ anfängt.
+Für den ersten Versuchsteil ist die Begründung folgende, es wurde
+nur ein sich entladender Kondensator in einem nicht unendlich großen Zeitraum betrachtet, da die Frequenz des Generators niedrig genug war.
+Daraus folgt, die Messung ist unabhängig vom maximalen Betrag $U_{\text{C}}$.
+Der dritte Versuchsteil berechnet $\tau$ über die Phasenverschiebung und diese berücksichtigt nur die Position der Peaks 
+zueinander relativ zur Zeitskala, das Amplitudenverhältnis ist dabei nicht relevant. Der Wert $\tau_2$ wurde durch
+die Frequenzabhängigkeit der Kondensatorspannnungsamplitude berechnet und ist daher nicht unabhängig von $\max(U_{\text{C}})$.
+In der Auswertung wurde mit $U_0 = \qty{3.8}{\volt}$ gearbeitet, versucht man jetzt einen Wert von $U_0 = \qty{2.2}{\volt}$ zu 
+nutzen um den Innenwiderstand weg zu ''simulieren" befindet sich der neue berechnete Wert von $\tau_2$ schon in etwa in der richtigen
+Größenordnung mit $\tau_{\text{neu}} = \qty{9.2(0.4)}{\milli\second}$, was die genannte Gründe der Messungenauigkeit bekräftigt.
+Systematischefehler können hier nicht ausgeschlossen werden, da die Phasenverschiebung bereits ein Interessantes Verhalten
+aufzeigte und die Auswirkungen auf die anderen Versuchsteile nicht bekannt sind.

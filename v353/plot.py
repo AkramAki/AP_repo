@@ -17,7 +17,7 @@ def Amp(w, a):
 # get data
 t, U = np.genfromtxt("data/a.txt", unpack=True)
 f, U_C, dU_C = np.genfromtxt("data/b.txt", unpack=True)
-U_0 = 3.8
+U_0 = 3.8 
 
 # scale data
 t *= 0.5 * 1e-3
