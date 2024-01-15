@@ -93,8 +93,9 @@ def f_of_phi(phi, tau):
 
 
 # curvefit for tau
-params, _ = scipy.optimize.curve_fit(function, omega, phi)
-tau_3 = -params[0]
+#params, _ = scipy.optimize.curve_fit(function, omega, phi)
+params = ucurve_fit(function, omega, phi)
+tau_3 = unp.nominal_values(-params[0])
 print("params  ", params)
 
 fig, ax = plt.subplots(layout="constrained")
