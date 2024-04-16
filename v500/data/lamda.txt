@@ -1,0 +1,3 @@
+#wave lenghts in nm
+#violett   green   yellow   red
+405 546 579 623
