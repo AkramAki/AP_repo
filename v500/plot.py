@@ -9,6 +9,8 @@ def lin(x, m, b):
     return m * x + b
 
 
+######### a #########
+
 # data
 U, I, dI = np.genfromtxt("data/a.txt", unpack=True)
 U_linreg = np.array(U[0:21])
@@ -22,7 +24,7 @@ print(f"b = {params[1]}")
 
 # plot data
 fig, ax = plt.subplots(layout="constrained")
-ax.plot(U, I, "x", label="Messwerte")
+ax.errorbar(U, I, yerr=dI, fmt=".", label="Messwerte")
 ax.set(
     xlabel=r"$U \mathbin{/} \unit{\volt}$",
     ylabel=r"$I \mathbin{/} \unit{\nano\ampere}$",
@@ -45,3 +47,18 @@ ax.set(
 )
 ax.legend()
 fig.savefig("build/a2.pdf")
+
+######### b #########
+
+# data
+U, dU, I, dI = np.genfromtxt("data/b.txt", unpack=True)
+
+# plot data
+ax.clear()
+ax.errorbar(U, I, yerr=dI, fmt=".", label="Messwerte")
+ax.set(
+    xlabel=r"$U \mathbin{/} \unit{\volt}$",
+    ylabel=r"$I \mathbin{/} \unit{\nano\ampere}$",
+)
+ax.legend()
+fig.savefig("build/b.pdf")
