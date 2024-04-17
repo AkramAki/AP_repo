@@ -34,3 +34,52 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+\subsection{Messung der Strom-Spannungs-Kennlinie}
+Die Kalium Photozelle wurde mit der blauen Spektrallinie ($\lambda = \qty{436}{\nano\meter}$) 
+der Hg-Hochdrucklampe bestrahlt und der Photostrom bei Variation der Gegen- bzw. Beschleunigungsspannung
+gemessen. Die Messergebnisse sind in \autoref{tab:messsung_a} und
+\autoref{fig:messung_a} aufgeführt.
+\begin{table}
+    \centering
+    \caption{Messwerte der Strom-Spannungs-Kennlinie einer Kalium Photozelle.}
+    \label{tab:messsung_a}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S S S S S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        U \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\nano\ampere} & \increment I \mathbin{/} \unit{\nano\ampere} &
+        U \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\nano\ampere} & \increment I \mathbin{/} \unit{\nano\ampere} \\
+        \cmidrule[lr]{1-3} \cmidrule[lr]{4-6}
+        -1.060 & 0.00 & 0.02 & -0.25 & 5.80  & 0.20 \\
+        -1.020 & 0.10 & 0.02 & -0.20 & 6.20  & 0.20 \\
+        -1.000 & 0.14 & 0.02 & -0.15 & 6.60  & 0.20 \\
+        -0.950 & 0.29 & 0.02 & -0.10 & 7.00  & 0.20 \\
+        -0.900 & 0.46 & 0.02 & -0.05 & 4.60  & 0.20 \\
+        -0.850 & 0.68 & 0.02 & 0.00  & 7.40  & 0.20 \\
+        -0.800 & 0.92 & 0.02 & 1.00  & 13.20 & 0.60 \\
+        -0.750 & 1.20 & 0.06 & 2.00  & 19.80 & 0.60 \\
+        -0.700 & 1.50 & 0.06 & 4.00  & 36.00 & 2.00 \\
+        -0.650 & 1.92 & 0.06 & 6.00  & 46.00 & 2.00 \\
+        -0.600 & 2.28 & 0.06 & 8.00  & 56.00 & 2.00 \\
+        -0.550 & 2.76 & 0.06 & 10.00 & 62.00 & 2.00 \\
+        -0.500 & 3.10 & 0.20 & 12.00 & 68.00 & 2.00 \\
+        -0.450 & 3.60 & 0.20 & 14.00 & 72.00 & 2.00 \\
+        -0.400 & 4.00 & 0.20 & 16.00 & 76.00 & 2.00 \\
+        -0.350 & 5.00 & 0.20 & 18.00 & 80.00 & 2.00 \\
+        -0.300 & 5.40 & 0.20 & 19.00 & 82.00 & 2.00 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/a1.pdf}
+    \caption{Messwerte der Strom-Spannungs-Kennlinie einer Kalium Photozelle.}
+    \label{fig:messung_a}
+\end{figure}
+Es soll nun die Grenzspannung $U_{\text{G}}$ anhand einer Ausgleichsrechnung bestimmt werden. Dazu werden 
+nur Messwerte nahe der Grenzfrequenz in Betracht gezogen, sodass man für die Form der Strom-Spannungs-Kennlinie
+gemäß der Taylorentwicklung ein quadratisches Polynom annehmen kann. Es wird die Wurzel der Messwerte gegen die
+Spannung aufgetragen, sodass eine lineare Regression durchgeführt werden kann.
