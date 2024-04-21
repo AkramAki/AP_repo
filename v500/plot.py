@@ -9,7 +9,7 @@ def lin(x, m, b):
     return m * x + b
 
 
-#get wavelenghts
+# get wavelenghts
 violett, green, yellow, red, blue = np.genfromtxt("data/lambda.txt")
 
 ######### a #########
@@ -18,6 +18,7 @@ violett, green, yellow, red, blue = np.genfromtxt("data/lambda.txt")
 U, I, dI = np.genfromtxt("data/a.txt", unpack=True)
 U_linreg = np.array(U[0:21])
 I_linreg = unp.uarray(np.sqrt(I[0:21]), np.sqrt(dI[0:21]))
+a = [(u, i) for u, i in zip(U, I)]
 
 # linreg
 params = ucurve_fit(lin, U_linreg, I_linreg)
@@ -55,6 +56,7 @@ fig.savefig("build/a2.pdf")
 
 # data
 U, dU, I, dI = np.genfromtxt("data/b.txt", unpack=True)
+b = [(u, i) for u, i in zip(U, I)]
 
 # plot data
 ax.clear()
@@ -65,3 +67,13 @@ ax.set(
 )
 ax.legend()
 fig.savefig("build/b.pdf")
+
+ratio = []
+u = []
+for A in a:
+    for B in b:
+        if A[0] == B[0]:
+            ratio.append(A[1] / B[1])
+            u.append(A[0])
+data = np.array([u, ratio])
+np.savetxt("data/ratio.txt", np.column_stack(data), fmt="%2.2f")
