@@ -1,11 +1,34 @@
 \section{Durchführung}
 \label{sec:Durchführung}
 \subsection{Versuchsaufbau}
-Um den Photoeffekt zu Untersuchen wird der Versuchsaufbau aus \autoref{} genutzt.
-Das Licht der Hg Lampe wird mit einer Sammellinse auf den Spalt fokussiert woraufhin das passierende Licht
+\begin{figure}
+    \centering
+    \includegraphics[width =0.8\textwidth]{figures/versuchsaufbau.jpg}
+    \caption{Beschriftetes Bild des genutzten Versuchsaufbaus \cite{Versuchsanleitung}.}
+    \label{fig:aufbau}
+\end{figure}
+Um den Photoeffekt zu Untersuchen wird der Versuchsaufbau aus \autoref{fig:aufbau} genutzt.
+Das Licht der Hg-Hochdrucklampe wird mit einer Sammellinse auf den Spalt fokussiert woraufhin das passierende Licht
 durch eine weitere Sammellinse auf das Geradsichtprisma fokussiert wird. Das Geradsichtprisma bricht das Licht optisch in
 ihre einzelnen Wellenlängen auf und erlaubt, durch drehen des Armes auf der die Photozelle sitzt, dass 
 analysieren spezifischer Wellenlängen. Ein Picoamperemeter misst den Photostrom, während eine Spannungsversorgung genutzt
 wird um das Gegenfeld in der Photozelle zu steuern. 
-\subsection{Messung der Strom-Spannungs-Kennlinie}
-Zum Emmissionsspektrum der Hg Lampe befinden
+\subsection{Messung der Strom-Spannungs-Kennlinie}\label{sec:Kennlinie}
+Die Strom-Spannungs-Kennlinie wird mithilfe des blauen Lichtes der Hg-Hochdrucklampe bestimmt. 
+Sind Spannungsquelle und Picoamperemeter eingeschaltet wird das Gegenfeld so eingestellt, dass gerade so ein
+Strom von $\qty{0}{\ampere}$ gemessen wird. Daraufhin werden $(U,I)$ Wertepaare aufgenommen, wobei negative Spannungen 
+zu einem abbremsendem Gegenfeld korrespondieren. Die Spannung wird für negative Werte um kleine Inkremente
+$\increment U = \qty{0.05}{\volt}$ erhöht und für $U > \qty{0}{\volt}$ ist $\increment U = \qty{2}{\volt}$.
+\subsection{Messung der Beleuchtungsstärke}
+Die Strom-Spannungs-Kennlinie wird erneut, wie in \autoref{sec:Kennlinie}
+gemessen, jedoch nun mit einer um $\qty{50}{\percent}$ verringerten Lichtintensität und $\increment U$ Werten von $\increment U = \qty{0.2}{\volt}$ für
+$U < \qty{0}{\volt}$ und $\increment U = \qty{2}{\volt}$ für $U > \qty{0}{\volt}$
+Die Lichtintensität wird verringert indem bei einer Spannung von $\qty{20}{\volt}$, die Stromstärke $I_0$ abgelesen und 
+die Spaltbreite genau so verkleinert wird, sodass das Picoamperemeter einen Strom von $\sfrac{I_0}{2}$ anzeigt. 
+\subsection{Spektrale Abhängigkeit}
+Die Grenzspannung $I_0$ bei der kein Strom fließt soll für verschiedene Wellenlängen ermittelt werden. Dazu wird eine
+Stromspannungskennlinie, für die Unterschiedlichen Farben des Lichtes der Hg-Hochdrucklampe, um $I_0$ aufgenommen. 
+10 Wertepaare $(U,I)$ werden jeweils für die Farben Grün, Gelb und Violett gemessen für die Farbe Rot nur 6, da dieses 
+zu schwach ist um änderungen im Picoamperemeter zu bewirken. Die Inkrement Größe $\increment U$ wird, dass nach 10 Messungen
+der Strom $I$ im Bereich $\qty{0.6}{\nano\ampere}$ - $\qty{1}{\nano\ampere}$ liegt.
+\newpage
