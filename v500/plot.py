@@ -219,7 +219,8 @@ params = ucurve_fit(lin, frequence, U_grenz)
 print("Parameters for calculating h with Red")
 print(f"m = {params[0]}")
 print(f"b = {params[1]}")
-print(f"h = {params[0] * scipy.constants.e}")
+h = params[0] * scipy.constants.e
+print(f"h = {h}")
 print(f"h_lit = {scipy.constants.h}")
 f_plot = np.linspace(np.min(frequence), np.max(frequence)) 
 ax.clear()
@@ -245,5 +246,7 @@ ax.set(
     xlabel=r"$f \mathbin{/} \unit{\Hz} \cdot {10}^{14}$",
     ylabel=r"$U_{\text{Grenz}} \mathbin{/} \unit{\volt}$",
 )
-ax.legend()
+ax.legend() 
 fig.savefig("build/c_h.pdf")
+
+print(f"Relative Error of h = {np.abs(np.abs(h * 1e-14) - scipy.constants.h) / scipy.constants.h}")
