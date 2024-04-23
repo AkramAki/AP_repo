@@ -3,17 +3,30 @@ import numpy as np
 import uncertainties.unumpy as unp
 from uncertainties import ufloat
 
-#get data
+
+# theory
+def xi(dR, R, F, Q):
+    return (2 * dR * F) / (R * Q)
+
+
+# get data
 f, U, dU = np.genfromtxt("data/data1.txt", unpack=True)
 materials = ["Dy230", "Gd230", "Nd230"]
-R_ohne, R_mit, U_ohne, U_mit, U_minimiert, gewicht = np.genfromtxt("data/data2.txt", unpack=True)
-l_gesamt = ufloat(5.6, 0.1) #Länge der Probe gesamt #nach Pascal Gedächnis
-l = ufloat(5.3, 0.1) #Länge der Probe in Spule in cm
-d = ufloat(0.7, 0.1) #Durchmesser der Probe in cm
+R_ohne, R_mit, U_ohne, U_mit, U_minimiert, gewicht = np.genfromtxt(
+    "data/data2.txt", unpack=True
+)
+l_gesamt = ufloat(5.6, 0.1)  # Länge der Probe gesamt #nach Pascal Gedächnis
+l = 13.5  # Länge der Probe in Spule in mm
+d = ufloat(0.7, 0.1)  # Durchmesser der Probe in mm
+F = 86.6 * 1e-2  # Querschnittsfläche Spule in qm
+R3 = 998
+rho_w = np.array([7.8, 7.4, 7.24])  # Literaturwerte
 
-#scale data
+# scale data
+R_ohne *= 5e-3
+R_mit *= 5e-3
 
-#calculate delta R for every Material
+# calculate delta R for every Material
 gewicht = gewicht[::3]
 R_ohne = R_ohne.reshape(3, 3)
 R_mit = R_mit.reshape(3, 3)
@@ -33,3 +46,13 @@ print(delta_R)
 fig, ax = plt.subplots(layout="constrained")
 ax.plot(f, U, "x")
 fig.savefig("build/test.pdf")
+
+# calculate cross section
+Q = np.pi * (d / 2) ** 2
+V = Q * l
+rho_p = gewicht / V
+Q_real = Q * rho_p / rho_w
+
+# calculate xi
+sus = xi(delta_R, R3, F, Q_real)
+print(sus)
