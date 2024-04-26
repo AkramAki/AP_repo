@@ -1,14 +1,49 @@
 \section{Versuchsaufbau und Durchführung}
 \label{sec:Durchführung}
 
-\subsection{MFilterkurve eines Selektiv-Verstärkers}
-Um eine Störspannung bei der Messung kleiner Signalspannungen zu unterdrücken kann
-ein Selektivverstärker genutzt werden. Dieser filtert wie in \autoref{fig:filterkurve}
-dargestellt Frequenzen um die Durchlassfrequenz $\nu_0$ gaußförmig Störfrequenzen aus.
+In diesem Versuch soll die Suszeptibilität paramagnetischer Stoffe durch Minimierung einer Brückensspannung bestimmt werden.
+Problematisch bei der Messung kleiner Brückenspannungen sind immer vorhandene Störspannungen, welche einen breiten Frequenzbereich
+abdecken. Da die Signalspannung monofrequent ist, kann mithilfe eines Selektivverstärkers die Störung unterdrückt werden.
+
+\subsection{Messung der Filterkurve eines Selektivverstärkers}
+Ein Selektivverstärker ist ein Bandpassfilter, welcher Störfrequenzen, wie in \autoref{fig:filterkurve}
+dargestellt, gaußförmig um die Durchlassfrequenz $\nu_0$ filtert.
 \begin{figure}
     \centering
     \includegraphics[width =0.48\textwidth]{figures/filterkurve.jpeg}
     \caption{Filterkurve eines Selektivverstärkers. \cite{Versuchsanleitung}}
     \label{fig:filterkurve}
 \end{figure}
-Ein Maß für die Breite der Kurve ist die Güte $Q$ des Selektivverstärkers. Diese Kennzahl berechnet sich zu 
+Ein Maß für die Durchlassbreite der Filterkurve ist die Güte $Q$. Diese Kennzahl berechnet sich zu 
+\begin{equation}
+    Q = \frac{\nu_0}{\nu_+ - \nu_-},
+\end{equation}
+wobei $\nu_{\pm}$ diejenigen Frequenzen sind, bei denen die Eingangsspannung $U_{\text{E}}$ um den Faktor $\sfrac{1}{\sqrt{2}}$
+abgenommen hat. \\
+Zur Messung der Filterkurve wird der Versuchsaufbau aus \autoref{fig:aufbau_a} verwendet.
+\begin{figure}
+    \centering
+    \includegraphics[width = 0.6\textwidth]{figures/aufbau_a.jpeg}
+    \caption{Aufbau zur Messung der Filterkurve eines Selektivverstärkers.(Eigenaufnahme)}
+    \label{fig:aufbau_a}
+\end{figure}
+Dazu wird mithilfe eines Funktionengenerators (links oben) eine sinusförmige Signalspannung mit konstanter Spannungsamplitude
+auf den Selektivverstärker (links unten) mit einer Güte $Q = 20$ gelegt. Die Ausgangsspannung wird anschließend unter Variation der Signalfrequenz im Bereich von 
+$25-\qty{38}{\kilo\hertz}$ an einem Voltmeter (rechts) abgelesen. Dabei ist zu beachten, dass sich die Ausgangsspannung im Bereich der Durchlassfrequenz
+stark ändert, weshalb dort die Frequenz-Schrittweite verkleinert werden sollte.
+
+\subsection{Messung der Suszeptibilität verschiedener paramagnetischer Substanzen}
+Nun wird die Brückenschaltung aus \autoref{} verwendet um die Suszeptibilität verschiedener Substanzen zu bestimmen.
+Der Versuchsaufbau ist in \autoref{fig:aufbau_b} zu sehen.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/aufbau_b.jpeg}
+    \caption{Aufbau zur Messung der Suszeptibilität paramagnetischer Substanzen.(Eigenaufnahme)}
+    \label{fig:aufbau_b}
+\end{figure}
+Dieser ähnelt dem Aufbau aus \autoref{fig:aufbau_a}, mit dem Unterschied, dass
+die Signalspannung zuerst in die Brückenschaltung (roter Kasten) eingespeist wird und anschließend die Brückenspannung über den Selektivverstärker
+zum Voltmeter geleitet wird. Zur Messung der Suszeptibilität wird der verstellbare Widerstand der Brückenschaltung variiert, bis die Brückenspannung
+minimal ist. Anschließend wird die zu untersuchende Substanz in die Spule eingeführt und die Brückenspannung erneut minimiert.
+Für jede Substanz wird dieser Vorgang dreimal wiederholt und der jeweilige Widerstand notiert. An dieser Stelle sei angemerkt, dass in der Theorie die Brückenspannung verschwinden sollte,
+dies jedoch aufgrund von Reststörungen nicht möglich ist. Mithilfe der Widerstandsdifferenz kann die Suszeptibilität der Substanz errechnet werden.

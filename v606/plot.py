@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import uncertainties.unumpy as unp
 from uncertainties import ufloat
+from ucurve_fit import ucurve_fit
 
 
 # theory
@@ -34,6 +35,22 @@ U_ohne = U_ohne.reshape(3, 3)
 U_mit = U_mit.reshape(3, 3)
 U_minimiert = U_minimiert.reshape(3, 3)
 
+# write data
+data_R = np.array(
+    [
+        R_ohne[0][:],
+        R_mit[0][:],
+        R_ohne[0][:] - R_mit[0][:],
+        R_mit[1][:],
+        R_ohne[1][:],
+        R_ohne[1][:] - R_mit[1][:],
+        R_mit[2][:],
+        R_ohne[2][:],
+        R_ohne[2][:] - R_mit[2][:],
+    ]
+)
+np.savetxt("data/R.txt", np.column_stack(data_R), fmt="%.3f")
+
 R_ohne = np.mean(R_ohne, axis=1)
 R_mit = np.mean(R_mit, axis=1)
 U_ohne = np.mean(U_ohne, axis=1)
@@ -41,16 +58,26 @@ U_mit = np.mean(U_mit, axis=1)
 U_minimiert = np.mean(U_minimiert, axis=1)
 
 delta_R = R_ohne - R_mit
-print(delta_R)
 
 fig, ax = plt.subplots(layout="constrained")
-ax.plot(f, U, "x")
-fig.savefig("build/test.pdf")
+ax.errorbar(f, U, yerr=dU, fmt=".", label="Messwerte")
+ax.set(
+    xlabel=r"$\nu \mathbin{/} \unit{\kilo\hertz}$",
+    ylabel=r"$U \mathbin{/} \unit{\milli\volt}$",
+)
+ax.legend()
+fig.savefig("build/filterkurve.pdf")
+
+# write data
+data_mean = np.array([R_ohne, R_mit, delta_R])
+np.savetxt("data/mean.txt", np.column_stack(data_mean), fmt="%.3f")
 
 # calculate cross section
 Q = np.pi * (d / 2) ** 2
 V = Q * l
 rho_p = gewicht / V
+print(f"Q = {Q}")
+print(f"rho_p = {rho_p}")
 Q_real = Q * rho_p / rho_w
 
 # calculate xi
