@@ -1,3 +1,160 @@
 \section{Theorie}
 \label{sec:Theorie}
+\subsection{Berechnung der Suszeptibilität paramagnetischer Substanzen}
+Ein magnetische Feld mit der Flussdichte $\vec{B}$ verhält sich durch die Präsenz von Materie anders als ohne.
+Im Vakuum gilt für die Flussdichte
+\begin{equation*}
+    \vec{B} = \mu_0\vec{H},
+\end{equation*}
+dabei beschreibt $\vec{H}$ die magnetische Feldstärke und $\mu_0$ die magnetische Feldkonstante.
+Materie wird von einem externen Feld aber Magnetisiert, sodass die Flussdichte in Materie zu
+\begin{equation*}
+    \vec{B} = \mu_0\vec{H} + \vec{M}
+\end{equation*}
+wird. Die Magnetisierung ist Materie abhängig, was in dem Zusammenhang
+\begin{equation*}
+    \vec{M} = \mu_0\chi\vec{H}
+\end{equation*}
+durch die magnetische Suszeptibilität $\chi$ gegeben wird.
+Es wird zwischen zwei Arten von Magnetisierung unterschieden, dem Diamagnetismus und Paramagnetismus.
+Kurz gefasst schwächt der Diamagnetismus das innere magentische Feld, während der Paramagnetismus das Feld stärkt.
+Die Erscheinung von Diamagnetismus kann jedoch in jedem Material gezeigt werden, da er durch das Induzieren anders rum 
+gepolter magnetischer Momente entsteht, sodass $\chi$ negativ ist. Der Paramagnetismus hingegen entsteht durch nicht 
+verschwindende Drehimpulse einzelner Atome oder Moleküle und ist daher keine allgemeine Eigenschaft von Materie. 
+Die mit den Drehimpulsen gekoppelten magnetischen Momente richten sich entlang des äußeren Magnetfeldes aus und stärken
+somit das Feld. Thermische Bewegungen können die Drehimpulse stören, was zur Folge hat, dass der Paramagnetismus 
+temperaturabhängig ist. Um an die magnetische Suszeptibilität zu gelangen ist es nötig, den Drehimpuls mit den magnetischen
+Momenten zu verbinden, wozu jedoch Quantenmechanische Überlegungen gemacht werden müssen. Angefangen wird bei der sogenannten
+LS-Kopplung die den Zusammenhang
+\begin{equation*}
+    \vec{J} = \vec{L} + \vec{S}
+\end{equation*}
+für den Gesamtimpuls liefert.
+$\vec{L}$ und $\vec{S}$ beschreiben den Bahndrehimpuls und den Spin, welche sich jeweils als Vektorsumme der Einzelimpulse
+berechnen. Auch der Kern besitzt ein Drehimpuls, doch dieser ist vernachlässigbar klein. Die Quantenmechanik liefert uns
+die zu $\vec{L}$ und $\vec{S}$ gehörenden magnetischen Momente
+\begin{equation*}
+    \vec{\mu}_L = -\frac{\mu_B}{\hbar} \vec{L} \quad \text{und} \quad \vec{\mu_S} = -g_S \frac{\mu_B}{\hbar} \vec{S}.
+\end{equation*}
+Das sogenannten Bohrsche Magneton $\mu_B$ ist, mit der Elektronen Masse $m_0$, gegeben als
+\begin{equation*}
+    \mu_B = \frac{e_0\hbar}{2m_0},
+\end{equation*}
+dabei ist $g_S$ das gyromagnetische Verhältnis eines freien Elektrons.
+Das magentische Moment $\mu_J$ des gesamten Teilchens kann durch geometrische Überlegungen an \autoref{fig:Vektordiagramm} 
+bestimmt werden.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.48\textwidth]{figures/Vektordiagramm.png}
+    \caption{Vektordiagramm zur Bestimmung des gesamt Drehimpulses \cite{Versuchsanleitung}.}
+    \label{fig:Vektordiagramm}
+\end{figure}
+Der Betrag von $\mu_J$ beläuft sich zu
+\begin{equation}
+    \label{eqn:mu_J}
+    \abs{\vec{\mu}_J} = \abs{\vec{\mu}_S} \cos\alpha + \abs{\vec{\mu}_L} \cos\beta.
+\end{equation}
+Die Quantenmechanik liefert die Beträge
+\begin{align*}
+    \abs{\vec{L}} &= \sqrt{L(L+1)}\hbar\\
+    \abs{\vec{S}} &= \sqrt{S(S+1)}\hbar\\  
+    \intertext{und} 
+    \abs{\vec{J}} &= \sqrt{J(J+1)}\hbar,
+\end{align*}
+mit den Quantenzahlen $L$, $S$ und $J$.
+Aus dem Dreieck OAB in \autoref{}%fig:Vektordiagramm} 
+kann mit Hilfe eines Cosinussatzes und den zuvor bestimmten Beträgen die \autoref{eqn:mu_J}
+in die Form
+\begin{equation}
+    \label{eqn:mu_J_approx}
+    \abs{\vec{\mu}_J} \thickapprox \mu_B g_J \sqrt{J(J+1)}
+\end{equation}
+gebracht werden. Das gyromagnetische Verhältnis $g_S$ wurde der Wert 2 zugeordnet, was bis auf einen Fehler von einigen Promille
+aus der Quantenmechanik so folgt. In \autoref{eqn:mu_J_approx} wurde ein $g_J$ eingeführt, welcher sich Landé-Faktor
+nennt und durch
+\begin{equation*}
+    g_J = \frac{3J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}
+\end{equation*} 
+gegeben ist.
+Für den Spin werden aber in der Quantenmechanik noch weitere Forderungen gestellt. Dazu gilt die
+Richtungsquantelung. Der Spin kann nicht alle beliebigen Winkel zur Ausrichtung des Magnetfelds annehmen. Dies
+führt dazu, dass der in z-Richtung definierte Spinanteil nur ganze Vielfache von $\mu_B g_J$ annehmen kann. 
+Das ganzzahlige Vielfache wird die Orientierungsquantenzahl genannt. Durch den Zeeman-Effekt kommt es zur Aufspaltung der
+Energieniveaus. Die Besetzung dieser wird durch die Boltzmann-Verteilung
+\begin{equation*}
+    Z(E, T) = \exp(-\frac{E}{kT})
+\end{equation*}
+beschrieben. Es folgt somit für Hochtemperaturnäherungen das sogenannten Curie-Gesetz 
+\begin{equation*}
+    \chi = \frac{\mu_0 \mu^2_B g^2_J N J (J + 1)}{3kT}.
+\end{equation*}
+Für hinreichend hohe Temperaturen ist $\chi$ also antiproportional zur Temperatur.
+Der Gesamtdrehimpuls $\vec{J}$ hängt von der Anordnung der Elektronen ab, welche durch die sogenannten Hundschen Regeln 
+festgelegt wird. Für den Gesamtdrehimpuls gelten die drei Hundschen Regeln. Die erste besagt, dass sich der maximale Gesamtspin
+aus den einzelnen Spin zusammen addiert. Die zweite beschreibt das Gleiche für den Drehimpuls. Zuletzt wird eine
+Aussage über den Gesamtdrehimpuls getätigt. Für diesen gilt, dass er bei einer mehr als halb vollen Schale
+\begin{equation*}
+    \vec{J} = \vec{L} + \vec{S}
+\end{equation*}
+ist und bei einer weniger als halb vollen
+\begin{equation*}
+    \vec{J} = \vec{L} - \vec{S}.
+\end{equation*}
+Die Hundschen Regeln ermöglichen das bestimmen des Landé-Faktors.
 
+\subsection{Berechnung der Suszeptibilität Seltener-Erd-Verbindungen}
+Um die Suszeptibilität nicht nur theoretisch zu kennen, sondern auch messen zu können, wird in diesem Abschnitt eine Formel
+für $\chi$ an einer Messapparatur hergeleitet.
+Eine hinreichend lange Vakuum Spule mit $n$ Windungen, einer Fläche $F$ und einem Strom $I$ besitzt die Induktivität
+\begin{equation*}
+    L = \mu_0 \frac{n^2}{I}F.
+\end{equation*}
+Wird ein Material der Querschnittfläche $Q$ in die Spule geschoben, so beträgt die Induktivität
+\begin{equation*}
+    L_M = \mu_0\frac{n^2F}{I} + \chi\mu_0\frac{n^2Q}{I}.
+\end{equation*}
+Die Tatsache ermöglicht durch die Messung der Induktivität, dass bestimmen von $\chi$. Um Induktivitäten mit einer 
+hohen Auflösung zu messen wird die Brückenschaltung aus \autoref{fig:Brückenschaltung}
+verwendet.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.48\textwidth]{figures/Brueckenschaltung}
+    \caption{Verwendete Brückenschaltung zur Suszeptibilitätsmessung \cite{Versuchsanleitung}.}
+    \label{fig:Brückenschaltung}
+\end{figure}
+Für die Brückenschaltung gilt hier 
+\begin{equation}
+    \label{eqn:br_schaltung}
+    U_{\text{Br}} = \frac{r_4r_1 - r_3r_2}{(r_1+r_2)(r_3+r_4)}U_{\text{Sp}},
+\end{equation}
+wobei die $r_i$ komplexe Impedanzen beschreiben und als
+\begin{align*}
+    r_1 &= R_\text{M} + j\omega L_\text{M}\\
+    \frac{1}{r_2} &= \frac{1}{R_\text{P}} + \frac{1}{R + j\omega L}\\
+    r_3 &= R_3\\
+    r_4 &= R_4\\
+\end{align*}
+gegeben sind. Durch die Annahme, dass $R_\text{P} >> R$, $R_3 \thickapprox R_4$ und $L_\text{M} = L + \increment L$ mit 
+$\increment L << L$ vereinfacht sich der Betrag der Brückenspannung aus \autoref{eqn:br_schaltung}, zu
+\begin{equation*}
+    U_\text{Br} = \frac{\omega \mu_0 \chi n^2 Q}{4 I}  \frac{1}{\sqrt{R^2 + \omega^2  {\left( \mu_0 \frac{n^2}{I}F \right)}^2 }} U_\text{Sp}.
+\end{equation*}
+Für hinreichend große $\omega$ gilt
+\begin{equation*}
+    \chi = 4\frac{F}{Q} \frac{U_\text{Br}}{U_\text{Sp}}.
+\end{equation*}
+Wird nun die Probe in einer der Spulen rein geschoben, verändert sich die Abgleichbedingung und ist wieder erfüllt, sobald der Widerstand
+$R_3$ um $\increment R$ und $R_4$ ,wegen $R_3 + R_4 = \text{const}$,  um $-\increment R$ verändert wurden. Der Imaginärteil 
+der neuen Ableichbedingung hat nach Umformung die Gestalt
+\begin{equation*}
+    \increment R = \frac{R_3 (L_\text{M} - L)}{L + L_\text{M}}
+\end{equation*}
+und vereinfacht sich durch $L_\text{M} = L + \increment L$ mit $\increment L << L$ und einsetzen von $L$ und $\increment L$ zu
+\begin{equation*}
+    \increment R = \chi \frac{R_3}{2} \frac{Q}{F}.
+\end{equation*}
+Den oberen Term nach $\chi$ umformen ergibt
+\begin{equation}
+    \label{eqn:chi}
+    \chi = 2 \frac{\increment R}{R_3} \frac{F}{Q}.
+\end{equation}
