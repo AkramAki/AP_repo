@@ -43,7 +43,7 @@ Das sogenannten Bohrsche Magneton $\mu_B$ ist, mit der Elektronen Masse $m_0$, g
 dabei ist $g_S$ das gyromagnetische Verhältnis eines freien Elektrons.
 Das magentische Moment $\mu_J$ des gesamten Teilchens kann durch geometrische Überlegungen an \autoref{fig:Vektordiagramm} 
 bestimmt werden.
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width =0.48\textwidth]{figures/Vektordiagramm.png}
     \caption{Vektordiagramm zur Bestimmung des gesamt Drehimpulses \cite{Versuchsanleitung}.}
@@ -62,7 +62,7 @@ Die Quantenmechanik liefert die Beträge
     \abs{\vec{J}} &= \sqrt{J(J+1)}\hbar,
 \end{align*}
 mit den Quantenzahlen $L$, $S$ und $J$.
-Aus dem Dreieck OAB in \autoref{}%fig:Vektordiagramm} 
+Aus dem Dreieck OAB in \autoref{fig:Vektordiagramm} 
 kann mit Hilfe eines Cosinussatzes und den zuvor bestimmten Beträgen die \autoref{eqn:mu_J}
 in die Form
 \begin{equation}
@@ -131,11 +131,11 @@ wobei die $r_i$ komplexe Impedanzen beschreiben und als
 \begin{align*}
     r_1 &= R_\text{M} + j\omega L_\text{M}\\
     \frac{1}{r_2} &= \frac{1}{R_\text{P}} + \frac{1}{R + j\omega L}\\
-    r_3 &= R_3\\
+    r_3 &= R_3\\ 
     r_4 &= R_4\\
 \end{align*}
-gegeben sind. Durch die Annahme, dass $R_\text{P} >> R$, $R_3 \thickapprox R_4$ und $L_\text{M} = L + \increment L$ mit 
-$\increment L << L$ vereinfacht sich der Betrag der Brückenspannung aus \autoref{eqn:br_schaltung}, zu
+gegeben sind. Durch die Annahme, dass $R_\text{P} \gg R$, $R_3 \thickapprox R_4$ und $L_\text{M} = L + \increment L$ mit 
+$\increment L \ll L$ vereinfacht sich der Betrag der Brückenspannung aus \autoref{eqn:br_schaltung}, zu
 \begin{equation*}
     U_\text{Br} = \frac{\omega \mu_0 \chi n^2 Q}{4 I}  \frac{1}{\sqrt{R^2 + \omega^2  {\left( \mu_0 \frac{n^2}{I}F \right)}^2 }} U_\text{Sp}.
 \end{equation*}
@@ -149,7 +149,7 @@ der neuen Ableichbedingung hat nach Umformung die Gestalt
 \begin{equation*}
     \increment R = \frac{R_3 (L_\text{M} - L)}{L + L_\text{M}}
 \end{equation*}
-und vereinfacht sich durch $L_\text{M} = L + \increment L$ mit $\increment L << L$ und einsetzen von $L$ und $\increment L$ zu
+und vereinfacht sich durch $L_\text{M} = L + \increment L$ mit $\increment L \ll L$ und einsetzen von $L$ und $\increment L$ zu
 \begin{equation*}
     \increment R = \chi \frac{R_3}{2} \frac{Q}{F}.
 \end{equation*}
