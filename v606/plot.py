@@ -83,3 +83,6 @@ Q_real = Q * rho_p / rho_w
 # calculate xi
 sus = xi(delta_R, R3, F, Q_real)
 print(sus)
+#["Dy230", "Gd230", "Nd230"]
+chi_theo = np.asarray([0.0254, 0.0138, 0.00302])
+print(np.abs(sus - chi_theo) / chi_theo)

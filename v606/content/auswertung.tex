@@ -180,3 +180,48 @@ der verschiedenen Substanzen gemäß \autoref{eqn:chi} bestimmt werden. Diese si
         \bottomrule
     \end{tblr}
 \end{table}
+
+Mithilfe der Hundschen Regeln können die in \autoref{tab:quanten} 
+stehenden Quantenzahlen berechnet und somit der Landé-Faktor $g_J$ jeweils bestimmt werden.
+\begin{table}
+    \centering
+    \caption{Kenngrößen der seltenen Erden.}
+    \label{tab:quanten}
+    \sisetup{table-format = 1.1} 
+    \begin{tblr}{
+        colspec = {c S S S S[table-format=1.2]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Substanz} & S & L & J & g_J \\
+        \midrule
+        $\text{Dy}_2\text{O}_3$ & 2.5 & 5.0 & 7.5 & 1.3 \\
+        $\text{Gd}_2\text{O}_3$ & 1.5 & 6.0 & 4.5 & 0.73\\
+        $\text{Nd}_2\text{O}_3$ & 3.5 & 0.0 & 3.5 & 2.0\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Um über das Curie-Gesetz in \autoref{eqn:curie} die theoretischen Suszeptibilitäten zu berechnen wir die Anzahl $N$
+der Formel mit der Avogadrokonstante $N_\text{A}$ und dem Molvolumen $M_\text{mol}$ als
+\begin{equation*}
+    N = \frac{2\rho N_\text{A}}{M_\text{mol}}
+\end{equation*}
+berechnet, woraus die Theoriewerte in \autoref{tab:chi_theo} folgen.
+\begin{table}
+    \centering
+    \caption{Errechnete Theoriewerte der Suszeptibilität.}
+    \label{tab:chi_theo}
+    \sisetup{table-format = 1.1} 
+    \begin{tblr}{
+        colspec = {c S[table-format=1.5]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Substanz} & \chi_\text{theo} \\
+        \midrule
+        $\text{Dy}_2\text{O}_3$ & 0.0254 \\
+        $\text{Gd}_2\text{O}_3$ & 0.0138 \\
+        $\text{Nd}_2\text{O}_3$ & 0.00302\\
+        \bottomrule
+    \end{tblr}
+\end{table}
