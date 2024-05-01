@@ -1,2 +1,81 @@
 \section{Theorie}
 \label{sec:Theorie}
+
+\subsection{Der Franck-Hertz-Versuch}
+Beim Franck-Hertz-Versuch konnten das erste mal angeregte Zustände eines Atoms beobachtet
+werden. Der prinzipielle Aufbau des Versuchs ist in \autoref{fig:prinzip_aufbau} 
+dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/prinzip.jpeg}
+    \caption{Prinzipieller Aufbau des Franck-Hertz-Versuchs\cite{Versuchsanleitung}.}
+    \label{fig:prinzip_aufbau}
+\end{figure}\\
+Elektronen werden durch durch den Glühelektrischen Effekt aus der Glühkathode emittiert. Diese 
+werden von einer Beschleunigungselektrode über eine Beschleunigungsspannung $U_{\text{B}}$ beschleunigt 
+und besitzen folglich die kinetische Energie $E_{\text{kin}} = eU_{\text{B}}$. Diejenigen Elektronen, welche die Beschleunigungselektrode
+passieren, müssen bis zur Auffangelektrode eine Gegenspannung $U_{\text{A}}$ überwinden. Der Ganze Aufbau befindet sich 
+in einem Gefäß, welches mit Quecksilberdampf gefüllt ist. In dem Bereich zwischen der Beschleunigungs- und Auffangelektrode 
+wechselwirken die beschleunigten Elektronen mit den Hüllenelektronen der $\ce{Hg}$ Atome und können diese durch inelastische 
+Stöße in einen höher energetischen Zustand anregen. Die dabei vom Atom aufgenommene Energie $\increment E$ ist diskret und entspricht der Energiedifferenz
+zwischen dem Grundzustand $E_0$ und dem ersten angeregten Zustand $E_1$ des Atoms
+\begin{equation}
+    \label{eqn:Anregungsenergie}
+    \increment E = E_1 - E_0.
+\end{equation}
+Die Elektronen haben nach dem inelastischen Stoß nicht mehr genügend kinetische Energie um die Gegenspannung zu überwinden. Es wird daher 
+ein abruptes versiegen des Auffängerstroms $I_{\text{A}}$ beobachtet, wenn die Elektronen die kinetische Energie $E_{\text{kin}} = \increment E$ erreichen.
+Ist die Beschleunigungsspannung hinreichend groß, so können die Elektronen zunächst erneut die Gegenspannung überwinden und anschließend die $\ce{Hg}$ Atome ein 
+zweites mal anregen. Dieser Verlauf wiederholt sich qualitativ in Intervallen der Breite $U_1$ für die Beschleunigungsspannung.
+In \autoref{fig:Franck-Hertz-Kurve}ist dieser idealisierter Zusammenhang zwischen der Beschleunigungsspannung $U_{\text{B}}$
+und dem Auffängerstrom $I_{\text{A}}$ dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/franck_hertz_kurve.png}
+    \caption{Idealer Verlauf der Franck-Hertz-Kurve\cite{Versuchsanleitung}.}
+    \label{fig:Franck-Hertz-Kurve}
+\end{figure}\\
+
+\subsection{Einflussfaktoren auf die Form der Franck-Hertz-Kurve}
+Der in \autoref{fig:Franck-Hertz-Kurve} dargestellte Verlauf beruht auf
+idealisierten Annahmen, welche im Experiment nicht realisiert werden können. Es sollen nun im Folgenden Faktoren erläutert
+werden, welche die Gestalt der Franck-Hertz-Kurve verändern.
+
+\subsubsection{Kontaktpotential}
+Bei der Beschleunigungsspannung muss berücksichtigt werden, dass die Glühkathode und die Beschleunigungselektrode aus Metallen mit
+unterschiedlichen Austrittsarbeiten bestehen. Da diese Metalle leitend verbunden sind, kommt es zu einem sogenannten Kontaktpotential,
+welches die Beschleunigungsspannung und somit die Franck-Hertz-Kurve um einen konstanten Wert $K$ verschiebt. Dies rührt daher, dass 
+sich die Ferminiveaus der verschiedenen Materialien unterscheiden und daher schon ohne ein externes Spannungsfeld ein Potentialgefälle 
+zwischen den Materialien existiert. In \autoref{fig:Kontaktpotential}
+ist dieser Sachverhalt schematisch dargestellt. 
+\newpage
+\begin{figure}
+    \centering
+    \includegraphics[width =0.9\textwidth]{figures/kontaktpotential.png}
+    \caption{Kontaktpotential zwischen der Glühkathode und der Beschleunigungselektrode\cite{Versuchsanleitung}.}
+    \label{fig:Kontaktpotential}
+\end{figure}
+Die tatsächliche Beschleunigungsspannung $U_{\text{B,eff}}$ ergibt sich daher zu
+\begin{equation}
+    \label{eqn:Beschleunigungsspannung}
+    U_{\text{B,eff}} = U_{\text{B}} - \underbrace{\frac{1}{e}(\phi_{{\text{B}}} - \phi_{\text{G}})}_K.
+\end{equation}
+
+\subsubsection{Energiespektrum der Elektronen}
+Die Elektronen im Leitungsband der Glühkathode besitzen gemäß der Fermi-Dirac-Verteilung eine Energieverteilung. Folglich 
+werden diese Elektronen mit unterschiedlichen Austrittsgeschwindigkeiten aus der Glühkathode emittiert. Nach dem Durchlaufen
+der effektiven Beschleunigungsspannung $U_{\text{B,eff}}$ besitzen die Elektronen ein Spektrum an kinetischen Energien. Dieses
+Spektrum erstreckt sich ausgehend von $E_{\text{kin,min}} = e U_{\text{B,eff}}$ kontinuierlich mit abnehmender Häufigkeit
+zu höheren Energien. Folglich verschmiert die Grenze bei der die Atome durch die beschleunigten Elektronen angeregt werden können.
+Der Auffängerstrom versiegt daher stetig in der Nähe der kritischen Energie, anstatt schlagartig abzubrechen.
+\subsubsection{Dampfdruck}
+Die Dichte $\rho$ des Quecksilberdampfes im Aufbau bestimmt die mittlere freie Weglänge $\bar{w}$ der Elektronen im 
+Gas und folglich die Stoßwahrscheinlichkeit mit den $\ce{Hg}$ Atomen. Die Dichte $\rho$ ist eine Funktion der Temperatur
+$T$ des Gases und wird durch diese variiert. Damit eine Franck-Hertz-Kurve beobachtet werden kann, müssen hinreichend viele
+Stöße stattfinden. $\bar{w}$ muss demnach klein gegen den Abstand zwischen der Kathode und der Beschleunigungselektrode sein.
+Es gibt demnach einen optimalen Temperaturbereich, in dem die Effekte des Franck-Hertz-Versuchs optimal beobachtet werden können.
+Beim überschreiten dieses Bereiches finden neben den inelastischen Stößen ebenfalls viele elastische Stöße statt, die zu
+Richtungsänderungen der Elektronen führen. Dies hat zur Folge, dass die Geschwindigkeitskomponente parallel zum Gegenfeld verändert
+wird und somit die Elektronen das Gegenfeld nicht mehr überwinden können. Wird die Temperatur hingegen zu niedrig gewählt so erhöht sich die
+Wahrscheinlichkeit, dass die Elektronen ohne Stoß die Auffangelektrode erreichen. Das Versiegen des Auffängerstroms wäre demnach nur abgeschwächt
+zu beobachten.
