@@ -18,16 +18,17 @@ passieren, müssen bis zur Auffangelektrode eine Gegenspannung $U_{\text{A}}$ ü
 in einem Gefäß, welches mit Quecksilberdampf gefüllt ist. In dem Bereich zwischen der Beschleunigungs- und Auffangelektrode 
 wechselwirken die beschleunigten Elektronen mit den Hüllenelektronen der $\ce{Hg}$ Atome und können diese durch inelastische 
 Stöße in einen höher energetischen Zustand anregen. Die dabei vom Atom aufgenommene Energie $\increment E$ ist diskret und entspricht der Energiedifferenz
-zwischen dem Grundzustand $E_0$ und dem ersten angeregten Zustand $E_1$ des Atoms
+zwischen dem Grundzustand $E_0$ und dem ersten angeregten Zustand $E_1$ des Atoms. Nach einer Relaxationszeit der Größenordung $\qty{e-8}{\second}$
+fällt das Atom in seinem Grundzustand zurück und emittiert dabei ein Photon der Energie
 \begin{equation}
     \label{eqn:Anregungsenergie}
-    \increment E = E_1 - E_0.
+    \increment E = E_1 - E_0 = h \nu.
 \end{equation}
 Die Elektronen haben nach dem inelastischen Stoß nicht mehr genügend kinetische Energie um die Gegenspannung zu überwinden. Es wird daher 
 ein abruptes versiegen des Auffängerstroms $I_{\text{A}}$ beobachtet, wenn die Elektronen die kinetische Energie $E_{\text{kin}} = \increment E$ erreichen.
 Ist die Beschleunigungsspannung hinreichend groß, so können die Elektronen zunächst erneut die Gegenspannung überwinden und anschließend die $\ce{Hg}$ Atome ein 
 zweites mal anregen. Dieser Verlauf wiederholt sich qualitativ in Intervallen der Breite $U_1$ für die Beschleunigungsspannung.
-In \autoref{fig:Franck-Hertz-Kurve}ist dieser idealisierter Zusammenhang zwischen der Beschleunigungsspannung $U_{\text{B}}$
+In \autoref{fig:Franck-Hertz-Kurve} ist dieser idealisierter Zusammenhang zwischen der Beschleunigungsspannung $U_{\text{B}}$
 und dem Auffängerstrom $I_{\text{A}}$ dargestellt.
 \begin{figure}
     \centering
@@ -69,10 +70,19 @@ Spektrum erstreckt sich ausgehend von $E_{\text{kin,min}} = e U_{\text{B,eff}}$ 
 zu höheren Energien. Folglich verschmiert die Grenze bei der die Atome durch die beschleunigten Elektronen angeregt werden können.
 Der Auffängerstrom versiegt daher stetig in der Nähe der kritischen Energie, anstatt schlagartig abzubrechen.
 \subsubsection{Dampfdruck}
-Die Dichte $\rho$ des Quecksilberdampfes im Aufbau bestimmt die mittlere freie Weglänge $\bar{w}$ der Elektronen im 
-Gas und folglich die Stoßwahrscheinlichkeit mit den $\ce{Hg}$ Atomen. Die Dichte $\rho$ ist eine Funktion der Temperatur
-$T$ des Gases und wird durch diese variiert. Damit eine Franck-Hertz-Kurve beobachtet werden kann, müssen hinreichend viele
-Stöße stattfinden. $\bar{w}$ muss demnach klein gegen den Abstand zwischen der Kathode und der Beschleunigungselektrode sein.
+Der Sättigungsdampfdruck $p_{\text{sät}}$ des Quecksilberdampfes im Aufbau bestimmt die mittlere freie Weglänge $\bar{w}$ der Elektronen im 
+Gas und folglich die Stoßwahrscheinlichkeit mit den $\ce{Hg}$ Atomen. Aus der kinetischen Gastheorie folgt 
+\begin{equation}
+    \label{eqn:w_bar}
+    \bar{w} \, [\unit{\centi\meter}] = \frac{0.0029}{p_{\text{sät}}} \, [\text{p in } \unit{\milli\bar}].
+\end{equation}\\
+Der Sättigungsdampfdruck ist eine Funktion der Temperatur $T$ des Gases und wird durch diese variiert. Es gilt 
+\begin{equation}
+    \label{eqn:druck-Sättigungsdampfdruck}
+    p_{\text{sät}}(T) = \num{5.5e7} \exp(\frac{-6876}{T}).
+\end{equation}\\
+Damit eine Franck-Hertz-Kurve beobachtet werden kann, müssen hinreichend viele
+Stöße stattfinden. $\bar{w}$ muss demnach klein gegen den Abstand $a$ zwischen der Kathode und der Beschleunigungselektrode sein.
 Es gibt demnach einen optimalen Temperaturbereich, in dem die Effekte des Franck-Hertz-Versuchs optimal beobachtet werden können.
 Beim überschreiten dieses Bereiches finden neben den inelastischen Stößen ebenfalls viele elastische Stöße statt, die zu
 Richtungsänderungen der Elektronen führen. Dies hat zur Folge, dass die Geschwindigkeitskomponente parallel zum Gegenfeld verändert
