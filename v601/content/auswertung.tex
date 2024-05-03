@@ -34,3 +34,50 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+\subsection{Franck-Hertz-Kurve}
+In \autoref{} ist die vom $xy$-Schreiber aufgenommene Franck-Hertz-Kurve zu sehen. Es wird im Folgenden die
+schwarze Kurve ausgewertet, welche bei einer Temperatur von $\qty{466.15}{\kelvin}$ und einer konstanten Gegenspannung
+von $\qty{1}{\volt}$ gemessen wurde. In \autoref{tab:u1} sind die 
+Beschleunigungsspannungen $U_{\text{B}}$ der Maxima und die Differenz $\increment U_{\text{B}}$
+zwischen diesen aufgetragen.
+\begin{table}
+    \centering
+    \caption{Beschleunigungsspannungen und Spannungsdifferenzen der Maxima abgelesen aus der Franck-Hertz-Kurve.}
+    \label{tab:u1}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        U_{\text{B}} \mathbin{/} \unit{\volt} & \increment U_{\text{B}} \mathbin{/} \unit{\volt}\\
+        \midrule
+        8.33  &  /  \\
+        12.34 & 4.01\\
+        17.23 & 4.89\\
+        22.71 & 5.48\\
+        27.71 & 5.00\\
+        32.77 & 5.06\\
+        38.72 & 5.95\\
+        44.08 & 5.36\\
+        \bottomrule
+    \end{tblr}
+\end{table}\\
+Der Mittelwert für $\increment U_{\text{B}}$ multipliziert mit der Elementarladung entspricht der $1$. Anregungsenergie
+$\increment E$ von Quecksilber. Diese ergibt sich zu
+\begin{equation*}
+    \increment E = e \overline{\increment{U_{\text{B}}}} = \qty{5.11(0.21)}{\electronvolt}.
+\end{equation*}\\
+Das Licht welches das angeregte $\ce{Hg}$ Atom beim zurückfallen in den Grundzustand emittiert besitzt demnach die Wellenlänge
+\begin{equation*}
+    \lambda = \frac{h c}{\increment E} = \qty{242(10)}{\nano\meter}
+\end{equation*}\\
+und befindet sich somit im ultravioletten Bereich. Das Kontaktpotential kann nun ebenfalls errechnet werden. Dieses verschiebt die Franck-Hertz-Kurve
+um einen Konstanten Wert $K$. Demnach befindet sich das erste Maximum bei $U_{1\text{,max}} = K + \overline{\increment U_{\text{B}}}$. Aus 
+\autoref{tab:u1} kann dieser Spannungswert abgelesen werden, wodurch sich $K$ zu 
+\begin{equation*}
+    K = \qty{3.22(0.21)}{\volt}
+\end{equation*}\\
+ergibt.
+
