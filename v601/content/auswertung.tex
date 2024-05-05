@@ -35,8 +35,169 @@
 %    \end{center}
 %\end{wrapfigure}
 
+\subsection{Mittlere freie Weglänge}
+Zu Beginn wird die mittlere freie Weglänge $\bar{w}$ und der zugehörige Sättigungsdruck $p_\text{sät}$ bestimmt.
+Die in \autoref{tab:verhaeltnis} berechneten Werte wurden mit \autoref{eqn:w_bar} und \autoref{eqn:druck-Sättigungsdampfdruck}
+bestimmt, wobei für das Verhältnis der Wert $a = \qty{1}{\centi\meter}$ bekannt ist.
+
+\begin{table}
+    \centering
+    \caption{Berechnete Werte $\bar{w}$, $p_\text{sät}$ und das Verhältnis $\sfrac{a}{\bar{w}}$ für die verwendeten Temperaturen.}
+    \label{tab:verhaeltnis}
+    \sisetup{table-format = 3.0} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 2.4] S[table-format = 1.6] S[table-format = 4.1]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        T \mathbin{/} \unit{\kelvin} & p_\text{sät} \mathbin{/} \unit{\milli\bar} & \bar{w} \mathbin{/} \unit{\centi\meter} & \sfrac{a}{\bar{w}} \\
+        \midrule
+        298.35 & 0.0054  & 0.538412 & 1.9    \\
+        423.15 & 4.8225  & 0.000601 & 1662.9 \\
+        450.15 & 12.7807 & 0.000227 & 4407.1 \\
+        459.15 & 17.2419 & 0.000168 & 5945.5 \\
+        466.15 & 21.5899 & 0.000134 & 7444.8 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\subsection{Differentielle Energieverteilung}
+Das Kontaktpotential wird mithilfe der Abbildungen \ref{tex:Messdaten1} und \ref{tex:Messdaten2} bestimmt.
+In den Tabellen \ref{tab:abgelesen1}  und \ref{tab:abgelesen2} 
+sind die abgelesenen Messwerte in allgemeinen Längeneinheiten (LE) und Volt angegeben. $U_\text{A}$ wurde
+von LE in $\unit{\volt}$, mithilfe der \autoref{tab:VoltPerLe}, umgerechnet,
+da eine Verdopplung von $U_\text{A}$ nicht immer in eine doppelte so hohe x-Koordinate translatiert wird.
+
+\begin{table}[H]
+    \centering
+    \caption{Umrechnungsfaktor für Längeneinheit in Volt für Abbildungen \ref{tex:Messdaten1} und \ref{tex:Messdaten2}.}
+    \label{tab:VoltPerLe}
+    \begin{tblr}{
+        colspec = {c c c c c c},
+    }
+        \toprule 
+        $T = \qty{25.2}{\degreeCelsius}$ &&&&& \\
+        $\text{Intervall}$ & $\text{0-2}\unit{\volt}$ & $\text{2-4}\unit{\volt}$ & $\text{4-6} \unit{\volt}$ & $\text{6-8}\unit{\volt}$ & $\text{8-10}\unit{\volt}$\\
+        $\text{Faktor}$    & 0.0454                  & 0.0417                  & 0.04                     & 0.04                    & 0.0377                  \\
+        \midrule
+        $T = \qty{150}{\degreeCelsius}$ &&&&& \\
+        $\text{Intervall}$ & $\text{0-1}\unit{\volt}$ & $\text{1-2}\unit{\volt}$ & $\text{2-3} \unit{\volt}$ & $\text{3-4}\unit{\volt}$ & $\text{4-5}\unit{\volt}$\\
+        $\text{Faktor}$    & 0.0263                  & 0.0213                  & 0.0208                   &  0.0208                 & 0.02                   \\
+        \bottomrule  
+    \end{tblr}
+\end{table}
+Auf der nächsten Seite folgen zwei Tabellen mit den abgelesenen Messwerte.
+\begin{table}[H]
+    \centering
+    \caption{Abgelesene Messwerte bei einer Temperatur von $\qty{25.2}{\degreeCelsius}$.}
+    \label{tab:abgelesen1}
+    \sisetup{table-format = 3.0} 
+    \scalebox{0.85}{
+    \begin{tblr}{
+        colspec = {S[table-format = 1.2] S S[table-format = 1.2] S S[table-format = 1.2] S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule
+        U_\text{A} \mathbin{/} \unit{\volt} & I_\text{A} \mathbin{/} \text{LE} & 
+        U_\text{A} \mathbin{/} \unit{\volt} & I_\text{A} \mathbin{/} \text{LE} &
+        U_\text{A} \mathbin{/} \unit{\volt} & I_\text{A} \mathbin{/} \text{LE} \\ 
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4} \cmidrule[lr]{5-6}
+        0.00 & 170 & 3.71 & 164 & 7.12 & 128 \\
+        0.23 & 170 & 3.92 & 164 & 7.32 & 122 \\
+        0.45 & 170 & 4.12 & 163 & 7.52 & 115 \\
+        0.68 & 170 & 4.32 & 162 & 7.72 & 101 \\
+        0.91 & 170 & 4.52 & 161 & 7.92 & 58  \\
+        1.14 & 170 & 4.72 & 160 & 8.11 & 16  \\
+        1.36 & 170 & 4.92 & 159 & 8.30 & 1   \\
+        1.59 & 170 & 5.12 & 158 & 8.49 & 0   \\
+        1.82 & 169 & 5.32 & 156 & 8.68 & 0   \\
+        2.04 & 169 & 5.52 & 154 & 8.87 & 0   \\
+        2.25 & 168 & 5.72 & 152 & 9.06 & 0   \\
+        2.46 & 168 & 5.92 & 150 & 9.25 & 0   \\
+        2.67 & 167 & 6.12 & 148 & 9.43 & 0   \\
+        2.88 & 167 & 6.32 & 145 & 9.62 & 0   \\
+        3.08 & 166 & 6.52 & 142 & 9.81 & 0   \\
+        3.29 & 165 & 6.72 & 138 & 10.00& 0   \\
+        3.50 & 165 & 6.92 & 134 &      &     \\
+        \bottomrule  
+    \end{tblr}
+    }
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Abgelesene Messwerte bei einer Temperatur von $\qty{150}{\degreeCelsius}$.}
+    \label{tab:abgelesen2}
+    \sisetup{table-format = 3.0} 
+    \scalebox{0.85}{
+    \begin{tblr}{
+        colspec = {S[table-format = 1.2] S S[table-format = 1.2] S S[table-format = 1.2] S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule
+        U_\text{A} \mathbin{/} \unit{\volt} & I_\text{A} \mathbin{/} \text{LE} & 
+        U_\text{A} \mathbin{/} \unit{\volt} & I_\text{A} \mathbin{/} \text{LE} &
+        U_\text{A} \mathbin{/} \unit{\volt} & I_\text{A} \mathbin{/} \text{LE} \\ 
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4} \cmidrule[lr]{5-6}
+        0.00 & 139 & 1.79 & 61 & 3.46 & 9 \\
+        0.12 & 136 & 1.89 & 56 & 3.56 & 9 \\
+        0.23 & 127 & 0.17 & 52 & 3.67 & 9 \\
+        0.35 & 123 & 2.10 & 47 & 3.77 & 9 \\
+        0.47 & 117 & 2.21 & 43 & 3.88 & 9 \\
+        0.58 & 113 & 2.31 & 37 & 3.98 & 9 \\
+        0.70 & 108 & 2.42 & 33 & 4.08 & 9 \\
+        0.81 & 104 & 2.52 & 28 & 4.18 & 8 \\
+        0.93 & 99  & 2.62 & 25 & 4.28 & 8 \\
+        1.04 & 94  & 2.73 & 22 & 4.38 & 8 \\
+        1.15 & 89  & 2.83 & 20 & 4.48 & 8 \\
+        1.26 & 84  & 2.94 & 16 & 4.58 & 8 \\
+        1.36 & 80  & 3.04 & 14 & 4.68 & 8 \\
+        1.47 & 75  & 3.15 & 12 & 4.78 & 8 \\
+        1.57 & 70  & 3.25 & 10 & 4.88 & 7 \\
+        1.68 & 65  & 3.35 & 9  & 4.98 & 7 \\
+        \bottomrule  
+    \end{tblr}
+    }
+\end{table}
+
+Mit den Messwerten, kann der Differentielle Strom bestimmt werden. Es wurde wie in den Tabellen zu sehen 
+$\increment U_\text{A} = 5 \text{LE}$ gewählt. Um zu bestimmen, welche Energie die meisten Elektronen besitzen,
+wird $I_\text{A}(U_\text{A}) - I_\text{A}(U_\text{A} + \increment U_\text{A})$
+gegen $U_\text{A}$ für beide Temperaturen in  
+\autoref{fig:diffVerteilung} 
+aufgetragen.
+\begin{figure}[H]
+    \centering
+    \caption{Differentielle Energieverteilung bei }
+    \label{fig:diffVerteilung}
+    \begin{subfigure}[c]{0.8\textwidth}
+        \centering
+        \subcaption{$\qty{25.2}{\degreeCelsius}$.}
+        \label{fig:sub1}
+        \includegraphics[width=1\textwidth]{build/dI1.pdf}
+    \end{subfigure}
+    \begin{subfigure}[c]{0.8\textwidth}
+        \centering
+        \subcaption{$\qty{150}{\degreeCelsius}$.}
+        \includegraphics[width=1\textwidth]{build/dI2.pdf}
+    \end{subfigure}
+\end{figure}
+\newpage
+
+An \autoref{fig:sub1} kann abgelesen werden, dass der differenzielle Strom für $\qty{7.82}{\volt}$ maximal ist.
+Diese Spannung beschreibt $U_\text{B,eff}$, wodurch wir durch umstellen von \autoref{eqn:Beschleunigungsspannung}
+nach $K$ und dem bekannten Wert $U_\text{B} = \qty{10}{\volt}$ auf 
+\begin{equation*}
+    K = \qty{2.18}{\volt}
+\end{equation*}
+kommen.
+Die zweite Messreihe veranschaulicht, dass ein großes Verhältnis von $\sfrac{a}{\bar{w}}$ dafür sorgt, dass die Elektronen
+sehr oft stoßen bevor sie detektiert werden. Deshalb hilft uns der zugehörige Plot nicht um die differenzielle Verteilung zu
+bestimmen.
+
+
 \subsection{Franck-Hertz-Kurve}
-In \autoref{} ist die vom $xy$-Schreiber aufgenommene Franck-Hertz-Kurve zu sehen. Es wird im Folgenden die
+In \autoref{tex:Messdaten3} ist die vom $xy$-Schreiber aufgenommene Franck-Hertz-Kurve zu sehen. Es wird im Folgenden die
 schwarze Kurve ausgewertet, welche bei einer Temperatur von $\qty{466.15}{\kelvin}$ und einer konstanten Gegenspannung
 von $\qty{1}{\volt}$ gemessen wurde. In \autoref{tab:u1} sind die 
 Beschleunigungsspannungen $U_{\text{B}}$ der Maxima und die Differenz $\increment U_{\text{B}}$
