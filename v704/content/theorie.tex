@@ -1,2 +1,74 @@
 \section{Theorie}
 \label{sec:Theorie}
+\subsection{Wirkungsquerschnitt}
+Angenommen es existiert eine Teilchenquelle, welche pro Flächeneinheit $\text{N}_0$ Teilchen pro Zeiteinheit aussendet. 
+Wird in die Trajektorie des Teilchenstrahls nun eine Materieschicht zwischen geschoben, kann festgestellt werden, dass
+die Teilchenzahl pro Fläche und Zeit abnimmt, es werden also Teilchen absorbiert. Ein Maß dieser Absorbtion ist der 
+Wirkungsquerschnitt $\sigma$. 
+
+\begin{wrapfigure}[16]{l}{0.3\textwidth}
+    \begin{center}
+        \captionsetup{format=plain}
+        \includegraphics[width =0.3\textwidth, trim=0 0 0 1cm]{figures/absorber.png}
+        \caption{Teilchenstrahl durch Absorber mit fiktiven Flächen an den Materieteilchen \cite{Versuchsanleitung}.}
+        \label{fig:absorber}
+    \end{center}
+\end{wrapfigure}
+
+Um eine gewisse Intuition zu schaffen, kann der Wirkungsquerschnitt sich als fiktive Fläche
+visualisiert werden, die an jedem Partikel des Absorbers sitzt und eine Art Zielscheibe darstellt. Die Fläche der Zielscheiben,
+ist genau so gewählt, dass ein Teilchen welches eine dieser gedachten fiktiven Flächen trifft, das eintreten
+einer Wechselwirkung bedeutet. Der eben beschriebene Sachverhalt wird in \autoref{fig:absorber} nochmal deutlich.
+Wird sich ein Absorber mit Querschnitt F, Dicke D und Materieteilchenzahl pro Volumen n angeschaut, so berechnet sich die
+Materieteilchenzahl trivialerweise zu $\text{N}_\text{Materie}$ = nFD. Unter der Annahme, dass die Materieteilchen im Absorber 
+sich aus Strahlenrichtung nicht überlappen, beträgt die Wahrscheinlichkeit, dass ein Teilchen eine Wechselwirkung auslöst
+$$ W = \frac{\sigma \text{N}_\text{Materie}}{\text{F}} = \text{nD}\sigma .$$
+Die Anfangs angenommene Teilchenquelle sendet $N_0$ Teilchen pro Zeit pro Fläche auf den Absorber, 
+woraus resultiert, dass 
+\begin{equation}
+    \label{eqn:Wechselwirkungen}
+    \text{N} = \text{N}_0 \text{n D} \sigma
+\end{equation}
+Wechselwirkungen pro Zeiteinheit statt finden. 
+Allerdings ist die getätigte Annahme aufgrund der vielen Atome in einem Absorber nicht möglich, solange sich nicht
+infinitesimale Schichten $\text{d}x$ angeschaut werden. Daher muss, um sich ein gültiges Absorptionsgesetz herzuleiten, über 
+alle Schichten $\text{d}x$, entlang der Dicke D, integriert werden.
+\newpage
+
+\begin{wrapfigure}[14]{l}{0.3\textwidth}
+    \begin{center}
+        \captionsetup{format=plain}
+        \includegraphics[width =0.3\textwidth, trim=0 0 0 8mm]{figures/herleitung.png}
+        \caption{Abbildung zum visualisieren der Schichtdicke d$x$ and Stelle $x$ \cite{Versuchsanleitung}.}
+        \label{fig:herleitung}
+    \end{center}
+\end{wrapfigure}
+
+Angenommen die Schicht $\text{d}x$ befinde sich, wie in \autoref{fig:herleitung} zu sehen, 
+an der Stelle x, dann trifft auf diese Schicht ein Teilchenstrahl N($x$), 
+welcher, durch die bereits im Absorber zurückgelegte Strecke x, von $\text{N}_0$ auf N(x) abgenommen hat. In dieser Schicht
+finden, wie in \autoref{eqn:Wechselwirkungen} hergeleitet, 
+\begin{equation}
+    \label{eqn:dN}
+    \text{dN} = -\text{N}(x) n \sigma \text{d}x
+\end{equation}
+Wechselwirkungen statt. Eine Wechselwirkung impliziert, dass die Teilchenmenge N($x + \text{d}x$) relativ zu N($x$) um 
+dN abnimmt.
+Durch Trennung der Variablen angewandt auf \autoref{eqn:dN} resultiert 
+\begin{equation*}
+    \int^{ \text{N(D)} }_{ \text{N}_0 } \frac{ \text{dN} }{ \text{N} } = \int^\text{D}_0 -\text{n} \sigma \text{d}x.
+\end{equation*}
+Ausführen der Integrale liefert das exponentielle Absorptionsgesetz
+\begin{equation}
+    \label{eqn:ExpGesetz}
+    \text{N}(\text{D}) = \text{N}_0 \exp^{-\text{n} \sigma \text{D}}.
+\end{equation}
+Dieses Gesetz ist streng gültig, wenn Teilchen nur eine Wechselwirkung im Absorber erleiden. Dies kann eine sehr niedrige 
+Wahrscheinlichkeit ein weiteres mal zu wechselwirken bedeuten oder eine Vernichtung des Teilchens beim Wechselwirken. 
+Mit dem hergeleiteten Gesetz wird sich ein Absorptionskoeffizient $$\mu \defeq \text{n} \sigma$$
+definiert. Die Schichtdicke, bei der die Teilchenzahl sich halbiert ergibt sich durch
+\begin{equation*}
+    \frac{1}{2} \overset{!}{=} \exp^{-\text{n} \sigma \text{D}_{\sfrac{1}{2}}} \implies \text{D}_{\sfrac{1}{2}} = \frac{\ln 2}{\mu}.
+\end{equation*} 
+
+\subsection{Gamma-Strahlung}
