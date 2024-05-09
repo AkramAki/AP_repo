@@ -1,0 +1,6 @@
+# Nulleffekt 
+# t N
+#s 
+900 980
+
+
