@@ -34,8 +34,7 @@ Allerdings ist die getätigte Annahme aufgrund der vielen Atome in einem Absorbe
 infinitesimale Schichten $\text{d}x$ angeschaut werden. Daher muss, um sich ein gültiges Absorptionsgesetz herzuleiten, über 
 alle Schichten $\text{d}x$, entlang der Dicke D, integriert werden.
 \newpage
-
-\begin{wrapfigure}[14]{l}{0.3\textwidth}
+\begin{wrapfigure}[17]{l}{0.3\textwidth}
     \begin{center}
         \captionsetup{format=plain}
         \includegraphics[width =0.3\textwidth, trim=0 0 0 8mm]{figures/herleitung.png}
@@ -48,6 +47,7 @@ Angenommen die Schicht $\text{d}x$ befinde sich, wie in \autoref{fig:herleitung}
 an der Stelle x, dann trifft auf diese Schicht ein Teilchenstrahl N($x$), 
 welcher, durch die bereits im Absorber zurückgelegte Strecke x, von $\text{N}_0$ auf N(x) abgenommen hat. In dieser Schicht
 finden, wie in \autoref{eqn:Wechselwirkungen} hergeleitet, 
+\newline %the newlines are for proper formatting
 \begin{equation}
     \label{eqn:dN}
     \text{dN} = -\text{N}(x) n \sigma \text{d}x
@@ -55,9 +55,11 @@ finden, wie in \autoref{eqn:Wechselwirkungen} hergeleitet,
 Wechselwirkungen statt. Eine Wechselwirkung impliziert, dass die Teilchenmenge N($x + \text{d}x$) relativ zu N($x$) um 
 dN abnimmt.
 Durch Trennung der Variablen angewandt auf \autoref{eqn:dN} resultiert 
+\newline
 \begin{equation*}
     \int^{ \text{N(D)} }_{ \text{N}_0 } \frac{ \text{dN} }{ \text{N} } = \int^\text{D}_0 -\text{n} \sigma \text{d}x.
 \end{equation*}
+\newline
 Ausführen der Integrale liefert das exponentielle Absorptionsgesetz
 \begin{equation}
     \label{eqn:ExpGesetz}
@@ -70,5 +72,124 @@ definiert. Die Schichtdicke, bei der die Teilchenzahl sich halbiert ergibt sich 
 \begin{equation*}
     \frac{1}{2} \overset{!}{=} \exp^{-\text{n} \sigma \text{D}_{\sfrac{1}{2}}} \implies \text{D}_{\sfrac{1}{2}} = \frac{\ln 2}{\mu}.
 \end{equation*} 
+Die Größe $\mu$ kann leicht durch Absorptionsmessung bestimmt werde. Wird die Annahme getroffen, dass die Elektronen die 
+Wechselwirkungszentren sind, kann durch Bestimmung der Anzahl $n$ der Elektronen der Wirkungsquerschnitt $\sigma$ abgeschätzt werden.
+Mithilfe der Ordnungszahl $z$, der Loschmitdschen Zahl $\text{N}_\text{L}$, dem Molvolumen $\text{V}_\text{Mol}$, dem 
+Molekulargewicht M und der Dichte $\rho$ ergibt sich $n$ zu
+\begin{equation*}
+    n = \frac{z \text{N}_\text{L}}{\text{V}_\text{Vol}} = \frac{z \text{N}_\text{L} \rho}{\text{M}}
+\end{equation*}
+woraus $\sigma$ zu
+\begin{equation}
+    \label{eqn:sigma_mit_z}
+    \sigma = \frac{\mu}{n} = \frac{\mu \text{M}}{z \text{N}_\text{L} \rho}
+\end{equation}
+wird. Es wird angenommen, dass die Streuzentren unabhängig voneinander sind und $\sigma$ keine Energieabhängigkeit besitzt,
+weshalb die Bedeutung von \autoref{eqn:sigma_mit_z} nicht überschätzt werden sollte. 
 
 \subsection{Gamma-Strahlung}
+\subsubsection{Ursprung Gamma-Strahlung}
+Die Erklärung der Gammastrahlung aus radioaktiver Aktivität ist generell nicht intuitiv. Jedoch kann ein besseres Verständnis gewonnen werden, 
+wenn man die Atome als angeregt betrachtet. In diesem Zusammenhang hat der Atomkern eine bestimmte Energie, die in Form eines Gammaquants 
+freigesetzt werden kann. Diese Gammaquanten können sowohl als Teilchen als auch als Wellen betrachtet werden. Wenn ein Atomkern seine 
+überschüssige Energie in Form eines Quanten abgibt, kann dieses Quant als lokalisiertes Teilchen aufgefasst werden, das eine Energie 
+$E_{\gamma}$ besitzt. Bei der Beobachtung dieser Teilchen zeigen sich jedoch auch wellenartige Eigenschaften. Beispielsweise können 
+Interferenzeffekte an Kristallstrukturen nachgewiesen werden, und es können eine Wellenlänge $\lambda$ und eine Frequenz $f$ 
+bestimmt werden. Gemäß der Quantentheorie mit dem Planckschen Wirkungsquantum $h$ gilt für die Energie 
+\begin{equation*}
+    E_{\gamma} = hf = \frac{hc}{\lambda}.
+\end{equation*}
+Da die Energieniveaus der Kerne sehr genau definiert sind, beschreiben die Gamma-Linien eines Atoms äußerst präzise Werte.
+
+\subsubsection{Wechselwirkung von Gamma-Strahlung}
+Ein $\gamma$-Quant, welches in Materie eindringt, kann mit den Atomelektronen, den Kernen und den Elektrischen Feldern im Atom selbst 
+Wechselwirken. Dies bringt eine ganze Reihe von möglichen Wechselwirkungen mit den drei Wechselwirkungspartnern mit sich. 
+Im folgenden wird sich jedoch auf die drei, bei $\gamma$-Energien von $\qty{10}{\kilo\electronmass}$ bis $\qty{10}{\mega\electronmass}$, am häufigsten auftretenden
+Wechselwirkungsprozesse fokussiert. Dabei wird zwischen Annihilationsprozessen, inelastischer Streuung und elastischer Streuung unterschieden.
+Die Bezeichnungen der einzelnen Wechselwirkungen mit den Unterschiedlichen Wechselwirkungspartnern können der \autoref{fig:WW_Prozess} 
+entnommen werde. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =0.9\textwidth]{figures/WWProzess.png}
+    \caption{Bezeichnungen der $\gamma$-Strahlungswechselwirkungen mit unterschiedlichen WW-Partnern\cite{Versuchsanleitung}.}
+    \label{fig:WW_Prozess}
+\end{figure}
+Im Wesentlichen treten der Photoeffekt, der Compton-Effekt, sowie die Paarbildung auf, welche in den nächsten drei Abschnitten genauer beschrieben sind.
+\subsubsection{Photo-Effekt}
+Der Photoeffekt beschreibt die Interaktion von elektromagnetischer Strahlung mit einem Elektron in der Atomhülle, wobei Energie übertragen wird.
+Dabei wird das Gammaquant vernichtet, während das Elektron in der Schale die Energie aufnimmt. Da das Elektron jedoch eine Bindungsenergie 
+$E_\text{B}$ besitzt, hat das ausgelöste Elektron tatsächlich nur die Energie 
+\begin{equation*}
+    E_e = E_{\gamma} - E_B = h\nu - E_B,
+\end{equation*}
+wobei $E_{\gamma}$ die Energie des Gammaquants und $\nu$ seine Frequenz ist. Der Photoeffekt tritt nur auf, wenn die Energie des Lichts eine 
+bestimmte Schwelle überschreitet. Wenn $E_e = h\nu < E_\text{B}$ ist, kann der Photoeffekt nicht auftreten.
+
+Bei der Wechselwirkung wird ein Teil des Quantenimpulses vom Atom aufgenommen. Da die Übertragung des Impulses von Elektron zu Atom besser mit 
+fest gebundenen Elektronen erfolgt, werden vor allem Elektronen aus der K-Schale ausgeschlagen. Die Bindungsenergie steigt etwa mit $z^2$, 
+wodurch der Photoeffekt bei größeren Atomen wahrscheinlicher ist. Allerdings erscheint das Elektron bei großen Energien $E_{\gamma} > E_B$
+weniger gebunden, was den Photoeffekt weniger wahrscheinlich macht. Der Wirkungsquerschnitt der Elektronen der K-Schale ist für große Energien 
+etwa proportional zu $z^5$ und $E_{\gamma}^{-3.5}$.
+
+Diese Wechselwirkung kann weitere Effekte hervorrufen. Wenn Elektronen aus inneren Schalen fehlen, können diese Löcher durch Elektronen der 
+äußeren Schalen gefüllt werden. Dabei wird Energie freigesetzt und die Elektronen senden Röntgenstrahlung aus, wodurch das ursprüngliche 
+Gammaquant zwar vernichtet wird, aber weitere Strahlung auslösen kann.
+
+\subsubsection{Compton-Effekt}
+Der Compton-Effekt beschreibt die Streuung eines Gammaquants an einem freien Elektron, 
+beispielsweise einem Leitungselektron in einem Metall. Dabei überträgt das Gammaquant einen Teil seiner Energie und 
+Impuls auf das Elektron, das daraufhin gestreut wird. Die Energie und Wellenlänge des gestreuten Photons ändern sich 
+aufgrund dieser Übertragung. Hier wird das Gammaquant nur gestreut, da es nicht seine gesamte Energie abgibt. 
+Da eine Streuung der Gammaquanten eine Reduktion der Strahlenintensität, also die Zahl pro Fläche, zur Folge hat, kann
+ein Wirkungsquerschnitt $\sigma_\text{Com}$ ermittelt werden. Dieser wurde von Klein und Nishina zu
+\begin{equation}
+    \label{eqn:sigma_Com}
+    \sigma_\text{Com} = 2\pi r^2_e 
+    \left( 
+        \frac{1+\epsilon}{\epsilon^2} 
+        \left[ 
+            \frac{2(1+\epsilon)}{1+2\epsilon} - \frac{\ln(1+2\epsilon)}{\epsilon} 
+        \right] 
+        + \frac{\ln(1+2\epsilon)}{2\epsilon}
+        - \frac{1+3\epsilon}{{(1+2\epsilon)}^2}
+    \right)
+\end{equation}
+aufgestellt.
+Dabei beschreibt $\epsilon \defeq \frac{E_\gamma}{m_0c^2}$ das Verhältnis von Quantenenergie zu Elektronenenergie mit der 
+Ruhemasse des Elektrons $m_0$. Die Größe $r_e^2$, gegeben als 
+\begin{equation*}
+    r_e = \frac{e^2}{4\pi \epsilon_0 m_0 c^2} = \qty{2,82e-15}{\meter},
+\end{equation*}
+beschreibt den klassischen Elektronenradius, wobei dieser nicht suggeriert,
+das Elektronen einen endlichen Radius besitzen, sondern eine Streuwahrscheinlichkeit darstellt.
+Nach \autoref{eqn:sigma_mit_z} und \autoref{eqn:sigma_Com} kann der Absorptionskoeffizient, der 
+Compton-Effekt bedingten Wechselwirkung, als 
+\begin{equation*}
+    \mu_\text{Com} = \text{n} \sigma_\text{Com}(\epsilon) = \frac{\text{z} \text{N}_\text{A} \rho}{\text{M}} \sigma_\text{Com}(\epsilon)
+\end{equation*}
+bestimmt werden.
+
+\subsubsection{Paarbildung}
+Die Paarbildung tritt auf, wenn die Energie des Gammaquants größer als die doppelte Ruheenergie des Elektrons ist, 
+also $E_{\gamma} > 2m_0 c^2 = \qty{1.02}{\mega\electronvolt}$. Dabei wird das Gammaquant unter Bildung eines Elektrons 
+und eines Positrons annihiliert. Jedoch reicht allein die Energiebedingung nicht aus; auch der Impulssatz muss erfüllt 
+sein. Bei der Paarbildung muss ein Teil des überschüssigen Quantenimpulses von einem weiteren Stoßpartner 
+übernommen werden, oft sind dies die Atomkerne des Absorbermaterials.
+Der Wirkungsquerschnitt $\sigma_p$ für die Paarbildung ist proportional zum Quadrat der Kernladungszahl $z$. 
+Beim Durchgang eines Gammastrahls durch eine Materieschicht überlagern sich verschiedene Effekte, abhängig von ihrer 
+Energie und der Kernladungszahl $z$. Die Energieabhängigkeit ist für Germanium in \autoref{fig:Germanium} 
+skizziert. 
+Bei niedrigen Quantenenergien dominiert der Photoeffekt, der jedoch mit steigender Energie schnell abnimmt 
+und bei mittleren Energien vernachlässigt werden kann, insbesondere wenn $z$ klein ist. Der Compton-Effekt ist zwar 
+bei kleinen Energien vorhanden, spielt aber erst bei mittleren Energien die über 200 keV liegen eine Rolle. 
+Mit weiter zunehmender Energie geht sein Wirkungsquerschnitt mit $1/\text{E}_{\gamma}$ gegen null.
+Das einsetzen der Paarbildung geschieht etwa bei $\qty{1}{\mega\electronvolt}$, wobei dessen Wirkungsquerschnitt ist 
+zunächst vernachlässigbar ist. Ab $\qty{5}{\mega\electronvolt}$ hat $\sigma_P$ die gleiche Größenordnung wie 
+$\sigma_{\text{Com}}$. Oberhalb von $\qty{100}{\mega\electronvolt}$ sind der Compton- und Photo-Effekt so vernachlässigbar, 
+dass praktisch nur die Paarbildung statt findet.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.8\textwidth]{figures/Germanium.png}
+    \caption{Darstellung des Absorptionskoeffizienten abhängig von den Einzelnen Absorptions Phänomenen, am Beispiel Germanium \cite{Versuchsanleitung}.}
+    \label{fig:Germanium}
+\end{figure}
