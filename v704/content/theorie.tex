@@ -164,9 +164,10 @@ beschreibt den klassischen Elektronenradius, wobei dieser nicht suggeriert,
 das Elektronen einen endlichen Radius besitzen, sondern eine Streuwahrscheinlichkeit darstellt.
 Nach \autoref{eqn:sigma_mit_z} und \autoref{eqn:sigma_Com} kann der Absorptionskoeffizient, der 
 Compton-Effekt bedingten Wechselwirkung, als 
-\begin{equation*}
+\begin{equation}
+    \label{eqn:mu_com}
     \mu_\text{Com} = \text{n} \sigma_\text{Com}(\epsilon) = \frac{\text{z} \text{N}_\text{A} \rho}{\text{M}} \sigma_\text{Com}(\epsilon)
-\end{equation*}
+\end{equation}
 bestimmt werden.
 
 \subsubsection{Paarbildung}
@@ -187,9 +188,103 @@ Das einsetzen der Paarbildung geschieht etwa bei $\qty{1}{\mega\electronvolt}$, 
 zunächst vernachlässigbar ist. Ab $\qty{5}{\mega\electronvolt}$ hat $\sigma_P$ die gleiche Größenordnung wie 
 $\sigma_{\text{Com}}$. Oberhalb von $\qty{100}{\mega\electronvolt}$ sind der Compton- und Photo-Effekt so vernachlässigbar, 
 dass praktisch nur die Paarbildung statt findet.
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width =0.8\textwidth]{figures/Germanium.png}
     \caption{Darstellung des Absorptionskoeffizienten abhängig von den Einzelnen Absorptions Phänomenen, am Beispiel Germanium \cite{Versuchsanleitung}.}
     \label{fig:Germanium}
+\end{figure}
+
+\subsection{Beta-Strahlung}
+\subsubsection{Ursprung Beta-Strahlung}
+Die Entstehung von Betastrahlung ist mit radioaktiven Zerfallsprozessen verbunden, bei denen instabile Atomkerne eine von 
+der stabilen Anordnung abweichende Protonen- oder Neutronenzahl aufweisen. In diesen Zerfällen werden hochenergetische 
+Elektronen, entweder negativ oder positiv geladen, emittiert. Dies geschieht durch die Umwandlung eines Nukleons gemäß den 
+Gleichungen
+\begin{align*}
+    &n \rightarrow p + \beta + \overline{\nu}_e \\
+    \intertext{und}
+    &p \rightarrow n + \beta^+ + \nu_e.
+\end{align*}
+Zusammen mit dem Elektron wird entweder ein Neutrino oder ein Antineutrino emittiert.
+
+Die kinetische Energie der Beta-Teilchen, die durch diese Kernumwandlungen freigesetzt wird, verteilt sich statistisch 
+auf das Elektron, das Neutrino (oder Antineutrino) und den Rückstoßkern. Diese statistische Verteilung erklärt das 
+kontinuierliche Spektrum eines Betastrahlers im Gegensatz zum diskreten Linienspektrum eines Gammastrahlers.
+Die Maximalenergie $E_{\text{max}}$ der Beta-Teilchen entspricht genau der bei dem Kernumwandlungsprozess freigesetzten 
+Energie. Durch die gleichzeitige Emission des Neutrinos oder seines Antiteilchens wird die Erhaltung von Energie, Impuls 
+und Drehimpuls bei den Kernprozessen sichergestellt.
+Das Neutrino, das bei diesen Zerfallsprozessen emittiert wird, besitzt den Spin $1/2$ und eine neutrale Ladung. 
+Seine Ruhemasse, sofern vorhanden, ist äußerst gering, wahrscheinlich kleiner als $\qty{1}{\electronvolt}$. 
+Die Wechselwirkung des Neutrinos mit Materie ist extrem schwach.
+
+\subsubsection{Wechselwirkung von Beta-Strahlung}
+Die Charakteristika der Beta-Teilchen spielen eine entscheidende Rolle bei ihrer Interaktion mit Materie. 
+Im Vergleich zu anderen Teilchen wie Alpha-Teilchen oder Protonen ist ihre Masse vergleichsweise gering, während ihre 
+Ladung erhalten bleibt. Dies führt dazu, dass Beta-Teilchen, wenn sie durch eine Materieschicht hindurchtreten, einer 
+Vielzahl von Wechselwirkungsprozessen ausgesetzt sind, im Gegensatz zum Verhalten von Gammastrahlen. Diese Wechselwirkungen 
+lassen sich im Wesentlichen in drei Prozesse unterteilen, welche in den folgenden drei Unterkapiteln erklärt werden.
+
+\subsubsection{Elastische Streuung am Atomkern}
+Der erste Prozess, der beobachtet wird, ist die elastische Streuung der Beta-Teilchen am Atomkern. 
+Dieser Mechanismus ist allgemein als Rutherford-Streuung bekannt. Im Coulomb-Feld der Kerne erfahren die Beta-Teilchen 
+Ablenkungen von ihren ursprünglichen Bahnen, die zu signifikanten Winkelabweichungen führen können. Dies hat zwei 
+Haupteffekte: Erstens führt es zu einer Dispersion des ursprünglich parallelen Strahlenbündels und damit zu einer Abnahme 
+der Intensität des Strahls. Zweitens verlängern sich die Bahnen der Beta-Teilchen durch die Absorberschicht erheblich über 
+ihre Reichweite $R$, die den geraden Abstand vom Startpunkt bis zum Endpunkt der Bahn definiert.
+Die Anwendung der bekannten Rutherford-Streuformel auf Beta-Teilchen erfordert jedoch einige Anpassungen, insbesondere 
+aufgrund ihrer relativistischen Geschwindigkeiten nach der Emission aus einem instabilen Kern. Darüber hinaus ist die 
+Annahme eines reinen Coulomb-Feldes eine Vereinfachung, da die Kernladung teilweise durch die Hüllenelektronen abgeschirmt 
+wird, was zu einer modifizierten Radiusabhängigkeit des elektrostatischen Kernfeldes führt. Zusätzlich spielt das 
+magnetische Moment des Elektrons eine Rolle bei der elastischen Streuung, insbesondere bei der Wechselwirkung mit einem 
+polarisierten Betastrahl an sehr dünnen Folien.
+Zusammenfassend führt die elastische Streuung von Beta-Teilchen an Kernen zu einer geringen Energieabnahme (Bremsung), 
+aber zu einer starken Änderung ihrer Flugrichtung, was eine Dispersion des Strahls bewirkt.
+
+\subsubsection{Inelastische Streuungen an Atomkernen des Absorbermaterials}
+Im elektrostatischen Feld der Atomkerne erfahren die geladenen Beta-Teilchen eine Beschleunigung, was zu einem 
+Energieverlust durch die Emission elektromagnetischer Strahlung führt. Interessanterweise unterscheiden sich die 
+Vorhersagen der Quanten- und der klassischen Theorie in Bezug auf diese Wechselwirkung. Während die klassische 
+Theorie viele kleine Energieverluste vorhersagt, legt die Quantentheorie nahe, dass es wenige Ereignisse mit größerem 
+Energieverlust gibt, obwohl die Gesamtenergie, die abgegeben wird, in beiden Theorien ungefähr gleich ist.
+Die von diesem Prozess erzeugten Photonen werden als Bremsstrahlung bezeichnet, und der Wirkungsquerschnitt dieses 
+Bremsverfahrens kann durch 
+\begin{equation*}
+    \sigma_{Br} = \alpha r_e^2 z^2
+\end{equation*}
+bestimmt werden, wobei  $\alpha \approx 1/137 $ die Feinstrukturkonstante ist. Interessant ist auch, wie viel Energie 
+tatsächlich nach dem Durchdringen der Materie verloren geht. Die Energie der Bremsstrahlung kann auf etwa 
+$\text{E}_\text{Br}[\text{keV}] \approx 7,0 \cdot 10^{-7} \text{z} \text{E}^2_\beta$ bestimmt werden. Diese Energiemenge ist jedoch nicht 
+ausreichend, um den kompletten Energieverlust der Beta-Teilchen zu erklären.
+Es gibt daher einen weiteren wichtigen Wechselwirkungsprozess zu berücksichtigen, um dieses Phänomen zu verstehen.
+
+\subsubsection{Inelastische Streuung an Elektronen}
+Bei der inelastischen Streuung an Elektronen wechselwirken Beta-Teilchen mit den Elektronen der Atome im Absorber. 
+Obwohl bei dieser Art von Stoß nur wenig Energie abgegeben wird, können die Elektronen aus ihren Schalen herausgeschlagen
+werden, was zur Ionisierung der Atome führt. Diese Ionisierung erklärt, warum die Beta-Teilchen ihre gesamte Energie 
+abgeben können. Für Energien $E_{\beta} < m_0 c^2$ kann die Änderung der Energie durch die Formel 
+\begin{equation*}
+    \frac{\text{dE}}{\text{dx}} \thickapprox -\frac{2\pi \text{r}_\text{e}^2}{\text{E}_\beta} 
+    \frac{\text{N}_\text{L} \rho}{\text{M}}\text{z}\ln \left( \frac{\text{E}_\beta}{I} \right)
+\end{equation*}
+beschrieben werden, wobei $ I = 3,1 \cdot 10^{-5} z^{0,9}[m_0c^2] $ die Ionisationsenergie der Absorberatome ist. 
+Zu beachten ist, dass $ E_{\beta} $ in $ m_0 c^2 $ angegeben werden muss.
+
+\subsubsection{Gestalt der Absorptionskurve}
+Unter Berücksichtigung dieser Prozesse wird in \autoref{fig:Absorptionskurve_beta} 
+die Absorptionskurve der Beta-Strahlung dargestellt. Dabei wird die Massenbelegung $R = \rho D$ anstelle der Schichtdicke 
+$D$ verwendet. Es ist zu beachten, dass nach einer bestimmten Massenbelegung $R_{\text{max}}$ nur noch eine konstante 
+Untergrundintensität messbar ist. Dieser Untergrund setzt sich im Wesentlichen aus Resten der kosmischen Strahlung und den 
+radioaktiven Elementen in der Umgebung zusammen. Die maximale Reichweite $R_{\text{max}}$ der Beta-Teilchen ermöglicht 
+die Bestimmung ihrer maximalen Energie. Für Teilchen aus einem kontinuierlichen Spektrum gilt
+\begin{equation}
+    \label{eqn:E_max}
+    \text{E}_\text{max} = 1,92\sqrt{\text{R}_\text{max}^2 + 0,22\text{R}_\text{max}}[\unit{\mega\electronvolt}].
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =0.8\textwidth]{figures/Absorptionskurve_beta.png}
+    \caption{Verlauf der Strahlenintensität gegen die Massenbelegung $R = \rho D$ \cite{Versuchsanleitung}.}
+    \label{fig:Absorptionskurve_beta}
 \end{figure}
