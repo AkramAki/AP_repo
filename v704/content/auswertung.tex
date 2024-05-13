@@ -118,7 +118,8 @@ Aus dem Vergleich können Rückschlüsse auf die Absorptionsmeachanismen gemacht
 \end{align*}
 
 \subsection{Messung der Maximalenergie von instabilem Cäsium}
-In \autoref{tab:beta} sind die gemessenen Werte aufgeführt.
+In \autoref{tab:beta} sind die gemessenen Werte mit Aluminum als Absorber
+aufgeführt.
 \begin{table}
     \centering
     \caption{Messwerte der Absorption von $\beta$-Strahlung.}
@@ -152,7 +153,9 @@ die logarithmierten Aktivitäten einen linearen Verlauf aufweisen. Zum einen han
 Absorptionskurve und zum anderen um Untergrundstrahlung. Da in diesem Versuchsteil nur die Bestimmung der maximalen 
 Reichweite der $\beta$-Teilchen von Interesse ist, wird der Nulleffekt nicht mit berücksichtigt. Es wird nun eine 
 lineare Regression der logarithmierten Aktivitäten in den zwei Teilbereichen durchgeführt, welche in 
-\autoref{fig:linreg_beta} dargestellt ist.
+\autoref{fig:linreg_beta} dargestellt ist. Dabei wurde die $x$-Skala 
+in eine Massenbelegung gemäß $R = d \rho_{\text{alu}}$ umgerechnet, wobei der Literaturwert 
+$rho_{\text{alu}} = \qty{2.7}{\gram\centi\meter}^{-1}$ \cite{Dichte_Alu} ist.
 \begin{figure}
     \centering
     \includegraphics[width =\textwidth]{build/beta.pdf}
@@ -167,15 +170,15 @@ Regressionsgeraden. Aus den Regressionskoeffizienten lässt sich $R_{\text{max}}
 Dabei entspricht der Index $1$ dem linken und Index $2$ dem rechten Teilbereich, $A$ ist die Steigung und $B$
 der Achsenabschnitt. Diese Werte ergeben sich aus der linearen Regression zu
 \begin{align*}
-    &A_1 = \qty{-2.79(0.11)e4}{\per\meter} & &\text{,} & &B_1 = \num{6.30(0.04)} \\
-    &A_2 = \qty{-1.2(0.8)e3}{\per\meter} & &\text{und} & &B_2 = \num{0.12(0.33)}.
+    &A_1 = \qty{-10.3(0.4)}{\meter\tothe{2}\kilo\gram}^{-1} & &\text{,} & &B_1 = \num{6.30(0.04)} \\
+    &A_2 = \qty{-0.43(0.30)}{\meter\tothe{2}\kilo\gram}^{-1} & &\text{und} & &B_2 = \num{0.12(0.33)}.
 \end{align*}\\
-Daraus folgt für die maximale Reichweite der $\beta$-Strahlung
+Daraus folgt
 \begin{equation*}
-    R_{\text{max}} = \qty{231(11)}{\micro\meter}.
+    R_{\text{max}} = \qty{0.0623(0.0029)}{\gram\centi\meter}^{-2}.
 \end{equation*}
 Mithilfe von \autoref{eqn:E_max} kann nun die maximale Energie der $\beta$ Strahlung zu
 \begin{equation*}
-    E_{\text{max}} = \qty{13.69(0.32)}{\kilo\electronvolt}
+    E_{\text{max}} = \qty{0.255(0.007)}{\mega\electronvolt}
 \end{equation*}
 bestimmt werden.

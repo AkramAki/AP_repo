@@ -80,6 +80,7 @@ V_Fe = 7.09 * 1e-6
 n_Fe = z_Fe * Nl / V_Fe
 print(f"mu_compton_FE = {n_Fe * sigma(r,e)} ")
 
+rho_alu = 2.7 * 1e3
 
 # write data
 np.savetxt(
@@ -119,9 +120,9 @@ ax.set(
 fig.savefig("build/blei_gamma.pdf")
 
 # beta
-params_left = ucurve_fit(lin, d_left, count_left)
-params_right = ucurve_fit(lin, d_right, count_right)
-Rmax = (params_right[1] - params_left[1]) / (params_left[0] - params_right[0])
+params_left = ucurve_fit(lin, d_left * rho_alu, count_left)
+params_right = ucurve_fit(lin, d_right * rho_alu, count_right)
+Rmax = (params_right[1] - params_left[1]) / (params_left[0] - params_right[0]) * 1e-1
 Emax = 1.92 * unp.sqrt(Rmax**2 + 0.22 * Rmax)
 print(f"A1 = {params_left[0]}", f"B1 = {params_left[1]}")
 print(f"A2 = {params_right[0]}", f"B2 = {params_right[1]}")
@@ -130,15 +131,15 @@ print(f"Emax = {Emax}")
 
 fig, ax = plt.subplots(layout="constrained")
 ax.set(
-    xlabel=r"$d \mathbin{/} \unit{\micro\meter}$",
+    xlabel=r"$R \mathbin{/} \unit{\kilo\gram\meter}^{-2}$",
     ylabel=r"$\ln \l(A [\unit{\second}] \r) $",
 )
-d_left_plot = np.linspace(d_left[0], 0.00025)
-d_right_plot = np.linspace(0, d_right[-1])
-d_trash_plot = np.linspace(d_trash[0], d_trash[-1])
+d_left_plot = np.linspace(d_left[0] * rho_alu, 0.00025 * rho_alu)
+d_right_plot = np.linspace(0, d_right[-1] * rho_alu)
+d_trash_plot = np.linspace(d_trash[0] * rho_alu, d_trash[-1] * rho_alu)
 
 ax.errorbar(
-    d_left * 1e6,
+    d_left * rho_alu,
     unp.nominal_values(count_left),
     yerr=unp.std_devs(count_left),
     fmt=".",
@@ -146,14 +147,14 @@ ax.errorbar(
     label="Messwerte: Aktivität",
 )
 ax.plot(
-    d_left_plot * 1e6,
+    d_left_plot,
     lin(d_left_plot, *unp.nominal_values(params_left)),
     color="#1f77b4",
     label="Fit: Aktivität",
 )
 
 ax.errorbar(
-    d_trash * 1e6,
+    d_trash * rho_alu,
     unp.nominal_values(count_trash),
     yerr=unp.std_devs(count_trash),
     fmt="k.",
@@ -161,7 +162,7 @@ ax.errorbar(
 )
 
 ax.errorbar(
-    d_right * 1e6,
+    d_right * rho_alu,
     unp.nominal_values(count_right),
     yerr=unp.std_devs(count_right),
     fmt=".",
@@ -169,7 +170,7 @@ ax.errorbar(
     label="Messwerte: Untergrund",
 )
 ax.plot(
-    d_right_plot * 1e6,
+    d_right_plot,
     lin(d_right_plot, *unp.nominal_values(params_right)),
     color="#ff7f0e",
     label="Fit: Untergrund",
