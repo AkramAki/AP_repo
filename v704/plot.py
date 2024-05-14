@@ -178,3 +178,6 @@ ax.plot(
 
 ax.legend()
 fig.savefig("build/beta.pdf")
+
+temp = unp.uarray(0.255, 0.007)
+print((0.29 - temp) / 0.29)
