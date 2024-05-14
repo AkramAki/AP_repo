@@ -1,11 +1,64 @@
 \section{Theorie}
 \label{sec:Theorie}
+Im Folgenden werden die theoretischen Grundlagen des Versuchs erläutert.
+
+\subsection{Aktivierung von stabilen Nukliden durch Neutronen}
+Einige stabile Nuklide werden in einem Neutronenfluss in radioaktive Nuklide überführt. Dieser Prozess wird als Aktivierung
+bezeichnet. Hierbei nimmt ein stabiler Kern ein Neutron aus dem Neutronenfluss auf und wird in Folge dessen instabil.
+Durch einen $\ce{\beta^{-}}$-Zerfall zerfällt der aktivierte Kern unter Aussendung eines $\ce{\beta^{-}}$-Teilchens und eines 
+Elektronen-Antineutrino $\ce{\bar{\symup{\nu}}_e}$ in ein stabilen Kern
+\begin{equation}
+    \ce{n -> p + \beta^{-} + \bar{\symup{\nu}}_e}.
+\end{equation}
+Ist ein stabiler Kern einem Neutronenfluss ausgesetzt, so gibt es eine Sättigungsaktivierung
+\begin{equation}
+    A_{\text{Saett}} = \Phi \sigma N. \label{eqn:Saett}
+\end{equation}
+Dabei ist $\Phi$ die Neutronenflussdichte, $N$ die Anzahl an aktivierbaren Kernen und $\sigma$ der Wirkungsquerschnitt, welcher 
+ein Maß für die Auffangwahrscheinlichkeit eines Neutrons ist. $\sigma$ ist für thermische Neutronen, d.\,h. Neutronen mit geringer
+kinetischer Energie besonders groß. 
 
 \subsection{Das Zerfallsgesetz}
 Der radioaktive Zerfall ist ein statistisches Phänomen. Jedes Isotop besitzt 
 eine für das Isotop charakteristische Zerfallswahrscheinlichkeit, welche durch die Zerfallskonstante 
-$\lambda$ beschrieben wird. Beschreibt $N$ die Anzahl an Nukliden, so ist die die Änderung $\d{N}$ 
-im Zeitintervall $\d{t}$ gegeben durch
+$\lambda$ beschrieben wird. Beschreibt $N$ die Anzahl an Nukliden, so ist die die Änderung $\dif{N}$ 
+im Zeitintervall $\dif{t}$ gegeben durch
 \begin{align}
-    \d{N}
+    \dif{N} &= - \lambda N \dif{t} \\
+    \implies \frac{\dif{N}}{\dif{t}} &= - \lambda N.
+\end{align}
+Die Änderungsrate $\sfrac{\dif{N}}{\dif{t}}$ bezeichnet man als Aktivität $A$. Durch Integration dieser ergibt sich
+die Lösung dieser Differentialgleichung zu
+\begin{equation}
+    N(t) = N_0 \E^{-\lambda t}. \label{eqn:Zerfallsgesetz}
+\end{equation}
+Es kann nun eine Halbwertszeit $t_{\sfrac{1}{2}}$ bestimmt werden. Diese beschreibt die Zeit, in der sich ein 
+Bestand $N_0$ von radioaktiven Nukliden durch radioaktiven Zerfall halbiert. Sie ergibt sich aus der Zerfallskonstante
+zu
+\begin{equation}
+    T_{\sfrac{1}{2}} = \frac{\ln 2}{\lambda}. \label{eqn:Halbwertszeit}
+\end{equation}
+Im Falle eines Isotopengemisches setzt sich die Aktivität des Gemisches aus der Summe der einzelnen Isotopenzerfälle zusammen
+\begin{equation}
+    \frac{\dif{N}}{\dif{t}} = - \sum_{\text{i}} \lambda_{\text{i}} N_{\text{i}0}.
+\end{equation}
+Unterscheiden sich die Halbwertszeiten hinreichend genug (Faktor $2$), so kann in halblogarithmischer Darstellung die
+Zerfallskurve in einzelne Teilbereiche unterteilt werden. Im Falle eines langlebigen und eines kurzlebigen Nuklids kann
+zum einen nach hinreichend langer Messung der Zerfall des kurzlebigen Nuklids vernachlässigt werden. In diesem Bereich 
+kann durch lineare Regression der Zerfall des langlebigen Nuklids extrapoliert werden und dieser aus dem zweiten Teilbereiche
+in der sich die Zerfälle überlagern herausgerechnet werden. 
+
+\subsection{Beispiele für einen einfachen und doppelten Zerfall durch Aktivierung}
+Ein Beispiel für ein aktivierbares Nuklid ist Vanadium. Dieses Nuklid wird durch den Beschuss von thermischen Neutronen
+aktiviert und zerfällt durch einen $\ce{\beta^{-}}$-Zerfall in Chrom
+\begin{equation}
+    \ce{^{51}_23V + n -> ^{52}_23V -> ^{52}_24Cr + \beta^{-} + \bar{\symup{\nu}}_e}. \label{eqn:Valadium}
+\end{equation} 
+Rhodium ist ein weiteres Beispiel für ein aktivierbares Nuklid. In $\qty{10}{\percent}$ der Fälle bildet Rhodium 
+bei Aktivierung einen sogenannten Zwischenkern oder auch Compoundkern. Dabei handelt es sich um das aktivierte Rhodium Nuklid,
+welches in einem angeregten Zustand ist. Durch Emission eines $\gamma$-Quants fällt der Kern in seinen Grundzustand zurück, bevor
+er über einen $\ce{\beta^{-}}$-Zerfall in ein stabiles Palladium Nuklid übergeht
+\begin{align}
+    \ce{^{103}_{45}Rh + n ->[\qty{10}{\percent}] ^{104}_{45}Rh^* -> &^{104}_{45}Rh + \gamma{} -> ^{104}_{46}Pd + \beta^{-} + \bar{\symup{\nu}}_e} \label{eqn:Rhodium_10}\\
+    \ce{^{103}_{45}Rh + n ->[\qty{90}{\percent}] ^{104}_{45}Rh &-> ^{104}_{46}Pd + \beta^{-} + \bar{\symup{\nu}}_e}. \label{eqn:Rhodium_90}
 \end{align}
