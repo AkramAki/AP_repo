@@ -35,6 +35,89 @@
 %    \end{center}
 %\end{wrapfigure}
 
+\subsection{Messung der Halbwertszeit von aktiviertem Vanadium}
+In \autoref{eqn:Valadium} ist der Zerfall von aktiviertem Vanadium dargestellt. Um die Halbwertszeit von Vanadium zu bestimmen, werden die Messwerte aus \autoref{tab:vanadium}
+halblogarithmisch in \autoref{fig:vanadium} aufgetragen und ein lineare Regression durchgeführt, um die Parameter der \autoref{eqn:Zerfallsgesetz}
+zu erhalten. Mit den berechneten Parametern 
+\begin{equation*}
+    \lambda = \qty{3.02(0.16)}{\milli\second}^{-1} \quad \text{und} \quad \ln (A_0) = \qty{1.75(0.05)}{} \\
+\end{equation*}
+wird durch \autoref{eqn:Halbwertszeit} die Halbwertszeit zu $t_{\sfrac{1}{2}} = \qty{230(12)}{\second}$ berechnet.
+Da es sich bei den Zählraten um poissonverteile Werte handelt ist der Fehler $\increment N = \sqrt{N}$, wobei die 
+Fehlerrechnung der python Bibliothek uncertainties \cite{uncertainties} überlassen wird. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{build/vanadium.pdf}
+    \caption{Logarithmierte Aktivität $A$ von aktiviertem Vanadium.}
+    \label{fig:vanadium}
+\end{figure}
+Auf der nächsten Seite folgen die Messwerte für Vanadium und Rhodium, worauf hin die Auswertung von Rhodium beginnt.
+\newpage
+
+\begin{table}
+    \parbox{.45\linewidth}{
+        \centering
+        \caption{Messwerte der Zählrate $N$ \newline von aktiviertem Vanadium.}
+        \label{tab:vanadium}
+        \sisetup{table-format = 3.0} 
+        \begin{tblr}{
+            colspec = {S S[table-format = 2.2] S[table-format = 2.0] S[table-format = 1.2]},
+            row{1} = {guard, mode = math},
+            vline{2,4,6} = {2-11}{text=\clap{$\pm$}}
+        }
+            \toprule 
+            \SetCell[c=2]{c} N_{1-10} && \SetCell[c=2]{c} N_{11-20} && \SetCell[c=2]{c} N_{21-30}&\\
+            \midrule
+            193 & 13.89 & 65 & 8.06 & 38 & 6.16\\
+            155 & 12.45 & 61 & 7.81 & 31 & 5.57\\
+            128 & 11.31 & 54 & 7.35 & 24 & 4.90\\
+            130 & 11.40 & 57 & 7.55 & 23 & 4.80\\
+            98  & 9.90  & 45 & 6.71 & 29 & 5.39\\
+            105 & 10.25 & 69 & 8.31 & 19 & 4.36\\
+            104 & 10.20 & 43 & 6.56 & 21 & 4.58\\
+            78  & 8.83  & 28 & 5.29 & 35 & 5.92\\
+            80  & 8.94  & 40 & 6.32 & 12 & 3.46\\
+            92  & 9.59  & 32 & 5.66 & 15 & 3.87\\
+            \bottomrule
+            &&&&&\\
+            &&&&&\\
+            &&&&&\\
+        \end{tblr}
+    }
+    \hfill
+    \parbox{.45\linewidth}{
+        \centering
+        \caption{Messwerte der Zählrate $N$ \newline von aktiviertem Rhodium.}
+        \label{tab:rhodium}
+        \sisetup{table-format = 3.0} 
+        \begin{tblr}{
+            colspec = {S S[table-format = 2.2] S[table-format = 2.0] S[table-format = 1.2]},
+            row{1} = {guard, mode = math},
+            vline{2,4} = {2}{-}{text=\clap{$\pm$}},
+            vline{6} = {2,3,4,5,6,7,8,9,10,11,12}{text=\clap{$\pm$}},
+            vline{6} = {13,14}{text=\clap{$/$}}
+        }
+            \toprule 
+            \SetCell[c=2]{c} N_{1-13} && \SetCell[c=2]{c} N_{14-26} && \SetCell[c=2]{c} N_{27-37}&\\
+            \midrule
+            641 & 25.32 & 45 & 6.71 & 22 & 4.69\\
+            464 & 21.54 & 30 & 5.48 & 18 & 4.24\\
+            354 & 18.81 & 35 & 5.92 & 20 & 4.47\\
+            293 & 17.12 & 23 & 4.80 & 20 & 4.47\\
+            211 & 14.53 & 43 & 6.56 & 23 & 4.80\\
+            182 & 13.49 & 38 & 6.16 & 12 & 3.46\\
+            111 & 10.54 & 31 & 5.57 & 13 & 3.61\\
+            102 & 10.10 & 31 & 5.57 & 11 & 3.32\\
+            78  & 8.83  & 28 & 5.29 & 20 & 4.47\\
+            76  & 8.72  & 19 & 4.36 & 18 & 4.24\\
+            58  & 7.62  & 29 & 5.39 & 21 & 4.58\\
+            55  & 7.42  & 19 & 4.36 &    &    \\
+            51  & 7.14  & 26 & 5.10 &    &    \\
+            \bottomrule
+        \end{tblr}
+    }
+\end{table}
+
 \subsection{Messung der Halbwertszeit von aktiviertem Rhodium und dessen Compoundkern}
 In \autoref{eqn:Rhodium_10} und \autoref{eqn:Rhodium_90} ist der Zerfall des aktivierten 
 $\ce{^{103}_45Rh}$ zu sehen. Dabei geht das Rhodium in $\qty{10}{\percent}$ der Fälle in einen Compoundkern
@@ -42,39 +125,39 @@ $\ce{^{103}_45Rh}$ zu sehen. Dabei geht das Rhodium in $\qty{10}{\percent}$ der 
 besitzt. Im Vergleich zu der Halbwertszeit des aktivierten Rhodium von $T_{\sfrac{1}{2} \text{,kurz}} = \qty{42.3(0.4)}{\second}$ 
 \cite{Rhodium_Halbwertszeiten} ist der Compoundkern hinreichend langlebiger, sodass man aus der Zerfallskurve den langlebigen
 und kurzlebigen Zerfalls bestimmen kann. Dazu wird die Zählrate $N$ in einem festen Zeitintervall $\increment t$ aufgenommen. 
-Da es sich bei den Zählraten um poissonverteile Werte handelt, ist der Fehler $\increment N = \sqrt{N}$. Die Messwerte 
-der Zählrate im Zeitintervall $\increment t = \qty{20}{\second}$ sind in \autoref{tab:rhodium} aufgeführt.
-\begin{table}
-    \centering
-    \caption{Messwerte der Zählrate $N$ von aktiviertem Rhodium.}
-    \label{tab:rhodium}
-    \sisetup{table-format = 3.0} 
-    \begin{tblr}{
-        colspec = {S S[table-format = 2.2] S[table-format = 2.0] S[table-format = 1.2]},
-        row{1} = {guard, mode = math},
-        vline{2,4} = {2}{-}{text=\clap{$\pm$}},
-        vline{6} = {2,3,4,5,6,7,8,9,10,11,12}{text=\clap{$\pm$}},
-        vline{6} = {13,14}{text=\clap{$/$}}
-    }
-        \toprule 
-        \SetCell[c=2]{c} N_{1-13} && \SetCell[c=2]{c} N_{14-26} && \SetCell[c=2]{c} N_{27-37}&\\
-        \midrule
-        641 & 25.32 & 45 & 6.71 & 22 & 4.69\\
-        464 & 21.54 & 30 & 5.48 & 18 & 4.24\\
-        354 & 18.81 & 35 & 5.92 & 20 & 4.47\\
-        293 & 17.12 & 23 & 4.80 & 20 & 4.47\\
-        211 & 14.53 & 43 & 6.56 & 23 & 4.80\\
-        182 & 13.49 & 38 & 6.16 & 12 & 3.46\\
-        111 & 10.54 & 31 & 5.57 & 13 & 3.61\\
-        102 & 10.10 & 31 & 5.57 & 11 & 3.32\\
-        78  & 8.83  & 28 & 5.29 & 20 & 4.47\\
-        76  & 8.72  & 19 & 4.36 & 18 & 4.24\\
-        58  & 7.62  & 29 & 5.39 & 21 & 4.58\\
-        55  & 7.42  & 19 & 4.36 &    &    \\
-        51  & 7.14  & 26 & 5.10 &    &    \\
-        \bottomrule
-    \end{tblr}
-\end{table}\\
+Da es sich, wie für Vanadium, bei den Zählraten um poissonverteile Werte handelt, ist der Fehler auch hier $\increment N = \sqrt{N}$. Die Messwerte 
+der Zählrate im Zeitintervall $\increment t = \qty{20}{\second}$ sind auf der Seite zuvor, in \autoref{tab:rhodium} aufgeführt.
+%\begin{table}
+%    \centering
+%    \caption{Messwerte der Zählrate $N$ von aktiviertem Rhodium.}
+%    \label{tab:rhodium}
+%    \sisetup{table-format = 3.0} 
+%    \begin{tblr}{
+%        colspec = {S S[table-format = 2.2] S[table-format = 2.0] S[table-format = 1.2]},
+%        row{1} = {guard, mode = math},
+%        vline{2,4} = {2}{-}{text=\clap{$\pm$}},
+%        vline{6} = {2,3,4,5,6,7,8,9,10,11,12}{text=\clap{$\pm$}},
+%        vline{6} = {13,14}{text=\clap{$/$}}
+%    }
+%        \toprule 
+%        \SetCell[c=2]{c} N_{1-13} && \SetCell[c=2]{c} N_{14-26} && \SetCell[c=2]{c} N_{27-37}&\\
+%        \midrule
+%        641 & 25.32 & 45 & 6.71 & 22 & 4.69\\
+%        464 & 21.54 & 30 & 5.48 & 18 & 4.24\\
+%        354 & 18.81 & 35 & 5.92 & 20 & 4.47\\
+%        293 & 17.12 & 23 & 4.80 & 20 & 4.47\\
+%        211 & 14.53 & 43 & 6.56 & 23 & 4.80\\
+%        182 & 13.49 & 38 & 6.16 & 12 & 3.46\\
+%        111 & 10.54 & 31 & 5.57 & 13 & 3.61\\
+%        102 & 10.10 & 31 & 5.57 & 11 & 3.32\\
+%        78  & 8.83  & 28 & 5.29 & 20 & 4.47\\
+%        76  & 8.72  & 19 & 4.36 & 18 & 4.24\\
+%        58  & 7.62  & 29 & 5.39 & 21 & 4.58\\
+%        55  & 7.42  & 19 & 4.36 &    &    \\
+%        51  & 7.14  & 26 & 5.10 &    &    \\
+%        \bottomrule
+%    \end{tblr}
+%\end{table}\\
 Aus diesen Messwerte ergibt sich die Aktivität $A$ im Zeitintervall $\increment t$ zu
 \begin{equation*}
     A = \frac{N}{\increment t}.
@@ -89,22 +172,22 @@ Es kann angenommen werden, dass nach einer Zeit $t_2^* >> T_{\sfrac{1}{2} \text{
 $t$ aufgetragen.
 \begin{figure}
     \centering
-    \includegraphics[width =\textwidth]{build/rhodium.pdf}
+    \includegraphics[width =0.9\textwidth]{build/rhodium.pdf}
     \caption{Logarithmierte Aktivität $A$ von aktiviertem Rhodium.}
     \label{fig:rhodium}
-\end{figure}\\
+\end{figure}
 Mit den Messwerten rechts von $t_2^*$ wird nun eine lineare Regression durchgeführt, welche in \autoref{fig:linreg_long} 
 zu sehen ist.
-\begin{figure}
+\begin{figure}[H]
     \centering
-    \includegraphics[width = \textwidth]{build/rhodium_long.pdf}
+    \includegraphics[width = 0.9\textwidth]{build/rhodium_long.pdf}
     \caption{Lineare Regression des langlebigen Zerfalls von aktiviertem Rhodium.}
     \label{fig:linreg_long}
-\end{figure}\\
+\end{figure}
 Es ergibt sich
 \begin{align*}
     \lambda_{\text{lang}} = \qty{2.4(0.4)}{\milli\second}^{-1} \quad \text{und} \quad \ln(A_{0\text{,lang}}) = \num{1.16(0.21)}.
-\end{align*}\\
+\end{align*}
 Mithilfe dieser Werte kann der langlebige Zerfall aus der Zerfallskurve raus gerechnet werden und die
 Zerfallskonstante des kurzlebigen Zerfalls bestimmt werden. Für die lineare Regression
 in \autoref{fig:linreg_short} werden alle Messwerte links von $t_2^*$ berücksichtigt.
@@ -113,20 +196,22 @@ in \autoref{fig:linreg_short} werden alle Messwerte links von $t_2^*$ berücksic
     \includegraphics[width =\textwidth]{build/rhodium_short.pdf}
     \caption{Lineare Regression des kurzlebigen Zerfalls von aktiviertem Rhodium.}
     \label{fig:linreg_short}
-\end{figure}\\
+\end{figure}
 Es ergibt sich
 \begin{align*}
     \lambda_{\text{kurz}} = \qty{145(0.5)}{\milli\second}^{-1} \quad \text{und} \quad \ln(A_{0\text{,kurz}}) = \num{3.70(0.04)}.
-\end{align*}\\
+\end{align*}
 Mithilfe von \autoref{eqn:Halbwertszeit} kann nun die Halbwertszeit der verschiedenen Zerfälle berechnet werden.
 Sie ergeben sich zu
 \begin{align*}
     T_{\sfrac{1}{2}\text{,kurz}} = \qty{47.8(1.6)}{\second} \quad \text{und} \quad T_{\sfrac{1}{2}\text{,lang}} = \qty{4.83(0.83)}{\minute}.
-\end{align*}\\
-In \autoref{fig:rhodium_all} ist das Ergebnis der Auswertung grafisch dargestellt.
+\end{align*}
+\newpage
+In \autoref{fig:rhodium_all} ist das Ergebnis der gesamten Auswertung von Rhodium grafisch dargestellt.
 \begin{figure}
     \centering
     \includegraphics[width =\textwidth]{build/rhodium_all.pdf}
     \caption{Grafische Darstellung des Gesamtergebnis.}
     \label{fig:rhodium_all}
 \end{figure}
+\newpage
