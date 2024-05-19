@@ -34,3 +34,99 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+\subsection{Messung der Halbwertszeit von aktiviertem Rhodium und dessen Compoundkern}
+In \autoref{eqn:Rhodium_10} und \autoref{eqn:Rhodium_90} ist der Zerfall des aktivierten 
+$\ce{^{103}_45Rh}$ zu sehen. Dabei geht das Rhodium in $\qty{10}{\percent}$ der Fälle in einen Compoundkern
+über, welcher eine Halbwertszeit von $T_{\sfrac{1}{2} \text{,lang}} = \qty{4.34(0.03)}{\minute}$ \cite{Rhodium_Halbwertszeiten} 
+besitzt. Im Vergleich zu der Halbwertszeit des aktivierten Rhodium von $T_{\sfrac{1}{2} \text{,kurz}} = \qty{42.3(0.4)}{\second}$ 
+\cite{Rhodium_Halbwertszeiten} ist der Compoundkern hinreichend langlebiger, sodass man aus der Zerfallskurve den langlebigen
+und kurzlebigen Zerfalls bestimmen kann. Dazu wird die Zählrate $N$ in einem festen Zeitintervall $\increment t$ aufgenommen. 
+Da es sich bei den Zählraten um poissonverteile Werte handelt, ist der Fehler $\increment N = \sqrt{N}$. Die Messwerte 
+der Zählrate im Zeitintervall $\increment t = \qty{20}{\second}$ sind in \autoref{tab:rhodium} aufgeführt.
+\begin{table}
+    \centering
+    \caption{Messwerte der Zählrate $N$ von aktiviertem Rhodium.}
+    \label{tab:rhodium}
+    \sisetup{table-format = 3.0} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 2.2] S[table-format = 2.0] S[table-format = 1.2]},
+        row{1} = {guard, mode = math},
+        vline{2,4} = {2}{-}{text=\clap{$\pm$}},
+        vline{6} = {2,3,4,5,6,7,8,9,10,11,12}{text=\clap{$\pm$}},
+        vline{6} = {13,14}{text=\clap{$/$}}
+    }
+        \toprule 
+        \SetCell[c=2]{c} N_{1-13} && \SetCell[c=2]{c} N_{14-26} && \SetCell[c=2]{c} N_{27-37}&\\
+        \midrule
+        641 & 25.32 & 45 & 6.71 & 22 & 4.69\\
+        464 & 21.54 & 30 & 5.48 & 18 & 4.24\\
+        354 & 18.81 & 35 & 5.92 & 20 & 4.47\\
+        293 & 17.12 & 23 & 4.80 & 20 & 4.47\\
+        211 & 14.53 & 43 & 6.56 & 23 & 4.80\\
+        182 & 13.49 & 38 & 6.16 & 12 & 3.46\\
+        111 & 10.54 & 31 & 5.57 & 13 & 3.61\\
+        102 & 10.10 & 31 & 5.57 & 11 & 3.32\\
+        78  & 8.83  & 28 & 5.29 & 20 & 4.47\\
+        76  & 8.72  & 19 & 4.36 & 18 & 4.24\\
+        58  & 7.62  & 29 & 5.39 & 21 & 4.58\\
+        55  & 7.42  & 19 & 4.36 &    &    \\
+        51  & 7.14  & 26 & 5.10 &    &    \\
+        \bottomrule
+    \end{tblr}
+\end{table}\\
+Aus diesen Messwerte ergibt sich die Aktivität $A$ im Zeitintervall $\increment t$ zu
+\begin{equation*}
+    A = \frac{N}{\increment t}.
+\end{equation*}
+Gemäß \autoref{eqn:Zerfallsgesetz} wird ein exponentieller Verlauf für $N$, als auch für $A$ für die
+einzelnen Teilzerfälle erwartet.
+\begin{align*}
+    A(t) &= A_0 \E^{-\lambda t}\\
+    \implies \ln(A) &= -\lambda t + \ln(A_0).
+\end{align*}
+Es kann angenommen werden, dass nach einer Zeit $t_2^* >> T_{\sfrac{1}{2} \text{,kurz}}$ der kurzlebige Zerfall im Vergleich zum langlebigen vernachlässigbar ist. Durch eine lineare Regression der logarithmierten Aktivitäten nach der Zeit $t_2^*$ kann somit die Zerfallskonstante des langlebigen Zerfalls bestimmt werden. In \autoref{fig:rhodium} sind die logarithmierten Aktivitäten zur Zeit 
+$t$ aufgetragen.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/rhodium.pdf}
+    \caption{Logarithmierte Aktivität $A$ von aktiviertem Rhodium.}
+    \label{fig:rhodium}
+\end{figure}\\
+Mit den Messwerten rechts von $t_2^*$ wird nun eine lineare Regression durchgeführt, welche in \autoref{fig:linreg_long} 
+zu sehen ist.
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/rhodium_long.pdf}
+    \caption{Lineare Regression des langlebigen Zerfalls von aktiviertem Rhodium.}
+    \label{fig:linreg_long}
+\end{figure}\\
+Es ergibt sich
+\begin{align*}
+    \lambda_{\text{lang}} = \qty{2.4(0.4)}{\milli\second}^{-1} \quad \text{und} \quad \ln(A_{0\text{,lang}}) = \num{1.16(0.21)}.
+\end{align*}\\
+Mithilfe dieser Werte kann der langlebige Zerfall aus der Zerfallskurve raus gerechnet werden und die
+Zerfallskonstante des kurzlebigen Zerfalls bestimmt werden. Für die lineare Regression
+in \autoref{fig:linreg_short} werden alle Messwerte links von $t_2^*$ berücksichtigt.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/rhodium_short.pdf}
+    \caption{Lineare Regression des kurzlebigen Zerfalls von aktiviertem Rhodium.}
+    \label{fig:linreg_short}
+\end{figure}\\
+Es ergibt sich
+\begin{align*}
+    \lambda_{\text{kurz}} = \qty{145(0.5)}{\milli\second}^{-1} \quad \text{und} \quad \ln(A_{0\text{,kurz}}) = \num{3.70(0.04)}.
+\end{align*}\\
+Mithilfe von \autoref{eqn:Halbwertszeit} kann nun die Halbwertszeit der verschiedenen Zerfälle berechnet werden.
+Sie ergeben sich zu
+\begin{align*}
+    T_{\sfrac{1}{2}\text{,kurz}} = \qty{47.8(1.6)}{\second} \quad \text{und} \quad T_{\sfrac{1}{2}\text{,lang}} = \qty{4.83(0.83)}{\minute}.
+\end{align*}\\
+In \autoref{fig:rhodium_all} ist das Ergebnis der Auswertung grafisch dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/rhodium_all.pdf}
+    \caption{Grafische Darstellung des Gesamtergebnis.}
+    \label{fig:rhodium_all}
+\end{figure}
