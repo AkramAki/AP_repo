@@ -1,0 +1,8 @@
+#Messung für Rohrdurchmesser 7mm
+#Strömungsgeschwindigkeit in Liter pro min  f_mean in Hz    für Winkel[30, 15, 60] in grad
+#v f_mean_alpha1 f_mean_alpha2 f_mean_alpha3 
+3 610  391  1300
+4 940  525  1971
+5 1300 720  2649
+6 1800 916  3100
+7 2150 1123 3870

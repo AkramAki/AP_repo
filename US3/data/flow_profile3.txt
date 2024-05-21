@@ -1,0 +1,13 @@
+#durchflussrate 3 Liter pro min     rohrdurchmesser 16mm
+#Messtiefe in micro seconds    f_mean in Hz
+14.5 75
+15   85
+15.5 85
+16   92
+16.5 98
+17   98
+17.5 98
+18   98
+18.5 85
+19   85
+19.5 73

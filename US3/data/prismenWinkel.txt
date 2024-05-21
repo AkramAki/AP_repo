@@ -1,0 +1,3 @@
+#PrismenWinkel in grad
+#alpha1 alpha2 alpha3 
+30 15 60

@@ -1,0 +1,8 @@
+#Messung für Rohrdurchmesser 16mm
+#Strömungsgeschwindigkeit in Liter pro min  f_mean in Hz    für Winkel[30, 15, 60] in grad
+#v f_mean_alpha1 f_mean_alpha2 f_mean_alpha3
+3 110 73  171
+4 171 110 244
+5 208 159 354
+6 281 183 337
+7 403 256 659

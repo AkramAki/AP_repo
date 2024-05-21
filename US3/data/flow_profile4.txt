@@ -1,0 +1,15 @@
+#durchflussrate 6 Liter pro min     rohrdurchmesser 16mm
+#Messtiefe in micro seconds    f_mean in Hz
+13.5 122
+14   134
+14.5 146
+15   171
+15.5 208
+16   232
+16.5 256
+17   269
+17.5 281
+18   281
+18.5 265
+19   244
+19.5 208

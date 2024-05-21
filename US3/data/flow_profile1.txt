@@ -1,0 +1,14 @@
+#durchflussrate 3 Liter pro min     rohrdurchmesser 10mm
+#Messtiefe in micro seconds    f_mean in Hz
+12.5 134
+13   159
+13.5 183
+14   220
+14.5 244
+15   256
+15.5 244
+16   220
+16.5 183
+17   159
+17.5 134
+18   140

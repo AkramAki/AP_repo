@@ -1,0 +1,14 @@
+#durchflussrate 6 Liter pro min     rohrdurchmesser 10mm
+#Messtiefe in micro seconds    f_mean in Hz
+12.5 281
+13   354
+13.5 452
+14   537
+14.5 623
+15   659
+15.5 671
+16   610
+16.5 500
+17   403
+17.5 346
+18   281
