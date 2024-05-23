@@ -34,3 +34,73 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+\subsection{Messung der Strömungsgeschwindigkeit}
+Die Strömungsgeschwindigkeit kann durch umstellen von \autoref{eqn:} aus der Frequenzverschiebung $\increment \nu$ bestimmt werden.
+Sie ergibt sich zu 
+\begin{equation*}
+    v = \frac{\increment \nu c_\text{L}}{2 \nu_0 \cos\alpha}.
+\end{equation*}\\
+Zunächst wird das Rohr mit Innendurchmesser $d = \qty{16}{\milli\meter}$ untersucht. Hierbei ist die Frequenz des Ultraschallgenerators $\nu_0 = \qty{2}{\mega\hertz}$.
+ In \autoref{tab:vel_16} sind die Messergebnisse für $\increment \nu$ und die daraus resultierenden Geschwindigkeiten zu finden.
+\begin{table}
+    \centering
+    \caption{Berechnete Strömungsgeschwindigkeiten bei einem Rohrdurchmesser von $d = \qty{16}{\milli\meter}$.}
+    \label{tab:vel_16}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S[table-format = 1.0] S[table-format = 3.0] S[table-format = 3.0] S[table-format = 3.0] S S S},
+        row{1,2} = {guard, mode = math}
+    }
+        \toprule 
+        \unit{\liter\per\minute} & \SetCell[c=3]{c} \increment \nu \mathbin{/} \unit{\hertz} &&& \SetCell[c=3]{c} v \mathbin{/} \unit{\meter\per\second} && \\
+        \cmidrule[lr]{2-4} \cmidrule[lr]{5-7}
+        & \alpha = \qty{80}{\degree} & \alpha = \qty{71}{\degree} & \alpha = \qty{55}{\degree} & \alpha = \qty{80}{\degree} & \alpha = \qty{71}{\degree} & \alpha = \qty{55}{\degree} \\
+        \midrule
+        3 & 73  & 110 & 171 & 0.15 & 0.19 & 0.13 \\
+        4 & 110 & 171 & 244 & 0.23 & 0.29 & 0.19 \\
+        5 & 159 & 208 & 354 & 0.28 & 0.41 & 0.28 \\
+        6 & 183 & 281 & 337 & 0.38 & 0.48 & 0.26 \\
+        7 & 256 & 403 & 659 & 0.54 & 0.67 & 0.51 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+In \autoref{fig:vel_16} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ gegen die Geschwindigkeiten $v$ aufgetragen.
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/vel_16.pdf}
+    \caption{$\sfrac{\increment \nu}{\cos\alpha}$ als Funktion der Geschwindigkeit bei einem Rohrdurchmesser von $d = \qty{16}{\milli\meter}$.}
+    \label{fig:vel_16}
+\end{figure}
+
+Nun wird das Rohr mit Innendurchmesser $d  = \qty{7}{\milli\meter}$ untersucht. Dazu wird analog zum vorherigen Rohr vorgegangen. In \autoref{tab:vel_7} 
+sind die Messergebnisse für $\increment \nu$ und die daraus resultierenden Geschwindigkeiten aufgetragen.
+\begin{table}
+    \centering
+    \caption{Berechnete Strömungsgeschwindigkeiten bei einem Rohrdurchmesser von $d = \qty{7}{\milli\meter}$.}
+    \label{tab:vel_7}
+    \sisetup{table-format = 1.2} 
+    \begin{tblr}{
+        colspec = {S[table-format = 1.0] S[table-format = 4.0] S[table-format = 4.0] S[table-format = 4.0] S S S},
+        row{1,2} = {guard, mode = math}
+    }
+        \toprule 
+        \unit{\liter\per\minute} & \SetCell[c=3]{c} \increment \nu \mathbin{/} \unit{\hertz} &&& \SetCell[c=3]{c} v \mathbin{/} \unit{\meter\per\second} && \\
+        \cmidrule[lr]{2-4} \cmidrule[lr]{5-7}
+        & \alpha = \qty{80}{\degree} & \alpha = \qty{71}{\degree} & \alpha = \qty{55}{\degree} & \alpha = \qty{80}{\degree} & \alpha = \qty{71}{\degree} & \alpha = \qty{55}{\degree} \\
+        \midrule
+        3 & 391  & 610  & 1300 & 0.82 & 1.02 & 1.01 \\
+        4 & 525  & 940  & 1971 & 1.27 & 1.37 & 1.54 \\
+        5 & 720  & 1300 & 2649 & 1.76 & 1.88 & 2.06 \\
+        6 & 916  & 1800 & 3100 & 2.43 & 2.39 & 2.42 \\
+        7 & 1123 & 2150 & 3870 & 2.90 & 2.93 & 3.02 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+In \autoref{fig:vel_7} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ gegen die Geschwindigkeiten $v$ aufgetragen.
+\begin{figure}
+    \centering
+    \includegraphics[width = \textwidth]{build/vel_7.pdf}
+    \caption{$\sfrac{\increment \nu}{\cos\alpha}$ als Funktion der Geschwindigkeit bei einem Rohrdurchmesser von $d = \qty{7}{\milli\meter}$.}
+    \label{fig:vel_7}
+\end{figure}

@@ -1,2 +1,68 @@
 \section{Versuchsaufbau und Durchführung}
 \label{sec:Durchführung}
+Der Versuchsaufbau ist in \autoref{fig:aufbau} zu sehen.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/aufbau.jpeg}
+    \caption{Versuchsaufbau (Eigenaufnahme).}
+    \label{fig:aufbau}
+\end{figure}\\
+Dieser besteht aus Strömungsrohren mit verschiedenen innen- und Außendurchmessern, durch welche ein Gemisch
+aus Wasser, Glycerin und Glaskugeln strömt. Die Strömungsgeschwindigkeit kann dabei durch eine Zentrifugalpumpe 
+(oben rechts) zwischen $0$ bis $\qty{10}{\liter\per\minute}$ variiert werden, wobei die Viskosität der Flüssigkeit
+so gewählt wurde, dass die entstehenden Strömungen laminar sind. Zur Messung der Dopplerverschiebung wird ein Echoskop
+verwendet. Dieses besteht aus einem Ultraschall Doppler-Generator im Pulsbetrieb und einer Ultraschallsonde mit einer
+Frequenz von $\qty{2}{\mega\hertz}$. Die aufgenommenen Werte werden auf einem Rechner im Programm \textit{FlowView}
+ausgewertet und können direkt abgelesen werden. Das Echoskop und der Rechner sind in \autoref{fig:aufbau2}
+zu sehen.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.6\textwidth]{figures/aufbau2.jpeg}
+    \caption{Messapparat zur Messung der Dopplerverschiebung (Eigenaufnahme).}
+    \label{fig:aufbau2}
+\end{figure}
+Um den Dopplerwinkel $\alpha$ reproduzierbar einzustellen, wird ein Doppler-Prisma mit drei unterschiedlichen Einschallwinkeln 
+verwendet. Dieses Prisma ist in \autoref{fig:prisma} schematisch dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.3\textwidth]{figures/prisma.png}
+    \caption{Schematische Darstellung des Doppler-Prisma \cite{Versuchsanleitung}.}
+    \label{fig:prisma}
+\end{figure}\\
+Der Abstand zwischen Sonde und Flüssigkeit ist bei allen drei Einstellflächen gleich. in \autoref{tab:winkel}
+sind die einstellbaren Dopplerwinkel zu den jeweiligen Einstellflächen aufgetragen.
+\begin{table}
+    \centering
+    \caption{Einstellbare Dopplerwinkel $\alpha$ durch die Einschallwinkel $\theta$ des Doppler-Prisma.}
+    \label{tab:winkel}
+    \sisetup{table-format = 2.0} 
+    \begin{tblr}{
+        colspec = {S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \theta \mathbin{/} \unit{\degree} & \alpha \mathbin{/} \unit{\degree} \\
+        \midrule
+        15 & 80 \\
+        30 & 71 \\
+        60 & 55 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\subsection{Messung der Strömungsgeschwindigkeit}
+Im ersten Versuchsteil werden die Strömungsgeschwindigkeiten zweier Rohrdurchmesser als Funktion des Dopplerwinkels für fünf
+verschiedene Flussgeschwindigkeiten bestimmt. Dazu wird das Doppler-Prisma am jeweiligen Rohr platziert und die Frequenzverschiebung
+$\increment \nu$ gemessen, anschließend wird die Strömungsgeschwindigkeit mithilfe der Zentrifugalpumpe variiert. Dabei ist zu beachten,
+dass am Ultraschallgenerator das \textit{SAMPLE VOLUME} auf \textit{LARGE} und die Zentrifugalpumpe auf \textit{Mode M1} gestellt ist.
+Aus der Frequenzverschiebung lässt sich die Strömungsgeschwindigkeit bestimmen.
+
+\subsection{Messung des Strömungsprofils}
+Unter einem Prismenwinkel von $\qty{15}{\degree}$ wird das Strömungsprofil zweier Rohrdurchmesser bestimmt. Dabei wird das 
+\textit{SAMPLE VOLUME} am Ultraschallgenerator auf \textit{SMALL} gestellt, um die Messtiefe variieren zu können. Diese wird
+mit dem Regler \textit{DEPTH} am Ultraschallgenerator eingestellt, wobei diese in $[\unit{\micro\second}]$ angegeben ist. Im 
+Doppler-Prisma entsprechen $\qty{4}{\micro\second} \, \hat{=} \, \qty{10}{\milli\meter}$ und in der verwendeten Flüssigkeit
+entsprechen $\qty{4}{\micro\second} \, \hat{=} \, \qty{7}{\milli\meter}$. Das Strömungsprofil wird jeweils bei ein einer Pumpeneinestellung
+von $\qty{3}{\liter\per\minute}$ und $\qty{6}{\liter\per\minute}$ als Funktion der Messtiefe bestimmt.
+
+
