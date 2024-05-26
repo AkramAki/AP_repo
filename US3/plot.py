@@ -87,17 +87,51 @@ fig.savefig("build/vel_7.pdf")
 
 
 #####           Auswertung flow profile of doppler liquid           #####
+meassure_depths = []
+f_means = []
+figs, axs = [], []
+labels = []
+for i in range(4):
+    fig, ax = plt.subplots(layout="constrained")
+    figs.append(fig)
+    axs.append(ax)
+
 ###       for pipe diameter 10mm and flow velocity 3 l/min      ###
 meassure_depth, f_mean = np.genfromtxt("data/flow_profile1.txt", unpack=True)
-
+meassure_depths.append(meassure_depth)
+f_means.append(f_mean)
+labels.append("d = 10mm, Flussgeschwindigkeit 3l/min")
 
 ###       for pipe diameter 10mm and flow velocity 6 l/min      ###
 meassure_depth, f_mean = np.genfromtxt("data/flow_profile2.txt", unpack=True)
-
+meassure_depths.append(meassure_depth)
+f_means.append(f_mean)
+labels.append("d = 10mm, Flussgeschwindigkeit 6l/min")
 
 ###       for pipe diameter 16mm and flow velocity 3 l/min      ###
 meassure_depth, f_mean = np.genfromtxt("data/flow_profile3.txt", unpack=True)
-
+meassure_depths.append(meassure_depth)
+f_means.append(f_mean)
+labels.append("d = 16mm, Flussgeschwindigkeit 3l/min")
 
 ###       for pipe diameter 16mm and flow velocity 6 l/min      ###
 meassure_depth, f_mean = np.genfromtxt("data/flow_profile4.txt", unpack=True)
+meassure_depths.append(meassure_depth)
+f_means.append(f_mean)
+labels.append("d = 16mm, Flussgeschwindigkeit 6l/min")
+
+a = angles[0]
+velocitys = [v(np.asarray(f) / np.cos(a)) for f in f_means]
+for i, fig, ax, v, depth in zip(range(4) ,figs, axs, velocitys, meassure_depths):
+    ax.plot(
+        depth,
+        np.abs(np.asarray(v)*100),
+        "x",
+        label=labels[i],
+    )
+    ax.set(
+    xlabel=r"Messtiefe $x \mathbin{/} \unit{\micro\second}$",
+    ylabel=r"Strömungsgeschwindikeit $v \mathbin{/} \unit{\centi\meter\second}^{-1} $",
+    )
+    ax.legend()
+    fig.savefig("build/flow_profile" + str(i + 1) + ".pdf")

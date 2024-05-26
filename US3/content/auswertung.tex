@@ -104,3 +104,40 @@ In \autoref{fig:vel_7} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ geg
     \caption{$\sfrac{\increment \nu}{\cos\alpha}$ als Funktion der Geschwindigkeit bei einem Rohrdurchmesser von $d = \qty{7}{\milli\meter}$.}
     \label{fig:vel_7}
 \end{figure}
+
+\newpage
+\subsection{Messung des Strömungsprofils}
+Das Echoskop erlaubt das messen der Frequenzverschiebung für feste Messtiefen, wobei die Messtiefe in $\unit{\micro\second}$
+angegeben ist. Die emittierten Schall Wellen müssen zunächst durch eine Vorlaufstrecke von $\qty{30.7}{\milli\meter}$, bestehend aus dem 
+Prismenmaterial Acryl, propagieren. In Acryl entspricht $\qty{4}{\micro\second} = \qty{10}{\milli\meter}$, sodass sich eine Vorlaufstrecke von 
+$\qty{12.28}{\milli\meter}$. In der genutzten Dopplerflüssigkeit entspricht $\qty{4}{\micro\second} = \qty{7}{\milli\meter}$, weshalb sich für 
+die Röhrendurchmesser $\qty{10}{\milli\meter}$ und $\qty{16}{\milli\meter}$ die relevanten Messbereiche etwa zu
+$\qty{12.28}{\milli\meter} - \qty{18}{\milli\meter}$ und $\qty{12.28}{\milli\meter} - \qty{21.5}{\milli\meter}$ ergeben. 
+In die Vorlaufstrecke wurde nicht die Dicke der Röhre berücksichtigt, da das Röhren Material nicht angegeben ist.
+In \autoref{fig:allplots} wird die Messtief in $\unit{\micro\second}$ gegen die errechneten 
+Strömungsgeschwindigkeiten aufgetragen.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{build/flow_profile1.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{build/flow_profile2.pdf}
+    \end{minipage}
+    \vskip\baselineskip
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{build/flow_profile3.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{build/flow_profile4.pdf}
+    \end{minipage}
+    \caption{Messungen der Strömungsgeschwindigkeit für Unterschiedliche Röhrendurchmesser und Flussgeschwindigkeiten aufgetragen gegen die Messtiefe.}
+    \label{fig:allplots}
+\end{figure}

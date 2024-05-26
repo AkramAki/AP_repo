@@ -1,2 +1,45 @@
 \section{Theorie}
 \label{sec:Theorie}
+Der Doppler-Effekt ist ein physikalisches Phänomen, das die Veränderung der Frequenz einer Welle beschreibt, wenn sich die 
+Quelle und der Beobachter relativ zueinander bewegen. Dieses Prinzip wird in der Doppler-Sonographie verwendet, um die 
+Geschwindigkeit von Partikeln in einer Flüssigkeit zu messen.
+Wenn eine Ultraschallwelle auf bewegte Partikel trifft, wie z.B. Blutzellen, wird die Frequenz der reflektierten Welle 
+verändert. Diese Frequenzverschiebung $\Delta \nu$ ist direkt proportional zur Geschwindigkeit der Partikel $v$. 
+Die Beziehung kann für den Fall, dass die Winkel der einlaufenden bzw auslaufenden Welle zur Geschwindigkeitsrichtung $v$
+identisch sind, durch die folgende Gleichung
+\begin{equation*}
+    \Delta \nu = 2 \cdot \nu_0 \cdot \frac{v}{c} \cdot \cos(\alpha)
+\end{equation*}
+ausgedrückt werden.
+Dabei ist $\nu_0$ die ausgesendete Frequenz der Ultraschallwelle, $c$ die Schallgeschwindigkeit in der Flüssigkeit, $\alpha$ der Winkel zwischen der 
+Richtung der Ultraschallwelle und der Bewegungsrichtung der Partikel.
+Ultraschallwellen werden durch den piezoelektrischen Effekt erzeugt. Piezoelektrische Materialien, wie Quarze, verändern ihre Form unter einem 
+elektrischen Feld und erzeugen dabei Schallwellen, wenn sie in ihrer Resonanzfrequenz angeregt werden. Diese Eigenschaft wird in Ultraschallsonden 
+genutzt, um präzise Schallwellen zu erzeugen und zu empfangen.
+In der Doppler-Sonographie wird eine Ultraschallsonde sowohl als Sender als auch als Empfänger genutzt. Die Sonde sendet Schallwellen in die 
+Flüssigkeit und empfängt die reflektierten Wellen. Durch die Messung der Frequenzverschiebung der reflektierten Wellen kann die Geschwindigkeit 
+der Partikel bestimmt werden.
+Dieser Sachverhalt ist in \autoref{fig:theorie1} zu sehen.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/theorie1.png}
+    \caption{Untersuchung einer Flüssigkeit mithilfe des Impuls-Echo Verfahrens \cite{Versuchsanleitung}.}
+    \label{fig:theorie1}
+\end{figure}
+Um die Genauigkeit der Messung zu erhöhen, wird ein Prisma zwischen der Sonde und dem Rohr verwendet, um den Dopplerwinkel $\alpha$ optimal 
+einzustellen. 
+\begin{wrapfigure}[8]{r}{0.3\textwidth}
+    \begin{center}
+        \captionsetup{format=plain}
+        \includegraphics[width=0.2\textwidth, trim=0 0 0 2cm]{figures/theorie2.png}
+        \caption{Darstellung des Primas zur besseren Kopplung der Sonde \cite{Versuchsanleitung}.}
+        \label{fig:theorie2}
+    \end{center}
+\end{wrapfigure}
+Die Darstellung des Prismas mit seinen verschiedenen Winkeln kann der \autoref{fig:theorie2} entnommen werden.
+Der Winkel $\alpha$ kann durch die folgende Beziehung
+\begin{equation*}
+    \alpha = \qty{90}{\degree} - \arcsin \left( \frac{c_L}{c_P} \cdot \sin(\theta) \right)
+\end{equation*}
+berechnet werden.
+Hierbei sind $c_L$ die Schallgeschwindigkeit in der Flüssigkeit, $c_P$ die Schallgeschwindigkeit im Prisma, $\theta$ der Winkel des Prismas.
