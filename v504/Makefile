@@ -5,8 +5,8 @@ build/kennlinie1.pdf: plot.py ../matplotlibrc ../header-matplotlib.tex | build
 	# so that matplotlib can find the tex header when running
 	# LaTeX in the tmp directory
 	# and set the matplotlibrc
-	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python plot.py
-
+	TEXINPUTS=$$(pwd)/..: MATPLOTLIBRC=../matplotlibrc python plot.python
+	
 # hier weitere Abhängigkeiten für build/v504.pdf deklarieren:
 build/v504.pdf: build/kennlinie1.pdf
 

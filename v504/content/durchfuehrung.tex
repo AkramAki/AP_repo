@@ -1,2 +1,36 @@
 \section{Durchführung}
 \label{sec:Durchführung}
+\subsection{Aufnahme der Kennlinie einer Hochvakuumdiode}
+\begin{figure}
+    \centering
+    \includegraphics[width =0.48\textwidth]{figures/aufbau1.png}
+    \caption{Schaltskizze zur Untersuchung der Kennlinie einer Hochvakuumdiode \cite{Versuchsanleitung}.}
+    \label{fig:aufbau1}
+\end{figure}
+Zur Untersuchung der Kennlinie der genutzten Hochvakuumdiode wird die Schaltung aus \autoref{fig:aufbau1} 
+genutzt, wobei anstelle des XY-Schreibers ein Strommessgerät angeschlossen ist.
+Hauptbestandteil des Aufbaus ist die in \autoref{fig:diode} 
+dargestellt Diode. Diese wird an verschiedene Geräte gekoppelte, welche das verstellen der Heiz- und Saugspannung ermöglichen
+und das Messen des ankommenden Elektronenstroms an der Diode erlauben.
+Für die erste Kennlinie wird der Heizstrom $I_\text{heiz}$, welcher das Draht in der Kathode zum glühen bringt, auf $\qty{2}{\ampere}$ gestellt und die zugehörige Heizspannung 
+$U_\text{heiz}$ notiert. Daraufhin wird die Saugspannung $U_\text{saug}$ von $\qty{0}{\volt}$ schrittweise erhöht, bis der gemessene Strom $I$ eine Sättigung aufweist.
+Bei jedem Schritt $\increment U_\text{saug}$ wird ein Wertepaar $(U_\text{saug}, I)$ notiert. Um nicht zu kleinschrittig die Saugspannung zu variieren, wird zu begin einmal
+die Saugspannung $U_\text{saug, max}$ ermittelt, bei der die Sättigung des Stroms sichtbar wird und die Schrittweite $\increment U_\text{saug}$ daraufhin
+so gewählt, dass etwa 15 Messwerte aufgenommen werden. 
+Für die Kennlinie 2 bis 5 wird dasselbe vorgehen wiederholt und dabei der Heizstrom für jede Kennlinie um $\increment I_\text{heiz} = \qty{0.1}{\ampere}$ 
+erhöht. Die Kennlinie 5 wird mit einer höheren Auflösung aufgenommen, da diese Aufschluss über den Gültigkeitsbereichs des Langmuir-Schottkyschen
+Raumladungsgesetzes geben soll. Daher werden für Kennlinie 5 etwa 30 Wertepaare aufgenommen.
+
+\subsection{Aufnahme des Anlaufstromgebiets einer Hochvakuumdiode}
+\begin{figure}
+    \centering
+    \includegraphics[width =0.48\textwidth]{figures/aufbau2.png}
+    \caption{Schaltskizze zur Untersuchung der Kennlinie einer Hochvakuumdiode \cite{Versuchsanleitung}.}
+    \label{fig:aufbau2}
+\end{figure}
+Um die Anlaufstromkurve zu ermitteln wird die Schaltung aus \autoref{fig:aufbau2}
+genutzt. In der Schaltskizze ist zu sehen, dass die austretenden Elektronen diesmal ein Gegenfeld überwinden müssen und daher abgebremst statt beschleunigt 
+werden. Zur Ermittlung der Anlaufstromkurve wird die Gegenspannung in diskreten Schritten von $\qty{0}{\volt}$ auf ein $U_\text{gegen, max}$ inkrementiert, 
+während Wertepaare $(U_\text{gegen}, I)$ aufgenommen werden. $I$ ist dabei der gemessene Elektronenstrom, daher die Elektronen die das Gegenfeld 
+überwinden konnten, und $U_\text{gegen, max}$ ist die Spannung die benötigt wird um einen
+Strom $I \thickapprox 0$ zu messen. In diesem Versuch wurden 10 Messwerte von $\qty{0}{\ampere}$ bis $\qty{1}{\ampere}$ aufgenommen. 

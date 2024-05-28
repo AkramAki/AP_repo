@@ -2,11 +2,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 from ucurve_fit import ucurve_fit
 import uncertainties.unumpy as unp
+import scipy.constants as const
 
 
 # theory functions
 def lagmuir(x, c, e):
     return c * x**e
+
+def lin(x, m, b):
+    return m * x + b
 
 
 # kennlinienschar
@@ -43,3 +47,14 @@ ax.set(
 )
 ax.legend()
 fig.savefig("build/kennlinie5.pdf")
+
+####        Anlauf        ####
+U, I = np.genfromtxt("data/anlauf.txt", unpack=True)
+fig, ax = plt.subplots(1, 1, layout="constrained")
+ax.plot(U, I)
+fig.savefig("build/anlauf.pdf")
+ln_I = np.log(I)
+params = ucurve_fit(lin, U, ln_I)
+print(f"Steigung = {params[0]}", f"y-Achsenabschnitt = {params[1]}")
+temperatur = const.elementary_charge / (np.abs(params[0]) * const.Boltzmann)
+print(f"Temperatur = {temperatur}")
