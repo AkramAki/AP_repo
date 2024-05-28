@@ -1,2 +1,43 @@
 \section{Theorie}
 \label{sec:Theorie}
+Schall ist eine sich longitudinale ausbreitende Welle, die sich aufgrund von Druckschwankungen fortbewegt. 
+Mithilfe von der akustischen Impedanz $Z = c \rho$ kann eine Schallwelle durch 
+\begin{equation*}
+    p(x,t) = p_0 + v_0 Z \cos(wt-kx) 
+\end{equation*}
+dargestellt werden, wobei $\rho$ die Dichte des Materials und $c$ die Schallgeschwindigkeit im Material ist.
+Schallwellen in einem Frequenzbereich von ca. $\qty{16}{\hertz}$ bis ca. $\qty{20}{\kilo\hertz}$ sind von Menschen hörbar. Liegen die 
+Frequenzbereich zwischen ca. $\qty{20}{\kilo\hertz}$ bis ca. $\qty{1}{\giga\hertz}$ wird von Ultraschall gesprochen, während bei Frequenzen 
+über dem Ultraschall Bereich von Hyperschall die Rede ist. Unter der Hörschwelle befindet sich der Infraschall Bereich.
+Schallwellen besitzen wie Elektromagnetische Wellen eine Phasengeschwindigkeit jedoch ist diese Materialabhängig, da Schallwellen aufgrund von 
+Druck- bzw. Dichteänderungen propagieren. Die Schallgeschwindigkeit in Flüssigkeiten hängt von der Kompressibilität $\kappa$ und der Dichte $\rho$
+ab und berechnet sich als
+\begin{equation*}
+    c_\text{Fl} = \sqrt{\frac{1}{\kappa \cdot \rho}}.
+\end{equation*}
+In Flüssigkeiten breiten sich Schallwellen immer als longitudinale Welle aus, während im Festkörper auch Transversalwellen möglich sind.
+Dies hat mit Schubspannungen zu tun, wodurch die Kompressibilität $\kappa^{-1}$ durch das Elastizitätsmodul E ersetzt wird. 
+Die Schallgeschwindigkeit in Festkörpern berechnet sich somit zu 
+\begin{equation*}
+    c_\text{Fe} = \sqrt{\frac{E}{\rho}},
+\end{equation*}
+wobei zu beachten ist, dass die Schallgeschwindigkeit in Materie grundsätzlich Richtungsabhängig ist.
+Die Intensität einer Schallwelle bleibt aufgrund von Absorptionsprozessen während der Ausbreitung nicht konstant. Wird von einer Startintensität
+$I_0$ ausgegangen, kann die Intensität nach dem zurückgelegten Ort $x$ mit der Formel
+\begin{equation}
+    \label{eqn:absorption}
+    I(x) = I_0 \cdot \text{e}^{-\alpha x}
+\end{equation}
+berechnet werde.
+Dabei ist $\alpha$ der Absorptionskoeffizient der Schallamplitude. Genau wie bei Elektromagnetischen Wellen können Schallwellen bei 
+Materialübergängen reflektiert als auch transmittiert werden. Der Reflexionskoeffizient $R$ zwischen zwei angrenzenden Medien ist
+\begin{equation*}
+    R = \left(\frac{Z_1 - Z_2}{Z_1 + Z_2}\right)^2,
+\end{equation*}
+woraus der Transmittierte Anteil $T = 1 - R$ folgt.
+Zur Erzeugung von Ultraschall wird häufig der piezoelektrische Effekt genutzt. Ein piezoelektrischer Kristall, der einem elektrischen Wechselfeld 
+ausgesetzt wird, beginnt zu schwingen und erzeugt Ultraschallwellen. Wenn die Frequenz des elektrischen Feldes mit der Eigenfrequenz des Kristalls
+übereinstimmt, werden starke Schwingungen erzeugt, die für die Ultraschallanwendung genutzt werden können. Dieselben Kristalle können auch 
+Ultraschallwellen empfangen, was das in diesem Versuch genutzte Impuls-Echo-Verfahren ermöglicht.
+Dabei entsendet ein Echoskop Schallwellen in Impulsen und misst die Intensität der zurück reflektierten Wellen als auch die verstrichene Zeit 
+seit dem aussenden des Impulses. Bei bekannter Schallgeschwindigkeit kann Aufschluss über Fehlstellen in zu untersuchenden Materialien gewonnen werden.
