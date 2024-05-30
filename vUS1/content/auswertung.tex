@@ -34,3 +34,112 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+\subsection{Schallgeschwindigkeitsmessung}
+Die gemessenen Laufzeitdifferenzen $T$ für verschiedene Zylinderhöhen $h$ sind in \autoref{tab:schall_absoption} 
+aufgetragen.
+\begin{table}
+    \centering
+    \caption{Laufzeitdifferenzen $T$ für verschiedener Zylinderhöhen $h$ von Acryl und Aluminium.}
+    \label{tab:schall_absoption}
+    \sisetup{table-format = 2.1} 
+    \begin{tblr}{
+        colspec = {S[table-format = 3.2] S S[table-format = 3.1] S},
+        row{1} = {guard},
+        row{2} = {guard, mode = math},
+    }
+        \toprule 
+        \SetCell[c=2]{c} Aluminium && \SetCell[c=2]{c} Acryl & \\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
+        h \mathbin{/} \unit{\milli\meter} & T \mathbin{/} \unit{\micro\second} &
+        h \mathbin{/} \unit{\milli\meter} & T \mathbin{/} \unit{\micro\second} \\
+        \midrule
+        31.18  & 9.9  & 31.10 & 23.2 \\
+        40.20  & 12.7 & 40.40 & 29.8 \\
+        53.14  & 16.9 & 53.04 & 39.1 \\
+        62.15  & 19.8 & 61.56 & 54.8 \\
+        81.12  & 25.8 & 71.50 & 30.0 \\
+        110.20 & 35.4 & 80.60 & 59.4 \\
+        120.10 & 38.4 & 102.1 & 75.6 \\
+        230.30 & 72.9 & 120.7 & 88.3 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Mit diesen Werten wird nun eine lineare Regression durchgeführt, da aus der Theorie erwartet wird, dass die Schallgeschwindigkeit $c$ im jeweiligen Medium konstant ist
+und somit die Laufzeitdifferenz $T$ des Impulses linear mit der Höhe $h$ steigt. Da der Impuls die doppelte Höhe zurücklegt, wird im Folgenden mit den halben Werten von 
+$T$ gerechnet. Die linearen Regressionen sind in \autoref{fig:linreg1} und \autoref{fig:linreg2} zu sehen.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/schall1.pdf}
+    \caption{Lineare Regression der Laufzeitdifferenzen in Aluminium.}
+    \label{fig:linreg1}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/schall2.pdf}
+    \caption{Lineare Regression der Laufzeitdifferenzen in Acryl.}
+    \label{fig:linreg2}
+\end{figure}
+Aus den linearen Regressionen ergeben sich folgende Größen
+\begin{align*}
+    &c_{\text{Alu}} = \qty{6309(24)}{\meter\per\second} &&\text{,}& &h_0 = \qty{-0.4(0.4)}{\milli\meter} \\
+    &c_{\text{Acr}} = \qty{2400(400)}{\meter\per\second} &&\text{und}& &h_0 = \qty{11(11)}{\milli\meter}.
+\end{align*} 
+
+\subsection{Absorptionsmessung}
+Die gemessenen Amplituden $A_1$ des emittierten Impulses und $A_2$ des reflektierten Impulses in Acryl sind für verschiedene
+Zylinderhöhen und Sondenfrequenzen in \autoref{tab:absorption} aufgetragen.
+Dabei wird die Verstärkung des Signals in $\unit{\decibel}$ angegeben.
+\begin{table}
+    \centering
+    \caption{Amplituden des emittierten ($A_1$) und reflektierten ($A_2$) Impulses für verschiedene Zylinderhöhen $h$ von Acryl und verschiedenen Sondenfrequenzen.}
+    \label{tab:absorption}
+    \sisetup{table-format = 1.3} 
+    \begin{tblr}{
+        colspec = {S[table-format = 3.2] S S S[table-format = 2.0] S S S[table-format = 2.0] },
+        row{1} = {guard, mode = math},
+        row{2} = {guard, mode = math}
+    }
+        \toprule 
+        & \SetCell[c=3]{c} \qty{1}{\mega\hertz} &&& \SetCell[c=3]{c} \qty{2}{\mega\hertz} && \\
+        \cmidrule[lr]{2-4} \cmidrule[lr]{5-7}
+        h \mathbin{/} \unit{\milli\meter} & A_1 \mathbin{/} \unit{\volt} & A_2 \mathbin{/} \unit{\volt} & \unit{\decibel} &
+        A_1 \mathbin{/} \unit{\volt} & A_2 \mathbin{/} \unit{\volt} & \unit{\decibel} \\
+        \midrule
+        31.10  & 0.776 & 0.151 & 0  & 0.510 & 0.651 & 0  \\
+        40.40  & 0.771 & 0.130 & 0  & 0.516 & 0.568 & 0  \\
+        53.04  & 0.776 & 0.141 & 0  & 0.510 & 0.563 & 0  \\
+        61.56  & 0.771 & 0.464 & 30 & 0.516 & 0.380 & 0  \\
+        71.50  & 0.776 & 0.297 & 30 & 0.516 & 0.120 & 0  \\
+        80.60  & 0.771 & 0.365 & 30 & 0.510 & 0.208 & 0  \\
+        102.10 & 0.760 & 0.375 & 30 & 0.510 & 0.198 & 30 \\
+        120.70 & 0.776 & 0.359 & 30 & 0.510 & 0.229 & 30 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Die gemessenen Amplituden sind Proportional zu der Wurzel der jeweiligen Intensität $U \propto \sqrt{I}$, demnach kann mit den
+quadrierten Amplitudenverhältnissen eine Ausgleichsrechnung gemäß \autoref{eqn:absorption} durchgeführt werden. Da die Impulse
+im Zylinder die doppelte Höhe $\chi = h$ zurücklegen, muss dies bei der Absorptionsbestimmung berücksichtigt werden. Die Ausgleichsrechnung 
+hat somit die Form 
+\begin{equation*}
+    I(\chi) = I_0 \E^{-\alpha \chi},
+\end{equation*}
+wobei $\alpha$ der gesuchte Absorptionskoeffizient ist. Die Ausgleichsrechnungen sind in \autoref{fig:abs1} und \autoref{fig:abs2}
+dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/absoption1.pdf}
+    \caption{Ausgleichsrechnung zur Bestimmung des Absorptionskoeffizient $\alpha$ einer $\qty{1}{\mega\hertz}$ Schwingung in Acryl.}
+    \label{fig:abs1}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/absoption2.pdf}
+    \caption{Ausgleichsrechnung zur Bestimmung des Absorptionskoeffizient $\alpha$ einer $\qty{2}{\mega\hertz}$ Schwingung in Acryl.}
+    \label{fig:abs2}
+\end{figure}
+Die Ausgleichsrechnung ergibt
+\begin{align*}
+    &I_{0,1} = \num{0.16(0.10)} &&\text{,}& &\alpha_1 = \qty{22(8)}{\per\meter} \\
+    &I_{0,2} = \num{5.6(2.0)} &&\text{und}& &\alpha_2 = \qty{19(4)}{\per\meter}.
+\end{align*}

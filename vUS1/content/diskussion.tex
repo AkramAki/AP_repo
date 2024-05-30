@@ -1,2 +1,36 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+
+\subsection{Schallgeschwindigkeitsmessung}
+In \autoref{tab:vergleich_schall} sind die gemessenen Werte und die Literaturwerte \cite{Schallgeschwindigkeiten_alu_acryl} gegenübergestellt.
+\begin{table}
+    \centering
+    \caption{Vergleich der experimentell bestimmten Schallgeschwindigkeiten mit den Literaturwerten.}
+    \label{tab:vergleich_schall}
+    \sisetup{table-format = 1.0} 
+    \begin{tblr}{
+        colspec = {S S S S},
+        row{1} = {guard},
+        row{2} = {guard, mode = math},
+    }
+        \toprule 
+        \SetCell[c=2]{c} Aluminium && \SetCell[c=2]{c} Acryl & \\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
+        c_{\text{exp}} \mathbin{/} \unit{\meter\per\second} &  c_{\text{theo}} \mathbin{/} \unit{\meter\per\second} &
+        c_{\text{exp}} \mathbin{/} \unit{\meter\per\second} &  c_{\text{theo}} \mathbin{/} \unit{\meter\per\second} \\
+        \midrule
+        \num{6309(24)} & \num{6250}  \num{-6350} & \num{2400(400)} & \num{2670}\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Die experimentell bestimmten Werte stimmen im Rahmen der Messunsicherheit mit den Literaturwerten überein. Die Große Messunsicherheit bei Acryl
+kommt daher zustande, dass die Laufzeit der Impulse nicht eindeutig abgelesen werden konnte. Die Impulse besitzen eine endliche Ausdehnung, was dazu führt,
+dass sich die gemessenen Werte um die wahren Werte streuen.
+
+\subsection{Absorptionsbestimmung}
+Die gemessenen Amplitudenverhältnisse der Intensität sind in \autoref{fig:abs1} und \autoref{fig:abs2}
+dargestellt. Es kann beobachtet werden, dass die Messwerte stark von der theoretischen Erwartung abweichen. Zum einen werden Amplitudenverhältnisse
+größer $1$ beobachtet und zum Anderen ergibt die Ausgleichsrechnung, dass der Absorptionskoeffizient der $\qty{1}{\mega\hertz}$-Schwingung 
+$\alpha_1 = \qty{22(8)}{\per\meter}$ größer ist, als der der $\qty{2}{\mega\hertz}$-Schwingung $\alpha_2 = \qty{19(4)}{\per\meter}$. Es kann davon
+ausgegangen werden, dass die Messergebnisse nicht aussagekräftig sind und somit dieser Versuchsteil nicht gelungen sind. Eine mögliche Ursache 
+könnte eine Fehlfunktion des Messgeräts sein. 
