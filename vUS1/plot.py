@@ -60,3 +60,37 @@ for i, file in enumerate(filenames):
     )
     ax.legend()
     fig.savefig("build/absoption" + str(i) + ".pdf")
+
+print(f"Print zur Aufgabe, mit Gerät vertraut machen")
+T = [0.4, 0.5, 0.4, 0.5, 0.5]
+T = np.mean(T)
+print(f"Frequenz HF Modus: {1/T}")
+T = np.asarray([0.4, 23.5, 46.4, 69]) #in micro seconds
+T = np.mean(np.diff(T))
+print(f"Gemittelte Periodendauer: {T}")
+s = 31.1 #in milli meter
+c = 2*s / T
+print(f"Schallgeschwindigkeit Acryl: {c * 1e3}")
+
+
+#Kalibrierkurve
+def poly3(x, a, b, c, d):
+    return a * x ** 3 + b * x ** 2 + c * x + d
+
+V, T = np.genfromtxt("data/kalibrierkurve.txt", unpack=True) #in    milli liter   and    micro seconds
+V = V[:-1]
+T = np.diff(T)
+
+a, b, c, d = unp.nominal_values(ucurve_fit(poly3, T, V))
+
+x_plot = np.linspace(np.min(T), np.max(T), 100)
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(T, V, "x", label="Messwerte")
+ax.plot(x_plot, poly3(x_plot, a, b, c, d), label="Fit")
+ax.set(
+    xlabel=r"$\increment T \mathbin{/} \unit{\micro\second}$",
+    ylabel=r"$h \mathbin{/} \unit{\milli\liter}$",
+)
+ax.legend()
+fig.savefig("build/kalibrier.pdf")

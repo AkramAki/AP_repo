@@ -58,3 +58,25 @@ params = ucurve_fit(lin, U, ln_I)
 print(f"Steigung = {params[0]}", f"y-Achsenabschnitt = {params[1]}")
 temperatur = const.elementary_charge / (np.abs(params[0]) * const.Boltzmann)
 print(f"Temperatur = {temperatur}")
+
+I_heiz = np.asarray([2, 2.1, 2.2, 2.3, 2.4])
+U_heiz = [4, 5, 5, 5, 6]
+U_heiz = unp.uarray(U_heiz, 5 * [1])
+N_wl = unp.uarray(0.95, 0.05)
+sigma = 5.7e-12
+f = 0.32
+eta = 0.28
+T_pow4 = (I_heiz * U_heiz - N_wl) / (eta * sigma)
+T = T_pow4 ** (1/4)
+print(f"Energiebilanz Temperaturen = {T}")
+
+I_s = [0.059, 0.137, 0.323, 0.613, 0.987]
+I_s = unp.uarray(I_s, 5*[0.001])
+
+numerator = I_s * const.Planck**3
+denominator = 4 * np.pi * const.elementary_charge * const.electron_mass * const.Boltzmann**2 * T**2 * f
+A = -const.Boltzmann * T * unp.log(numerator / denominator)/const.elementary_charge
+A = np.mean(A)
+print(f"Austrittsarbeit Wolfram = {A}")
+A_wolfram = 4.54
+print(f"Relative Abweichung = {(A_wolfram - A)/A_wolfram}")

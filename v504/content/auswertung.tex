@@ -225,3 +225,45 @@ zu $T = \qty{3.99(0.18)e3}{\kelvin}$ bestimmen.
         \bottomrule
     \end{tblr}
 \end{table}
+Die Kathoden Temperatur lässt sich auch über eine Leistungsbilanz abgeschätzten.
+Dabei  beträgt die zugeführte Leistung
+\begin{equation*}
+    N_\text{zu} = V_f \cdot I_f.
+\end{equation*}
+Einerseits wird die zugeführte Leistung wieder abgestrahlt andererseits geht durch Wärmeleitung etwas Leistung verloren.
+Die Energieerhaltung liefert daher
+\begin{equation*}
+    N_\text{zu} = N_\text{Str} + N_\text{WL}.
+\end{equation*}
+Aus dem Stefan-Boltzmannschen Gesetzt ergibt sich $N_\text{Str} = f \eta \sigma T^4$ mit der Stefan-Boltzmannschen Konstante
+$\sigma = \qty{5.7e-12}{\watt\per\centi\meter\squared\kelvin\tothe{4}}$, der emittierenden Kathodenoberfläche $f = \qty{0.32}{\centi\meter\squared}$
+und dem Emissionsgrad der Oberfläche $\eta = 0.28$. Die Wärmeleitung wird für diese Apparatur auf $N_\text{WL} = 0.9 \text{ bis } 1 \unit{\watt}$
+geschätzt.
+Das liefert
+\begin{align*}
+    &I_f U_f = f \eta \sigma T^4 + N_\text{WL}\\
+    \Leftrightarrow & T^4 = \frac{I_f U_f - N_\text{WL}}{\eta \sigma}.
+\end{align*}
+Im Versuch wurden 5 verschiedene Heizströme verwendet und die zugehörige Heizspannung abgelesen. Die abgeschätzten Temperaturen
+sind in \autoref{tab:Temperaturen} aufgetragen.
+\begin{table}[H]
+    \centering
+    \caption{Abgeschätzte Kathoden Temperaturen für die genutzten Heizströme.}
+    \label{tab:Temperaturen}
+    \begin{tblr}{
+        colspec = {c c c c c c},
+    }
+        \toprule 
+        $I_\text{heiz} \mathbin{/} \unit{\ampere}$ & 2 & 2.1 & 2.2 & 2.3 & 2.4 \\
+        $T \mathbin{/} \unit{\kelvin}$ & 1449.7 $\pm$ 102.9 & 1564.0 $\pm$ 86.0 & 1584.1 $\pm$ 86.7 & 1603.5 $\pm$ 87.4 & 1703.8 $\pm$ 76.0 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Um die Austrittsarbeit von Wolfram abzuschätzen, wird die Richardson-Gleichung nach $e_0 \phi$ umgeformt und mit den berechneten Sättigungsströmen und 
+abgeschätzten Temperaturen berechnet.
+Umformen von \autoref{eqn:Richardson} liefert
+\begin{equation*}
+    e_0 \phi = -kT\ln \left( \frac{I_S h^3}{4\pi f e_0 m_e k^2 T^2} \right),
+\end{equation*}
+da $j_S = \sfrac{I_s}{f}$.
+Daraus lässt sich der Mittelwert der Austrittsarbeit zu $\qty{3.93(0.11)}{\electronvolt}$ errechnen.

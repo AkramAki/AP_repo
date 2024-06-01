@@ -35,6 +35,58 @@
 %    \end{center}
 %\end{wrapfigure}
 
+\subsection{Programm und Geräteeinstellung}
+Es sollte mit dem Puls-Echo-Verfahren ein A-Scan durchgeführt werden, welcher in \autoref{fig:grafik}
+zu sehen ist.
+\begin{figure}[H]
+    \centering
+    \includegraphics[clip, trim = 1cm 17cm 1cm 1cm, width = \textwidth]{figures/Grafik.pdf}
+    \caption{Exportierte pdf von einem A-Scan mit dem Impuls-Echo-Verfahren.}
+    \label{fig:grafik}
+\end{figure}
+Die Laufzeiten und Amplituden der einzelnen Peaks ohne Berücksichtigung der Verstärkung sind in \autoref{tab:laufzeiten} aufgetragen.
+\begin{table}[H]
+    \centering
+    \caption{Abgelesene Laufzeiten und Amplituden von \autoref{fig:grafik}.}
+    \label{tab:laufzeiten}
+    \begin{tblr}{
+        colspec = {c c c c c}
+    }
+        \toprule 
+        i-ter Peak                                    & 1     & 2     & 3    & 4     \\
+        Laufzeit $T \mathbin{/} \unit{\micro\second}$ & 0.4   & 23.5  & 46.4 & 69    \\
+        Amplitude $A \mathbin{/} \unit{\volt}$        & 0.499 & 0.648 & 0.40 & 0.072 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+Aus den Differenzen der Laufzeiten lässt sich eine gemittelte Periodendauer von $T = \qty{22.9}{\micro\second}$ bestimmen.
+Die Gleichung 
+\begin{equation*}
+    s = \frac{1}{2} c T
+\end{equation*}
+liefert für die bekannte Höhe des Acrylzylinders von $\qty{31.1}{\milli\meter}$ einen experimentell bestimmten Wert der Schallgeschwindigkeit
+in Acryl. 
+Dieser berechnet sich als
+\begin{equation*}
+    c_\text{Acryl, exp} = \qty{2720.12}{\meter\per\second}.
+\end{equation*}
+Für 5 Schwingungen im HF Modus (high frequency mode) wurden die Periodendauern notiert (siehe \autoref{tab:schwingungen})
+welche eine gemittelte Frequenz von etwa $\qty{2.1}{\mega\hertz}$ liefert. Die verwendete Sonde war eine 2 $\unit{\mega\hertz}$
+Sonde, weshalb das Gerät wohl anständig bedient und sich mit dem Gerät erfolgreich Vertraut gemacht wurde.
+\begin{table}[H]
+    \centering
+    \caption{Periodendauer zwischen Schwingungspeaks im high frequency Modus.}
+    \label{tab:schwingungen}
+    \begin{tblr}{
+        colspec = {c c c c c c}
+    }
+        \toprule 
+        Periodendauer $T \mathbin{/} \unit{\micro\second}$ & 0.4 & 0.5 & 0.4 & 0.5 & 0.5 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\newpage
 \subsection{Schallgeschwindigkeitsmessung}
 Die gemessenen Laufzeitdifferenzen $T$ für verschiedene Zylinderhöhen $h$ sind in \autoref{tab:schall_absoption} 
 aufgetragen.
@@ -143,3 +195,43 @@ Die Ausgleichsrechnung ergibt
     &I_{0,1} = \num{0.16(0.10)} &&\text{,}& &\alpha_1 = \qty{22(8)}{\per\meter} \\
     &I_{0,2} = \num{5.6(2.0)} &&\text{und}& &\alpha_2 = \qty{19(4)}{\per\meter}.
 \end{align*}
+
+\subsection{Kalibrierkurve für die Bestimmung einer Füllstandshöhe}
+Es wurden für verschiedene Füllmengen, die in \autoref{tab:kalibrier} 
+stehenden, Laufzeiten des ausgesendeten Echoskop Impulses gemessen. Die Füllmengen in $\unit{\milli\meter}$ werden gegen
+die Differenzen der Laufzeiten aufgetragen und ein Polynom dritten Grades an die Messdaten gefittet. Der Fit in \autoref{fig:kalibrier} 
+erlaubt das bestimmen des Füllvolumens für eine gegebene Füllhöhe, da eine Laufzeitdifferenz mit der bekannten Schallgeschwindigkeit in Wasser zu 
+einer Füllhöhe $h$ korrespondiert und der Plot somit ein Füllhöhe gegen Füllvolumen Graph ist.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =\textwidth]{build/kalibrier.pdf}
+    \caption{Kalibrierkurve des verwendeten Kolbens zur Bestimmung des Füllvolumens abhängig von der Füllhöhe.}
+    \label{fig:kalibrier}
+\end{figure}
+\begin{table}[H]
+    \centering
+    \caption{Gemessene Laufzeiten für unterschiedliche Füllmengen destilliertes Wasser in einem Kolben.}
+    \label{tab:kalibrier}
+    \sisetup{table-format = 3.0} 
+    \begin{tblr}{
+        colspec = {S S[table-format = 2.1] S S[table-format = 2.1]},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Wassermenge } V \mathbin{/} \unit{\milli\liter} & \text{Laufzeit } T \mathbin{/} \unit{\micro\second} &
+        \text{Wassermenge } V \mathbin{/} \unit{\milli\liter} & \text{Laufzeit } T \mathbin{/} \unit{\micro\second} \\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
+        50  & 17.0 & 160 & 46.0 \\
+        60  & 19.8 & 170 & 48.8 \\
+        70  & 22.6 & 180 & 51.7 \\
+        80  & 25.1 & 190 & 54.9 \\
+        90  & 27.8 & 200 & 58.3 \\
+        100 & 30.1 & 210 & 62.0 \\
+        110 & 33.0 & 220 & 65.9 \\
+        120 & 35.5 & 230 & 70.5 \\
+        130 & 37.8 & 240 & 75.8 \\
+        140 & 40.5 & 250 & 83.2 \\
+        150 & 43.2 & 260 & 94.7 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
