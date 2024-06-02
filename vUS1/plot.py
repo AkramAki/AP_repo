@@ -70,7 +70,10 @@ T = np.mean(np.diff(T))
 print(f"Gemittelte Periodendauer: {T}")
 s = 31.1 #in milli meter
 c = 2*s / T
-print(f"Schallgeschwindigkeit Acryl: {c * 1e3}")
+c = c * 1e3
+print(f"Schallgeschwindigkeit Acryl: {c}")
+c_lit = 2670
+print(f"Abweichung c_acryl zu Literaturwert: {(c - c_lit) / c_lit}")
 
 
 #Kalibrierkurve
@@ -90,7 +93,8 @@ ax.plot(T, V, "x", label="Messwerte")
 ax.plot(x_plot, poly3(x_plot, a, b, c, d), label="Fit")
 ax.set(
     xlabel=r"$\increment T \mathbin{/} \unit{\micro\second}$",
-    ylabel=r"$h \mathbin{/} \unit{\milli\liter}$",
+    ylabel=r"$V \mathbin{/} \unit{\milli\liter}$",
 )
 ax.legend()
 fig.savefig("build/kalibrier.pdf")
+print(f"a, b, c, d = {a}, {b}, {c}, {d}")

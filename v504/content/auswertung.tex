@@ -38,7 +38,7 @@
 \subsection{Kennlinienschar der Hochvakuumdiode}
 In \autoref{tab:kennlinien} sind die Messwerte für die ersten vier verschiedenen Kennlinien aufgetragen. 
 Diese wurden bei unterschiedlichen Heizleistungen aufgenommen.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Kennlinien der Hochvakuumdiode bei unterschiedlichen Heizleistungen.}
     \label{tab:kennlinien}
@@ -73,30 +73,30 @@ Diese wurden bei unterschiedlichen Heizleistungen aufgenommen.
         \bottomrule
     \end{tblr}
 \end{table}
-Diese Messwerte werden nun graphisch dargestellt, siehe \autoref{fig:kennlinie1}, \autoref{fig:kennlinie2}, \autoref{fig:kennlinie3} und 
+Diese Messwerte werden nun in den Folgenden Seiten graphisch dargestellt, siehe \autoref{fig:kennlinie1}, \autoref{fig:kennlinie2}, \autoref{fig:kennlinie3} und 
 \autoref{fig:kennlinie4}, und der Sättigungsstrom abgelesen.
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width = \textwidth]{build/kennlinie1.pdf}
     \caption{Kennlinie 1.}
     \label{fig:kennlinie1}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width =\textwidth]{build/kennlinie2.pdf}
     \caption{Kennlinie 2.}
     \label{fig:kennlinie2}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width =\textwidth]{build/kennlinie3.pdf}
     \caption{Kennlinie 3.}
     \label{fig:kennlinie3}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width = \textwidth]{build/kennlinie4.pdf}
     \caption{Kennlinie 4.}
@@ -104,7 +104,7 @@ Diese Messwerte werden nun graphisch dargestellt, siehe \autoref{fig:kennlinie1}
 \end{figure}
 Die jeweils abgelesenen Sättigungsströme $I_{\text{S}}$ der Kennlinien werden mit der Heizspannung $U_{\text{H}}$ und dem Heizstrom $I_{\text{H}}$ in \autoref{tab:satt}
 aufgetragen.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Sättigungsströme bei unterschiedlichen Heizleistungen.}
     \label{tab:satt}
@@ -127,7 +127,7 @@ aufgetragen.
 Ebenfalls soll bei maximaler Heizleistungen der Gültigkeitsbereich des Raumladungsgebiets abgeschätzt werden. Dazu wird Kennlinie $5$ verwendet, dessen Messdaten
 in \autoref{tab:kennlinie5} aufgetragen und in \autoref{fig:kennlinie5} graphisch dargestellt sind. Dabei wurde eine Ausgleichsrechnung
 der Messwerte im Raumladungsgebiet gemäß \autoref{eqn:Langmuir} durchgeführt. Dabei wurde der konstante Vorfaktor $c$ und der Exponent $e$ als freie Parameter gewählt.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Kennlinie 5 der Hochvakuumdiode.}
     \label{tab:kennlinie5}
@@ -157,14 +157,14 @@ der Messwerte im Raumladungsgebiet gemäß \autoref{eqn:Langmuir} durchgeführt.
         \bottomrule
     \end{tblr}
 \end{table}
-\begin{figure}
+\begin{figure}[H]
     \centering
     \includegraphics[width = \textwidth]{build/kennlinie5.pdf}
     \caption{Kennlinie 5.}
     \label{fig:kennlinie5}
 \end{figure}
 Die Ergebnisse der Auswertung von Kennlinie $5$ sind \autoref{tab:ergebnis} zusammengefasst.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Auswertung von Kennlinie 5.}
     \label{tab:ergebnis}
@@ -194,34 +194,31 @@ Die Lineare Regression liefert unter Vernachlässigung der Einheiten
 \begin{equation*}
     \ln (a) = \qty{5.68(0.08)}{}  \quad \text{und} \quad b = \qty{2.91(0.13)}{}.
 \end{equation*}
-Die Temperatur $T$ lässt sich durch
-\begin{equation*}
-    T = \frac{e_0}{k \cdot b}
-\end{equation*}
+Die Temperatur $T$ lässt sich durch $T = \frac{e_0}{k \cdot b}$
+%\begin{equation*}
+%    T = \frac{e_0}{k \cdot b}
+%\end{equation*}
 zu $T = \qty{3.99(0.18)e3}{\kelvin}$ bestimmen.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Messdaten zur Ermittlung der Anlaufstromkurve.}
     \label{tab:Anlaufstromkurve}
     \sisetup{table-format = 1.1} 
     \begin{tblr}{
-        colspec = {S S[table-format = 3.0]},
+        colspec = {S S[table-format = 3.0] S S[table-format = 3.0]},
         row{1} = {guard, mode = math}
     }
         \toprule 
+        U_\text{gegen} \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\nano\ampere}&
         U_\text{gegen} \mathbin{/} \unit{\volt} & I \mathbin{/} \unit{\nano\ampere}\\
         \midrule
-        0.0 & 245 \\ 
-        0.1 & 210 \\
-        0.2 & 160 \\
-        0.3 & 130 \\
-        0.4 & 105 \\
-        0.5 & 70  \\
-        0.6 & 61  \\
-        0.7 & 44  \\
-        0.8 & 30  \\
-        0.9 & 19  \\
-        1.0 & 13  \\
+        0.0 & 245 & 0.6 & 61 \\ 
+        0.1 & 210 & 0.7 & 44 \\
+        0.2 & 160 & 0.8 & 30 \\
+        0.3 & 130 & 0.9 & 19 \\
+        0.4 & 105 & 1.0 & 13 \\
+        0.5 & 70  &     &    \\
+        
         \bottomrule
     \end{tblr}
 \end{table}
@@ -265,5 +262,5 @@ Umformen von \autoref{eqn:Richardson} liefert
 \begin{equation*}
     e_0 \phi = -kT\ln \left( \frac{I_S h^3}{4\pi f e_0 m_e k^2 T^2} \right),
 \end{equation*}
-da $j_S = \sfrac{I_s}{f}$.
+da $j_S = \sfrac{I_s}{f}$ gilt.
 Daraus lässt sich der Mittelwert der Austrittsarbeit zu $\qty{3.93(0.11)}{\electronvolt}$ errechnen.

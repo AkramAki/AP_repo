@@ -90,7 +90,7 @@ Sonde, weshalb das Gerät wohl anständig bedient und sich mit dem Gerät erfolg
 \subsection{Schallgeschwindigkeitsmessung}
 Die gemessenen Laufzeitdifferenzen $T$ für verschiedene Zylinderhöhen $h$ sind in \autoref{tab:schall_absoption} 
 aufgetragen.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Laufzeitdifferenzen $T$ für verschiedener Zylinderhöhen $h$ von Acryl und Aluminium.}
     \label{tab:schall_absoption}
@@ -119,30 +119,31 @@ aufgetragen.
 \end{table}
 Mit diesen Werten wird nun eine lineare Regression durchgeführt, da aus der Theorie erwartet wird, dass die Schallgeschwindigkeit $c$ im jeweiligen Medium konstant ist
 und somit die Laufzeitdifferenz $T$ des Impulses linear mit der Höhe $h$ steigt. Da der Impuls die doppelte Höhe zurücklegt, wird im Folgenden mit den halben Werten von 
-$T$ gerechnet. Die linearen Regressionen sind in \autoref{fig:linreg1} und \autoref{fig:linreg2} zu sehen.
-\begin{figure}
-    \centering
-    \includegraphics[width =\textwidth]{build/schall1.pdf}
-    \caption{Lineare Regression der Laufzeitdifferenzen in Aluminium.}
-    \label{fig:linreg1}
-\end{figure}
-\begin{figure}
-    \centering
-    \includegraphics[width =\textwidth]{build/schall2.pdf}
-    \caption{Lineare Regression der Laufzeitdifferenzen in Acryl.}
-    \label{fig:linreg2}
-\end{figure}
+$T$ gerechnet. \\
 Aus den linearen Regressionen ergeben sich folgende Größen
 \begin{align*}
     &c_{\text{Alu}} = \qty{6309(24)}{\meter\per\second} &&\text{,}& &h_0 = \qty{-0.4(0.4)}{\milli\meter} \\
     &c_{\text{Acr}} = \qty{2400(400)}{\meter\per\second} &&\text{und}& &h_0 = \qty{11(11)}{\milli\meter}.
 \end{align*} 
+Die linearen Regressionen sind auf der Folgenden Seite in \autoref{fig:linreg1} und \autoref{fig:linreg2} zu sehen.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =\textwidth]{build/schall1.pdf}
+    \caption{Lineare Regression der Laufzeitdifferenzen in Aluminium.}
+    \label{fig:linreg1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =\textwidth]{build/schall2.pdf}
+    \caption{Lineare Regression der Laufzeitdifferenzen in Acryl.}
+    \label{fig:linreg2}
+\end{figure}
 
 \subsection{Absorptionsmessung}
 Die gemessenen Amplituden $A_1$ des emittierten Impulses und $A_2$ des reflektierten Impulses in Acryl sind für verschiedene
 Zylinderhöhen und Sondenfrequenzen in \autoref{tab:absorption} aufgetragen.
 Dabei wird die Verstärkung des Signals in $\unit{\decibel}$ angegeben.
-\begin{table}
+\begin{table}[H]
     \centering
     \caption{Amplituden des emittierten ($A_1$) und reflektierten ($A_2$) Impulses für verschiedene Zylinderhöhen $h$ von Acryl und verschiedenen Sondenfrequenzen.}
     \label{tab:absorption}
@@ -196,6 +197,7 @@ Die Ausgleichsrechnung ergibt
     &I_{0,2} = \num{5.6(2.0)} &&\text{und}& &\alpha_2 = \qty{19(4)}{\per\meter}.
 \end{align*}
 
+\newpage
 \subsection{Kalibrierkurve für die Bestimmung einer Füllstandshöhe}
 Es wurden für verschiedene Füllmengen, die in \autoref{tab:kalibrier} 
 stehenden, Laufzeiten des ausgesendeten Echoskop Impulses gemessen. Die Füllmengen in $\unit{\milli\meter}$ werden gegen
@@ -204,7 +206,7 @@ erlaubt das bestimmen des Füllvolumens für eine gegebene Füllhöhe, da eine L
 einer Füllhöhe $h$ korrespondiert und der Plot somit ein Füllhöhe gegen Füllvolumen Graph ist.
 \begin{figure}[H]
     \centering
-    \includegraphics[width =\textwidth]{build/kalibrier.pdf}
+    \includegraphics[width =0.75\textwidth]{build/kalibrier.pdf}
     \caption{Kalibrierkurve des verwendeten Kolbens zur Bestimmung des Füllvolumens abhängig von der Füllhöhe.}
     \label{fig:kalibrier}
 \end{figure}
@@ -213,6 +215,7 @@ einer Füllhöhe $h$ korrespondiert und der Plot somit ein Füllhöhe gegen Fül
     \caption{Gemessene Laufzeiten für unterschiedliche Füllmengen destilliertes Wasser in einem Kolben.}
     \label{tab:kalibrier}
     \sisetup{table-format = 3.0} 
+    \scalebox{0.8}{
     \begin{tblr}{
         colspec = {S S[table-format = 2.1] S S[table-format = 2.1]},
         row{1} = {guard, mode = math}
@@ -233,5 +236,5 @@ einer Füllhöhe $h$ korrespondiert und der Plot somit ein Füllhöhe gegen Fül
         140 & 40.5 & 250 & 83.2 \\
         150 & 43.2 & 260 & 94.7 \\
         \bottomrule
-    \end{tblr}
+    \end{tblr}}
 \end{table}
