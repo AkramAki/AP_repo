@@ -48,6 +48,8 @@ for vel, a, f in zip(v_16, alphas, df):
         "x",
         label=r"Messwerte $\alpha =$" + f" {np.round(np.rad2deg(a),0)}",
     )
+    data = np.column_stack([vel, f / np.cos(a)])
+    np.savetxt(f"data/delta_cos{np.rad2deg(a)}.txt", data, fmt="%.2f")
 ax.set(
     xlabel=r"$v \mathbin{/} \unit{\meter\per\second}$",
     ylabel=r"$\frac{\increment \nu}{\cos\alpha} \mathbin{/} \unit{\hertz} $",
@@ -78,6 +80,8 @@ for vel, a, f in zip(v_7, alphas, df):
         "x",
         label=r"Messwerte $\alpha =$" + f" {np.round(np.rad2deg(a),0)}",
     )
+    data = np.column_stack([vel, f / np.cos(a)])
+    np.savetxt(f"data/delta7_cos{np.rad2deg(a)}.txt", data, fmt="%.2f")
 ax.set(
     xlabel=r"$v \mathbin{/} \unit{\meter\per\second}$",
     ylabel=r"$\frac{\increment \nu}{\cos\alpha} \mathbin{/} \unit{\hertz} $",
@@ -122,16 +126,16 @@ labels.append("d = 16mm, Flussgeschwindigkeit 6l/min")
 
 a = angles[0]
 velocitys = [v(np.asarray(f) / np.cos(a)) for f in f_means]
-for i, fig, ax, v, depth in zip(range(4) ,figs, axs, velocitys, meassure_depths):
+for i, fig, ax, v, depth in zip(range(4), figs, axs, velocitys, meassure_depths):
     ax.plot(
         depth,
-        np.abs(np.asarray(v)*100),
+        np.abs(np.asarray(v) * 100),
         "x",
         label=labels[i],
     )
     ax.set(
-    xlabel=r"Messtiefe $x \mathbin{/} \unit{\micro\second}$",
-    ylabel=r"Strömungsgeschwindikeit $v \mathbin{/} \unit{\centi\meter\second}^{-1} $",
+        xlabel=r"Messtiefe $x \mathbin{/} \unit{\micro\second}$",
+        ylabel=r"Strömungsgeschwindikeit $v \mathbin{/} \unit{\centi\meter\second}^{-1} $",
     )
     ax.legend()
     fig.savefig("build/flow_profile" + str(i + 1) + ".pdf")
