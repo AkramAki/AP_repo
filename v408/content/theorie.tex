@@ -1,0 +1,76 @@
+\section{Theorie}
+\label{sec:Theorie}
+
+In der geometrischen Optik gelten zwei Grundgesetze. Zum einen breiten sich Lichtstrahlen in einem optisch homogenen
+Medium, sprich einem Medium mit konstantem Brechungsindex, geradlinig aus. Zum anderen gilt beim Übergang zwischen 
+zwei Medien mit unterschiedlichem Brechungsindex das Snelliussches Brechungsgesetz. Auf der Grundlage dieser Gesetze 
+können optische Abbildungen konstruiert werden. So kann mit einem optisch dichteren Material als das Umgebungsmaterial Luft
+eine Sammel- und Zerstreuungslinse gebaut werden. Diese sind schematisch in \autoref{fig:Linsen} 
+dargestellt. 
+\begin{figure}
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[height = 3cm]{figures/sammellinse.png}
+        \caption{Sammellinse.}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[height = 3cm]{figures/streulinse.png}
+        \caption{Streulinse.}
+    \end{subfigure}
+    \caption{Schematische Darstellungen verschiedener Linsen\cite{Versuchsanleitung}.}
+    \label{fig:Linsen}
+\end{figure}\\
+Charakteristisch für eine Linse ist ihre Brennweite $f$. Diese beschreibt, in welchem Abstand der Brennpunkt der Linse liegt, wobei
+der Brennpunkt derjenige Punkt ist, in welchem parallel zur optischen Achse einfallenden Strahlen gebündelt werden.
+In \autoref{fig:Linsen} ist die Bildkonstruktion der jeweiligen 
+Linsen eingezeichnet. Bei dünnen Linsen wird dafür die Brechung an der senkrecht zur optische Achse verlaufenden Mittelebene an drei 
+ausgezeichneten Stahlen betrachtet. Dabei handelt es sich um den... 
+\begin{itemize}
+    \item ...Parallelstrahl $P$, welcher parallel zur optischen Achse einfällt und an der Mittelebene 
+          zum Brennpunktstrahl gebrochen wird.
+    \item ...Mittelpunktstrahl $M$, welcher die Mitte der Linse und ändert seine Richtung nicht,
+    \item ...Brennpunktstrahl $B$, welcher durch den Brennpunkt der Linse verläuft und an der Mittelebene zum Parallelstrahl
+          gebrochen wird.
+\end{itemize}
+\newpage
+Die Bildkonstruktion kann dabei durch vier Größen beschrieben werden.
+\begin{itemize}
+    \item Die Gegenstandsweite $g$ ist der Abstand vom abzubildenen Gegenstand zur Linse
+    \item Die Gegenstandsgröße $G$ ist die Größe des Gegenstands
+    \item Die Bildweite $b$ ist der Abstand der Linse zum entstandenen Bild
+    \item Die Bildgröße $B$ ist die Größe des entstandenen Bildes
+\end{itemize}
+Zwischen diesen Größen und der Brennweite der Linse bestehen Zusammenhänge die sich aus der Bildkonstruktion und den Strahlensätzen 
+ergeben. Es gilt das Abbildungsgesetz
+\begin{align}
+    V = \frac{B}{G} = \frac{b}{g} \label{eqn:Abbildungsgesetz}
+\end{align}
+und die Linsengleichung
+\begin{equation}
+    \frac{1}{f} = \frac{1}{b} + \frac{1}{g}.
+\end{equation}\\
+Diese Beziehungen gelten für dünne Linsen. Bei dicken Linsen kann die Brechung an der Linse nicht mehr auf die Mittelebene
+reduziert werden. Stattdessen wird die Mittelebene gedanklich durch zwei Hauptebenen $H$ und $H'$ ersetzt, an denen nun die Brechung
+stattfindet. Dies ist schematisch in \autoref{fig:dickeLinse} dargestellt.
+\begin{figure}
+    \centering
+    \includegraphics[width =0.48\textwidth]{figures/dicke_linse.png}
+    \caption{Schematische Darstellung einer dicken Linse\cite{Versuchsanleitung}.}
+    \label{fig:dickeLinse}
+\end{figure}\\
+Die vier charakteristischen Größen werden nun zur jeweiligen Hauptebenen bestimmt, sodass die Linsengleichung gültig bleibt.\\
+Für ein System aus dünnen Linsen wird die Brechkraft $D = \sfrac{1}{f}$ als die Summe der reziproken Brennweiten der jeweiligen Linsen
+definiert
+\begin{equation}
+    D = \sum_{\text{i}}^N \frac{1}{f_{\text{i}}}. \label{eqn:Brechkraft}
+\end{equation}\\
+Linsen mit unterschiedlich gekrümmten Flächen werden in der Berechnung von $D$ als zwei einseitig planare Linsen betrachtet.
+
+\subsection{Linsenfehler}
+Die Linsengleichung wurde für achsennahe Strahlen hergeleitet. Je weiter die Strahlen von der optischen Achse entfernt liegen,
+desto größer ist die Brechung des einfallenden Lichts, sodass es zu Abbildungs- bzw. Linsenfehler kommt. Dies äußert sich darin, 
+dass der Brennpunkt von achsenfernen Strahlen näher als erwartet an der Linse liegt und somit das Bild unscharf wird. Dieses Phänomen
+wird als \textit{spährische Abberation} betitelt. Andererseits weichen die Brennweiten aufgrund der Dispersion für verschiedene Farben
+von einander ab. Dies wird als \textit{chromatische Abberation} betitelt. Dies äußert z.\,B. darin, dass der Brennpunkt für blaues
+Licht näher an der Linse liegt, als der Brennpunkt von rotem Licht.    
+

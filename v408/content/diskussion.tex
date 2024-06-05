@@ -1,0 +1,37 @@
+\section{Diskussion}
+\label{sec:Diskussion}
+
+In \autoref{tab:fehler} sind die experimentell bestimmten Brennweiten den Referenzwerten gegenübergestellt.
+\begin{table}
+    \centering
+    \caption{Ergebnisse der Brennweitenbestimmung mit entsprechenden Referenzwerten und Abweichungen vom Referenzwert.}
+    \label{tab:fehler}
+    \sisetup{table-format = 3.0} 
+    \begin{tblr}{
+        colspec = {S S S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Methode} & f_{\text{exp}} \mathbin{/} \unit{\centi\meter} &
+        f_{\text{ref}} \mathbin{/} \unit{\centi\meter} & \increment f \mathbin{/} \unit{\percent} \\
+        \midrule
+        \text{Bessel} & \num{9.83(0.13)} & 10    & \num{1.7(1.3)}\\
+        \text{Abbe}   & \num{19.7(0.4)}  & 22.22 & \num{11.4(1.7)}\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\subsection{Bestimmung der Brennweite einer Linse nach der Methode von Bessel}
+Wie \autoref{tab:fehler} entnommen werden kann, liegt die experimentell bestimmte 
+Brennweite knapp unterhalb der tatsächlichen Brennweite. Im Rahmen der Messunsicherheit stimmt der experimentelle Wert nicht mit 
+dem Referenzwert über ein. Dies kann jedoch dadurch erklärt werden, dass zur Bestimmung der Messgrößen das Bild auf dem Messschirm
+scharf gestellt werden muss. Ob ein Bild scharf ist oder nicht ist stark subjektiv, weshalb es hier individuell zu Abweichungen kommen
+kann. Es wurden außerdem die Brennweiten für rotes als auch für blaues Licht experimentell bestimmt. Aufgrund der chromatischen Abberation
+wird erwartet, dass das rote Licht eine größere Brennweite als das blaue Licht besitzt. Die Brennweitendifferenz beträgt
+$f_{\text{rot}} - f_{\text{blau}} = \qty{0.09(0.15)}{\centi\meter}$. Aufgrund der großen Unsicherheit kann an dieser Stelle keine
+eindeutige Aussage getätigt werden, jedoch entspricht der gemessene Unterschied den Erwartungen.
+
+\subsection{Bestimmung der Brennweite eines Linsensystems nach der Methode von Abbe}
+Die experimentell durch die Methode von Abbe bestimmte Brennweite liegt ebenfalls unter dem Referenzwert und weist im Vergleich
+zur Besselmethode eine größere Abweichung vor. Die Gründe dafür decken sich mit denen der Besselmethode, wobei es hier größere Spielräume 
+beim Scharfstellen gab. So konnte teilweise über einen halben Zentimeter hinweg der Schirm verschoben werden, während das Bild scharf blieb.
