@@ -1,0 +1,13 @@
+# G = 3cm
+# f = 10cm
+#Position Gegenstand,  Linse Position,  Schirm Position
+25 42 65
+25 45 63.7
+25 48 64.4
+25 51 65.9
+25 54 68.4
+25 57 70.6
+25 60 73.3
+25 63 75.7
+25 66 78.5
+25 69 81.4

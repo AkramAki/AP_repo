@@ -8,6 +8,43 @@ from ucurve_fit import ucurve_fit
 def linreg(x, a, b):
     return a * x + b
 
+# Einfach Methode
+f = 10 #cm
+G = 3 #cm
+G_pos, Linse_pos, Schirm_pos = np.genfromtxt("data/einfachMethode.txt", unpack=True)
+g = unp.uarray(Linse_pos, 0.5) - unp.uarray(G_pos, 0.5) 
+b = Schirm_pos - Linse_pos
+f_LinsenGleichung = np.mean(g * b / (g + b))
+
+g = Linse_pos - G_pos
+b = Schirm_pos - Linse_pos
+#np.savetxt(
+#        "data/einfach.txt",
+#        np.column_stack([g, b, g * b / (g + b)]),
+#        fmt="%.2f",
+#    )
+
+fig, ax = plt.subplots(1, 1, layout="constrained")
+
+for g_i, b_i in zip(g,b):
+    ax.plot([g_i, 0], [0, b_i])
+ax.plot(g, [0] * len(g), 'x', color='green', label=r"Gegenstandsweite $g_i$")
+ax.plot([0] * len(b), b, 'x', color='red', label=r"Bildweite $b_i$")
+ax.plot(10, 9.426, 'x', color='black', label="Schnittpunkt (10cm|9.426cm)")
+
+ax.set(
+    xlabel=r"Gegenstandsweite $g_i \mathbin{/} \unit{\centi\meter}$", 
+    ylabel=r"Bildweite $b_i \mathbin{/} \unit{\centi\meter}$"
+    )
+ax.legend()
+fig.savefig("build/einfache.pdf")
+
+f_graphisch = unp.uarray(np.mean([10, 9.4]), 0.2)
+
+print(f"f Herstellerangabe: {f}")
+print(f"f durch Linsengleichung: {f_LinsenGleichung}    Abweichung: {(f - f_LinsenGleichung) / f}")
+print(f"f Graphisch: {f_graphisch} Ablesegenauigkeit = 0.2cm      Abweichung: {(f - f_graphisch) / f}")
+
 
 # Bessel
 filenames = ["rot", "weiss", "blau"]

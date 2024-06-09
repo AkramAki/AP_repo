@@ -6,27 +6,33 @@ In \autoref{tab:fehler} sind die experimentell bestimmten Brennweiten den Refere
     \centering
     \caption{Ergebnisse der Brennweitenbestimmung mit entsprechenden Referenzwerten und Abweichungen vom Referenzwert.}
     \label{tab:fehler}
-    \sisetup{table-format = 3.0} 
     \begin{tblr}{
-        colspec = {S S S S},
+        colspec = {c c c c},
         row{1} = {guard, mode = math}
     }
         \toprule 
         \text{Methode} & f_{\text{exp}} \mathbin{/} \unit{\centi\meter} &
         f_{\text{ref}} \mathbin{/} \unit{\centi\meter} & \increment f \mathbin{/} \unit{\percent} \\
         \midrule
-        \text{Bessel} & \num{9.83(0.13)} & 10    & \num{1.7(1.3)}\\
-        \text{Abbe}   & \num{19.7(0.4)}  & 22.22 & \num{11.4(1.7)}\\
+        \text{Linsengl.} & \num{9.606(0.035)} & 10    & \num{3.94(0.35)} \\
+        \text{Graphisch} & \num{9.7(0.2)}     & 10    & \num{3(2)}       \\
+        \text{Bessel}    & \num{9.83(0.13)}   & 10    & \num{1.7(1.3)}   \\
+        \text{Abbe}      & \num{19.7(0.4)}    & 22.22 & \num{11.4(1.7)}  \\
         \bottomrule
     \end{tblr}
 \end{table}
 
-\subsection{Bestimmung der Brennweite einer Linse nach der Methode von Bessel}
-Wie \autoref{tab:fehler} entnommen werden kann, liegt die experimentell bestimmte 
+\subsection{Bestimmung der Brennweite einer Linse mit der Einfachen Messreihe}
+Wie \autoref{tab:fehler} entnommen werden kann, liegen die experimentell bestimmten 
 Brennweite knapp unterhalb der tatsächlichen Brennweite. Im Rahmen der Messunsicherheit stimmt der experimentelle Wert nicht mit 
 dem Referenzwert über ein. Dies kann jedoch dadurch erklärt werden, dass zur Bestimmung der Messgrößen das Bild auf dem Messschirm
 scharf gestellt werden muss. Ob ein Bild scharf ist oder nicht ist stark subjektiv, weshalb es hier individuell zu Abweichungen kommen
-kann. Es wurden außerdem die Brennweiten für rotes als auch für blaues Licht experimentell bestimmt. Aufgrund der chromatischen Abberation
+kann. Speziell bei der graphischen Ermittlung der Brennweite ist der Schnittpunkt der Geraden abgeschätzt worden, da sich kein Punkt explizit
+heraus kristallisierte und eine große Unsicherheit um den Schnittpunkt zu erkennen ist.  
+
+\subsection{Bestimmung der Brennweite einer Linse nach der Methode von Bessel}
+Auch die Brennweiten Bestimmung nach der Methode von Bessel unterliegt der Unsicherheit, dass die Schärfe eines Bildes etwas subjektives ist.
+Es wurden außerdem die Brennweiten für rotes als auch für blaues Licht experimentell bestimmt. Aufgrund der chromatischen Abberation
 wird erwartet, dass das rote Licht eine größere Brennweite als das blaue Licht besitzt. Die Brennweitendifferenz beträgt
 $f_{\text{rot}} - f_{\text{blau}} = \qty{0.09(0.15)}{\centi\meter}$. Aufgrund der großen Unsicherheit kann an dieser Stelle keine
 eindeutige Aussage getätigt werden, jedoch entspricht der gemessene Unterschied den Erwartungen.
