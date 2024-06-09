@@ -132,7 +132,8 @@ die Röhrendurchmesser $\qty{10}{\milli\meter}$ und $\qty{16}{\milli\meter}$ die
 $\qty{12.28}{\milli\meter} - \qty{18}{\milli\meter}$ und $\qty{12.28}{\milli\meter} - \qty{21.5}{\milli\meter}$ ergeben. 
 In die Vorlaufstrecke wurde nicht die Dicke der Röhre berücksichtigt, da das Röhren Material nicht angegeben ist.
 In \autoref{fig:allplots} wird die Messtief in $\unit{\micro\second}$ gegen die errechneten 
-Strömungsgeschwindigkeiten aufgetragen.
+Strömungsgeschwindigkeiten aufgetragen. Die Messwerte und errechneten Geschwindigkeiten können den Tabellen in \ref{fig:allTabs}
+entnommen werden.
 
 \begin{figure}[htbp]
     \centering
@@ -157,4 +158,132 @@ Strömungsgeschwindigkeiten aufgetragen.
     \end{minipage}
     \caption{Messungen der Strömungsgeschwindigkeit für Unterschiedliche Röhrendurchmesser und Flussgeschwindigkeiten aufgetragen gegen die Messtiefe.}
     \label{fig:allplots}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{table}[H]
+            \centering
+            \label{tab:Strömungsprofile1}
+            \sisetup{table-format = 1.2} 
+            \begin{tblr}{
+                colspec = {S S[table-format = 3.0] S[table-format = 2.1]},
+                row{1} = {guard, mode = math}
+            }
+                \toprule 
+                v \mathbin{/} \unit{\meter\second}^{-1} & \increment \nu & \text{Messtiefe} \mathbin{/} \unit{\micro\second} \\
+                \midrule
+                0.08 & 134.00 & 12.50 \\
+                0.09 & 159.00 & 13.00 \\
+                0.11 & 183.00 & 13.50 \\
+                0.13 & 220.00 & 14.00 \\
+                0.14 & 244.00 & 14.50 \\
+                0.15 & 256.00 & 15.00 \\
+                0.14 & 244.00 & 15.50 \\
+                0.13 & 220.00 & 16.00 \\
+                0.11 & 183.00 & 16.50 \\
+                0.09 & 159.00 & 17.00 \\
+                0.08 & 134.00 & 17.50 \\
+                0.08 & 140.00 & 18.00 \\
+                \bottomrule
+            \end{tblr}
+        \end{table}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{table}[H]
+            \centering
+            \label{tab:Strömungsprofile2}
+            \sisetup{table-format = 1.2} 
+            \begin{tblr}{
+                colspec = {S S[table-format = 3.0] S[table-format = 2.1]},
+                row{1} = {guard, mode = math}
+            }
+                \toprule 
+                v \mathbin{/} \unit{\meter\second}^{-1} & \increment \nu & \text{Messtiefe} \mathbin{/} \unit{\micro\second} \\
+                \midrule
+                0.17 & 281 & 12.5 \\
+                0.21 & 354 & 13.0 \\
+                0.27 & 452 & 13.5 \\
+                0.32 & 537 & 14.0 \\
+                0.37 & 623 & 14.5 \\
+                0.39 & 659 & 15.0 \\
+                0.40 & 671 & 15.5 \\
+                0.36 & 610 & 16.0 \\
+                0.30 & 500 & 16.5 \\
+                0.24 & 403 & 17.0 \\
+                0.20 & 346 & 17.5 \\
+                0.17 & 281 & 18.0 \\
+               \bottomrule
+            \end{tblr}
+        \end{table}
+    \end{minipage}
+    \vskip\baselineskip
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{table}[H]
+            \centering
+            \label{tab:Strömungsprofile3}
+            \sisetup{table-format = 1.2} 
+            \begin{tblr}{
+                colspec = {S S[table-format = 3.0] S[table-format = 2.1]},
+                row{1} = {guard, mode = math}
+            }
+                \toprule 
+                v \mathbin{/} \unit{\meter\second}^{-1} & \increment \nu & \text{Messtiefe} \mathbin{/} \unit{\micro\second} \\
+                \midrule
+                0.04 & 75 & 14.5 \\
+                0.05 & 85 & 15.0 \\
+                0.05 & 85 & 15.5 \\
+                0.05 & 92 & 16.0 \\
+                0.06 & 98 & 16.5 \\
+                0.06 & 98 & 17.0 \\
+                0.06 & 98 & 17.5 \\
+                0.06 & 98 & 18.0 \\
+                0.05 & 85 & 18.5 \\
+                0.05 & 85 & 19.0 \\
+                0.04 & 73 & 19.5 \\
+                \bottomrule
+                & & \\
+                & & \\
+            \end{tblr}
+        \end{table}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{table}[H]
+            \centering
+            \label{tab:Strömungsprofile4}
+            \sisetup{table-format = 1.2} 
+            \begin{tblr}{
+                colspec = {S S[table-format = 3.0] S[table-format = 2.1]},
+                row{1} = {guard, mode = math}
+            }
+                \toprule 
+                v \mathbin{/} \unit{\meter\second}^{-1} & \increment \nu & \text{Messtiefe} \mathbin{/} \unit{\micro\second} \\
+                \midrule
+                0.07 & 122 & 13.5 \\
+                0.08 & 134 & 14.0 \\
+                0.09 & 146 & 14.5 \\
+                0.10 & 171 & 15.0 \\
+                0.12 & 208 & 15.5 \\
+                0.14 & 232 & 16.0 \\
+                0.15 & 256 & 16.5 \\
+                0.16 & 269 & 17.0 \\
+                0.17 & 281 & 17.5 \\
+                0.17 & 281 & 18.0 \\
+                0.16 & 265 & 18.5 \\
+                0.14 & 244 & 19.0 \\
+                0.12 & 208 & 19.5 \\
+                \bottomrule
+            \end{tblr}
+        \end{table}
+    \end{minipage}
+    \caption{Messwerte und errechnete Geschwindigkeiten für die Plots aus \autoref{fig:allplots}.}
+    \label{fig:allTabs}
 \end{figure}
