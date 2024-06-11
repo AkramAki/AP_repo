@@ -43,8 +43,13 @@ Sie ergibt sich zu
 \end{equation*}\\
 Zunächst wird das Rohr mit Innendurchmesser $d = \qty{16}{\milli\meter}$ untersucht. Hierbei ist die Frequenz des Ultraschallgenerators $\nu_0 = \qty{2}{\mega\hertz}$.
 In \autoref{tab:vel_16} 
-sind die Messergebnisse für $\increment \nu$ und die daraus resultierenden Geschwindigkeiten zu finden.
-In \autoref{fig:vel_16} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ gegen die Geschwindigkeiten $v$ aufgetragen.
+sind die Messergebnisse für $\increment \nu$ und die daraus resultierenden Geschwindigkeiten zu finden. Es kann nun ebenfalls die Strömungsgeschwindigkeit
+aus der Pumpleistung $P$ bestimmt werden
+\begin{equation*}
+    v = \frac{P}{A},
+\end{equation*}
+wobei $A$ der jeweilige Rohrdurchmesser ist. Diese Geschwindigkeit kann nun gegen den  Quotienten $\sfrac{\increment \nu}{\cos\alpha}$ aufgetragen werden. Da ein
+linearer Verlauf erwartet wird, wird eine lineare Regression der Messwerte durchgeführt, welche in \autoref{fig:vel_16} zu sehen ist.
 \begin{table}[H]
     \centering
     \caption{Berechnete Strömungsgeschwindigkeiten bei einem Rohrdurchmesser von $d = \qty{16}{\milli\meter}$.}
@@ -58,7 +63,7 @@ In \autoref{fig:vel_16} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ ge
         row{1,2} = {guard, mode = math}
     }
         \toprule 
-        \unit{\liter\per\minute} & 
+        P \unit{\liter\per\minute} & 
         \SetCell[c=3]{c} \increment \nu \mathbin{/} \unit{\hertz} &&& 
         \SetCell[c=3]{c} \frac{\increment \nu}{\cos\alpha} \mathbin{/} \unit{\hertz} &&& 
         \SetCell[c=3]{c} v \mathbin{/} \unit{\meter\per\second} && \\
@@ -81,10 +86,15 @@ In \autoref{fig:vel_16} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ ge
     \caption{$\sfrac{\increment \nu}{\cos\alpha}$ als Funktion der Geschwindigkeit bei einem Rohrdurchmesser von $d = \qty{16}{\milli\meter}$.}
     \label{fig:vel_16}
 \end{figure}
+Für die Steigung $a = \frac{c_\text{L}}{2\nu_0}$ und dem $y$-Achsenabschnitt ergibt sich
+\begin{align*}
+    a &= \qty{30(4)e-4}{\meter} & &, & b &= \qty{0.189(0.035)}{\meter\second}^{-1} \\
+    \implies c_{\text{L}} &= \qty{1220(170)}{\meter\second}^{-1}.
+\end{align*}
 
 Nun wird das Rohr mit Innendurchmesser $d  = \qty{7}{\milli\meter}$ untersucht. Dazu wird analog zum vorherigen Rohr vorgegangen. In \autoref{tab:vel_7} 
 sind die Messergebnisse für $\increment \nu$ und die daraus resultierenden Geschwindigkeiten aufgetragen.
-In \autoref{fig:vel_7} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ gegen die Geschwindigkeiten $v$ aufgetragen.
+In \autoref{fig:vel_7} ist die lineare Regression der Geschwindigkeiten aufgetragen.
 \begin{table}[H]
     \centering
     \caption{Berechnete Strömungsgeschwindigkeiten bei einem Rohrdurchmesser von $d = \qty{7}{\milli\meter}$.}
@@ -98,7 +108,7 @@ In \autoref{fig:vel_7} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ geg
         row{1,2} = {guard, mode = math}
     }
         \toprule 
-        \unit{\liter\per\minute} & 
+        P \unit{\liter\per\minute} & 
         \SetCell[c=3]{c} \increment \nu \mathbin{/} \unit{\hertz} &&& 
         \SetCell[c=3]{c} \frac{\increment \nu}{\cos\alpha} \mathbin{/} \unit{\hertz} &&& 
         \SetCell[c=3]{c} v \mathbin{/} \unit{\meter\per\second} && \\
@@ -121,7 +131,11 @@ In \autoref{fig:vel_7} ist der Quotient $\sfrac{\increment \nu}{\cos\alpha}$ geg
     \caption{$\sfrac{\increment \nu}{\cos\alpha}$ als Funktion der Geschwindigkeit bei einem Rohrdurchmesser von $d = \qty{7}{\milli\meter}$.}
     \label{fig:vel_7}
 \end{figure}
-
+Für die Steigung $a = \frac{c_\text{L}}{2\nu_0}$ und dem $y$-Achsenabschnitt ergibt sich
+\begin{align*}
+    a &= \qty{38.2(1.4)e-4}{\meter} & &, & b &= \qty{0.53(0.06)}{\meter\second}^{-1} \\
+    \implies c_{\text{L}} &= \qty{1530(60)}{\meter\second}^{-1}.
+\end{align*}
 \newpage
 \subsection{Messung des Strömungsprofils}
 Das Echoskop erlaubt das messen der Frequenzverschiebung für feste Messtiefen, wobei die Messtiefe in $\unit{\micro\second}$
