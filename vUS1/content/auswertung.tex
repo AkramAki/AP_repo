@@ -88,11 +88,11 @@ Sonde, weshalb das Gerät wohl anständig bedient und sich mit dem Gerät erfolg
 
 \newpage
 \subsection{Schallgeschwindigkeitsmessung}
-Die gemessenen Laufzeitdifferenzen $T$ für verschiedene Zylinderhöhen $h$ sind in \autoref{tab:schall_absoption} 
+Die gemessenen Laufzeitdifferenzen $t$ für verschiedene Zylinderhöhen $h$ sind in \autoref{tab:schall_absoption} 
 aufgetragen.
 \begin{table}[H]
     \centering
-    \caption{Laufzeitdifferenzen $T$ für verschiedener Zylinderhöhen $h$ von Acryl und Aluminium.}
+    \caption{Laufzeitdifferenzen $t$ für verschiedener Zylinderhöhen $h$ von Acryl und Aluminium.}
     \label{tab:schall_absoption}
     \sisetup{table-format = 2.1} 
     \begin{tblr}{
@@ -103,8 +103,8 @@ aufgetragen.
         \toprule 
         \SetCell[c=2]{c} Aluminium && \SetCell[c=2]{c} Acryl & \\
         \cmidrule[lr]{1-2} \cmidrule[lr]{3-4}
-        h \mathbin{/} \unit{\milli\meter} & T \mathbin{/} \unit{\micro\second} &
-        h \mathbin{/} \unit{\milli\meter} & T \mathbin{/} \unit{\micro\second} \\
+        h \mathbin{/} \unit{\milli\meter} & t \mathbin{/} \unit{\micro\second} &
+        h \mathbin{/} \unit{\milli\meter} & t \mathbin{/} \unit{\micro\second} \\
         \midrule
         31.18  & 9.9  & 31.10 & 23.2 \\
         40.20  & 12.7 & 40.40 & 29.8 \\
@@ -118,9 +118,12 @@ aufgetragen.
     \end{tblr}
 \end{table}
 Mit diesen Werten wird nun eine lineare Regression durchgeführt, da aus der Theorie erwartet wird, dass die Schallgeschwindigkeit $c$ im jeweiligen Medium konstant ist
-und somit die Laufzeitdifferenz $T$ des Impulses linear mit der Höhe $h$ steigt. Da der Impuls die doppelte Höhe zurücklegt, wird im Folgenden mit den halben Werten von 
-$T$ gerechnet. \\
-Aus den linearen Regressionen ergeben sich folgende Größen
+und somit die Laufzeitdifferenz $t$ des Impulses linear mit der Höhe $h$ steigt
+\begin{equation*}
+    h = c t + h_0.
+\end{equation*}
+$h_0$ beschreibt dabei die Dicke der Anpassungsschicht der verwendeten Sonde, welche jedoch bei der Messung der Laufzeitdifferenzen nicht gemessen wird.
+Da der Impuls die doppelte Höhe zurücklegt, wird im Folgenden mit den halben Werten von $t$ gerechnet. Aus den linearen Regressionen ergeben sich folgende Größen
 \begin{align*}
     &c_{\text{Alu}} = \qty{6309(24)}{\meter\per\second} &&\text{,}& &h_0 = \qty{-0.4(0.4)}{\milli\meter} \\
     &c_{\text{Acr}} = \qty{2400(400)}{\meter\per\second} &&\text{und}& &h_0 = \qty{11(11)}{\milli\meter}.
@@ -171,18 +174,18 @@ Dabei wird die Verstärkung des Signals in $\unit{\decibel}$ angegeben.
     \end{tblr}
 \end{table}
 Die gemessenen Amplituden sind Proportional zu der Wurzel der jeweiligen Intensität $U \propto \sqrt{I}$, demnach kann mit den
-quadrierten Amplitudenverhältnissen eine Ausgleichsrechnung gemäß \autoref{eqn:absorption} durchgeführt werden. Da die Impulse
+Amplitudenverhältnissen eine Ausgleichsrechnung gemäß \autoref{eqn:absorption} durchgeführt werden. Da die Impulse
 im Zylinder die doppelte Höhe $\chi = h$ zurücklegen, muss dies bei der Absorptionsbestimmung berücksichtigt werden. Die Ausgleichsrechnung 
 hat somit die Form 
 \begin{equation*}
-    I(\chi) = I_0 \E^{-\alpha \chi},
+    \frac{A_2}{A_1}(\chi) = a \E^{-\alpha \chi} + c,
 \end{equation*}
 wobei $\alpha$ der gesuchte Absorptionskoeffizient ist. Die Ausgleichsrechnungen sind in \autoref{fig:abs1} und \autoref{fig:abs2}
 dargestellt.
 \begin{figure}
     \centering
     \includegraphics[width =\textwidth]{build/absoption1.pdf}
-    \caption{Ausgleichsrechnung zur Bestimmung des Absorptionskoeffizient $\alpha$ einer $\qty{1}{\mega\hertz}$ Schwingung in Acryl.}
+    \caption{Ausgleichsrechnung zur Bestimmung des Absorptionskoeffizient $\alpha$ einer $\qty{1}{\mega\hertz}$ Schwingung in Aluminium.}
     \label{fig:abs1}
 \end{figure}
 \begin{figure}
@@ -191,10 +194,10 @@ dargestellt.
     \caption{Ausgleichsrechnung zur Bestimmung des Absorptionskoeffizient $\alpha$ einer $\qty{2}{\mega\hertz}$ Schwingung in Acryl.}
     \label{fig:abs2}
 \end{figure}
-Die Ausgleichsrechnung ergibt
+Die Ausgleichsrechnung ergibt für die $\qty{1}{\mega\hertz}$-Sonde (Index 1) und die $\qty{2}{\mega\hertz}$-Sonde (Index 2)
 \begin{align*}
-    &I_{0,1} = \num{0.16(0.10)} &&\text{,}& &\alpha_1 = \qty{22(8)}{\per\meter} \\
-    &I_{0,2} = \num{5.6(2.0)} &&\text{und}& &\alpha_2 = \qty{19(4)}{\per\meter}.
+    &a_1 = \num{0.6(0.4)} &&\text{,}& &\alpha_1 = \qty{16(12)}{\per\meter} &&\text{,}& &c_1 = \num{-0.02(0.06)}  \\
+    &a_2 = \num{3.1(0.6)} &&\text{,}& &\alpha_2 = \qty{6(6)}{\per\meter} &&\text{und}& &c_2 = \num{-0.7(1.1)}.
 \end{align*}
 
 \newpage

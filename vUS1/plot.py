@@ -13,12 +13,14 @@ def decibel(x, db):
     return x * 10 ** (-db / 20)
 
 
-def exponetial(x, c, a):
-    return c * np.exp(-a * x)
+def exponetial(x, a, b, c):
+    return a * np.exp(-b * x) + c
 
 
 # sound velocity
 filenames = ["data/schall" + str(i) + ".txt" for i in range(1, 3)]
+materialien = ["Aluminuim", "Acrly"]
+c = []
 
 for i, file in enumerate(filenames):
     i += 1
@@ -26,17 +28,22 @@ for i, file in enumerate(filenames):
     t /= 2
     params = ucurve_fit(linreg, t, h)
     print(f"a{i} = {params[0] * 1e3}", f"b{i} = {params[1]}")
+    c.append(params[0] * 1e3)
 
     fig, ax = plt.subplots(layout="constrained")
     t_plot = np.linspace(t[0], t[-1])
     ax.plot(t_plot, linreg(t_plot, *unp.nominal_values(params)), label="Fit")
     ax.plot(t, h, "x", label="Messwerte")
     ax.set(
-        xlabel=r"$T \mathbin{/} \unit{\micro\second}$",
+        xlabel=r"$t \mathbin{/} \unit{\micro\second}$",
         ylabel=r"$h \mathbin{/} \unit{\milli\meter}$",
     )
+    ax.set_title(materialien[i - 1])
     ax.legend()
     fig.savefig("build/schall" + str(i) + ".pdf")
+
+print(f"delta_alu = {(c[0]-6320)/6320}")
+print(f"delta_acryl = {(c[1]-2730)/2730}")
 
 # absorption
 filenames = ["data/absorption" + str(i) + ".txt" for i in range(1, 3)]
@@ -47,17 +54,18 @@ for i, file in enumerate(filenames):
     h *= 2
     h_plot = np.linspace(h[0], h[-1])
     a2[db == 1] = decibel(a2[db == 1], 30)
-    ratio = (a2 / a1) ** 2
-    params = ucurve_fit(exponetial, h, ratio, p0=[1, 1e-3])
-    print(f"c{i} = {params[0]}", f"a{i} = {params[1] * 1e3}")
+    ratio = a2 / a1
+    params = ucurve_fit(exponetial, h, ratio, p0=[0, 0, 0])
+    print(f"a{i} = {params[0]}", f"b{i} = {params[1] * 1e3}", f"c{i} = {params[2]}")
 
     fig, ax = plt.subplots(layout="constrained")
     ax.plot(h_plot, exponetial(h_plot, *unp.nominal_values(params)), label="Fit")
     ax.plot(h, ratio, "x", label="Messwerte")
     ax.set(
         xlabel=r"$\chi \mathbin{/} \unit{\milli\meter}$",
-        ylabel=r"$\left(\frac{A_2}{A_1} \right)^2$",
+        ylabel=r"$\frac{A_2}{A_1}$",
     )
+    ax.set_title(materialien[i - 1])
     ax.legend()
     fig.savefig("build/absoption" + str(i) + ".pdf")
 
@@ -65,22 +73,25 @@ print(f"Print zur Aufgabe, mit Gerät vertraut machen")
 T = [0.4, 0.5, 0.4, 0.5, 0.5]
 T = np.mean(T)
 print(f"Frequenz HF Modus: {1/T}")
-T = np.asarray([0.4, 23.5, 46.4, 69]) #in micro seconds
+T = np.asarray([0.4, 23.5, 46.4, 69])  # in micro seconds
 T = np.mean(np.diff(T))
 print(f"Gemittelte Periodendauer: {T}")
-s = 31.1 #in milli meter
-c = 2*s / T
+s = 31.1  # in milli meter
+c = 2 * s / T
 c = c * 1e3
 print(f"Schallgeschwindigkeit Acryl: {c}")
 c_lit = 2670
 print(f"Abweichung c_acryl zu Literaturwert: {(c - c_lit) / c_lit}")
 
 
-#Kalibrierkurve
+# Kalibrierkurve
 def poly3(x, a, b, c, d):
-    return a * x ** 3 + b * x ** 2 + c * x + d
+    return a * x**3 + b * x**2 + c * x + d
 
-V, T = np.genfromtxt("data/kalibrierkurve.txt", unpack=True) #in    milli liter   and    micro seconds
+
+V, T = np.genfromtxt(
+    "data/kalibrierkurve.txt", unpack=True
+)  # in    milli liter   and    micro seconds
 V = V[:-1]
 T = np.diff(T)
 
