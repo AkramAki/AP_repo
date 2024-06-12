@@ -1,2 +1,83 @@
 \section{Theorie}
 \label{sec:Theorie}
+Licht breitet sich in der Regel nach den Gesetzen der geometrischen Optik aus. Treten Abweichungen in der Lichtausbreitung auf, wird von der 
+Beugung des Lichts gesprochen, welche immer dann auftritt, wenn das Licht Hindernisse passiert, deren Abmessungen kleiner sind als der Durchmesser 
+des Strahls. Auch wenn die Natur des Lichts zunächst nur quantenmechanisch gut beschrieben werden kann, können die Beugungsphänomene mit dem 
+Huygensschen Prinzip erklärt werden, da dieses, durch die Mittelung über eine große Anzahl von Lichtquanten, eine brauchbare Näherung liefert.
+Das Huygenssche Prinzip besagt, dass jeder Punkt einer Wellenfront als Ausgangspunkt für neue, kleine, kugelförmige Wellen betrachtet werden kann. 
+Diese kleinen Wellen nennt man Elementarwellen. Die neue Wellenfront entsteht dann durch die Überlagerung (Superposition) all dieser Elementarwellen.
+Grundlegend wird zwischen der Fresnel'schen und der Fraunhofer'schen Lichtbeugung unterschieden, wobei Letztere mathematisch viel einfacher 
+beschrieben werden kann und daher als einzige in diesem Versuch betrachtet wird. Die Fraunhofer-Beugung ist in \autoref{fig:fraunhoffer}
+anschaulich dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =0.8\textwidth]{figures/fraunhoffer.png}
+    \caption{Fraunhofer-Beugung am Einzelspalt \cite{Versuchsanleitung}.}
+    \label{fig:fraunhoffer}
+\end{figure}
+
+Der Zeichnung kann entnommen werden, dass Licht bei der Fraunhofer'schen Lichtbeugung als parallel eintreffend angenommen wird. Die Lichtquelle 
+wird somit ins Unendliche verschoben. Auch der Beobachtungspunkt $P$ liegt im Unendlichen, sodass alle Strahlen, die in $P$ interferieren, unter 
+demselben Winkel $\varphi$ abgelenkt werden. Das Messen an einem unendlich entfernten Beobachtungspunkt ist durch eine Sammellinse, welche sich 
+hinter dem Einzelspalt befindet, möglich. Diese Sammellinse schiebt den praktisch unendlich weit entfernten Punkt ins Endliche und somit Messbare.
+
+Es fällt nun eine ebene Welle der Form
+\begin{equation*}
+    A(z, t) = A_0 \exp \left\{ i \left( \omega t - \frac{2\pi z}{\lambda} \right) \right\}
+\end{equation*}
+aus der z-Richtung ein.
+
+Der Zustand eines bestimmten Punktes innerhalb des Wellenfeldes ergibt sich durch die Überlagerung aller Elementarwellen, die zu einem bestimmten 
+Zeitpunkt dort ankommen. Bezogen auf die Fraunhofer'sche Lichtbeugung am Einzelspalt müssen die $\varphi$-Anteile aller, von der Spaltöffnung 
+kommenden, Elementarwellen summiert werden, um den Zustand am Beobachtungspunkt $P$ zu erhalten. Zwei solcher parallelen Strahlen besitzen 
+dabei die Phasendifferenz
+\begin{equation*}
+    \delta = \frac{2\pi x \sin \varphi}{\lambda},
+\end{equation*}
+wobei $x$ der Abstand der beiden Orte ist, aus denen die Strahlen entspringen.
+
+Die Phasendifferenz wird in \autoref{fig:Gangunterschied} deutlich.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width =0.8\textwidth]{figures/Gangunterschied.png}
+    \caption{Schema zum Gangunterschied zweier Teilstrahlen \cite{Versuchsanleitung}.}
+    \label{fig:Gangunterschied}
+\end{figure}
+
+Die Amplitude $B$ in Richtung $\varphi$ erhält man dann durch
+\begin{equation*}
+    B(z, t, \varphi) = A_0 \int_0^b \exp \left\{i \left( \omega t - \frac{2\pi z}{\lambda} + \delta \right)\right\} \text{d}x.
+\end{equation*}
+
+Das Ausführen der Integration und das Anwenden der Euler'schen Formel liefert
+\begin{equation*}
+    B(z, t, \varphi) = A_0 \exp \left\{ i \left( \omega t - \frac{2\pi z}{\lambda} \right) \right\}
+    \cdot \exp \left\{ \frac{\pi i b \sin \varphi}{\lambda} \right\}
+    \cdot \frac{\lambda}{\pi \sin \varphi} \sin \left\{ \frac{\pi b \sin \varphi}{\lambda} \right\},
+\end{equation*}
+wobei die beiden komplexen Exponentialfunktionen nur die Phasen beschreiben und daher die beiden letzten Terme für experimentelle Überprüfungen 
+relevant sind.
+
+Deshalb wird 
+\begin{equation}
+    \label{eqn:einzelspalt}
+    B(\varphi) = \frac{\lambda}{\pi \sin \varphi} \sin \left\{ \frac{\pi b \sin \varphi}{\lambda} \right\}
+\end{equation}
+definiert.
+
+Aufgrund messtechnischer Limitationen wird nur die zeitlich gemittelte Intensität $I(\varphi)$ gemessen, bei der der Zusammenhang
+\begin{equation*}
+    I(\varphi) \propto B(\varphi)^2
+\end{equation*}
+gilt.
+
+Für den Doppelspalt kann die Intensität analog bestimmt werden. Die Intensitätsverteilung muss lediglich als Überlagerung der Beugungsmuster 
+zweier Einzelspalte der Breite $b$, die im Abstand $s$ angeordnet sind, berechnet werden. Das liefert
+\begin{equation}
+    \label{eqn:doppelspalt}
+    I(\varphi) \propto B(\varphi)^2 =
+    4\cos^2 \left( \frac{\pi s \sin (\varphi)}{\lambda} \right)
+    { \left( \frac{\lambda}{\pi \sin \varphi} \right) }^2 \sin^2
+    \left\{ \frac{\pi b \sin \varphi}{\lambda} \right\}.
+\end{equation}
