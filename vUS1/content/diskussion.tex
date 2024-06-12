@@ -8,6 +8,16 @@ Der Literaturwert der Schallgeschwindigkeit in Acrly kann der Quelle \cite{Schal
 \end{equation*}
 entnommen werden. Im Vergleich dazu ist der experimentell bestimmte Wert als $\qty{2720.12}{\meter\per\second}$ bestimmt worden.
 Die Schallgeschwindigkeit weicht somit um $\qty{1.8}\percent$ von dem Literaturwert ab, was einen guten Umgang mit dem Gerät suggeriert.
+Außerdem wurde die verwendete Frequenz als 
+\begin{equation*}
+    \bar{f} = \qty{2.1}{\mega\hertz}
+\end{equation*}
+errechnet, während die tatsächlich verwendete Frequenz bei $f = \qty{2}{\mega\hertz}$ lag. 
+Die errechnet Wellenlänge beträgt dabei 
+\begin{equation*}
+    \bar{\lambda} = \qty{1.25}{\milli\meter}.
+\end{equation*}
+Eine Abweichung von $\qty{5}\percent$ ist gering genug um weiterhin annehmen zu können, dass das Gerät korrekt bedient wurde. 
 
 \subsection{Schallgeschwindigkeitsmessung}
 In \autoref{tab:vergleich_schall} sind die gemessenen Werte und die Literaturwerte \cite{Schallgeschwindigkeiten_alu_acryl} gegenübergestellt.
@@ -46,7 +56,7 @@ könnte eine Fehlfunktion des Messgeräts sein.
 \subsection{Kalibrierkurve für die Bestimmung einer Füllstandshöhe}
 Es wurde ein Polynom der Form
 \begin{equation*}
-    V(\increment T) = 1.19(\increment T)^3 - 28.37(\increment T)^2 + 214.61(\increment T) - 278.41
+    V(\increment T) = (\num{1.2(0.7)})(\increment T)^3 + (\num{-28(14)})(\increment T)^2 + \num{2.1(0.8)e2}(\increment T) + \num{-2.8(1.3)e2}
 \end{equation*}
 bestimmt. Dieses Polynom gibt die Füllmenge des genutzten Kolbens abhängig von der Zeitdifferenz, welche äquivalent zu einer 
 Füllhöhe ist, an. Die gemessenen Zeitdifferenzen liegen zu begin etwa immer auf dem selben Wert, da der verwendete Kolben unten rum

@@ -69,10 +69,8 @@ for i, file in enumerate(filenames):
     ax.legend()
     fig.savefig("build/absoption" + str(i) + ".pdf")
 
+
 print(f"Print zur Aufgabe, mit Gerät vertraut machen")
-T = [0.4, 0.5, 0.4, 0.5, 0.5]
-T = np.mean(T)
-print(f"Frequenz HF Modus: {1/T}")
 T = np.asarray([0.4, 23.5, 46.4, 69])  # in micro seconds
 T = np.mean(np.diff(T))
 print(f"Gemittelte Periodendauer: {T}")
@@ -81,7 +79,18 @@ c = 2 * s / T
 c = c * 1e3
 print(f"Schallgeschwindigkeit Acryl: {c}")
 c_lit = 2670
-print(f"Abweichung c_acryl zu Literaturwert: {(c - c_lit) / c_lit}")
+print(f"Abweichung c_acryl zu Literaturwert: {(c - c_lit) / c_lit}\n")
+
+
+T = np.asarray([0.4, 0.5, 0.4, 0.5, 0.5])
+print(f"Frequenz HF Modus: {1/T}")
+wavelenght = c * T * 1e-6#c is m/s and T is micro seconds 
+print(f"lambda in meters HF Modus: {wavelenght}")
+T_mean = np.mean(T)
+wavelenght_mean = np.mean(wavelenght)
+print(f"mean Frequenz HF Modus: {1/T_mean}")
+print(f"mean lambda HF Modus: {wavelenght_mean}")
+
 
 
 # Kalibrierkurve
@@ -95,13 +104,13 @@ V, T = np.genfromtxt(
 V = V[:-1]
 T = np.diff(T)
 
-a, b, c, d = unp.nominal_values(ucurve_fit(poly3, T, V))
+a, b, c, d = ucurve_fit(poly3, T, V)
 
 x_plot = np.linspace(np.min(T), np.max(T), 100)
 
 fig, ax = plt.subplots(layout="constrained")
 ax.plot(T, V, "x", label="Messwerte")
-ax.plot(x_plot, poly3(x_plot, a, b, c, d), label="Fit")
+ax.plot(x_plot,  unp.nominal_values(poly3(x_plot, a, b, c, d)), label="Fit")
 ax.set(
     xlabel=r"$\increment T \mathbin{/} \unit{\micro\second}$",
     ylabel=r"$V \mathbin{/} \unit{\milli\liter}$",
