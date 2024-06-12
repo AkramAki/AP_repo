@@ -42,13 +42,12 @@ def double_slit(x, a, s, b):
 
 
 # evaluation
-filenames = [f"data/spalt{i}.txt" for i in range(3, 4)]
+filenames = [f"data/spalt{i}.txt" for i in range(1, 4)]
 functions = [single_slit2, single_slit2, double_slit]
 # p0 = [[1e-5, 1e-5], [1e-5, 4e-5]]
 p0 = [[10, 7.5e-5], [100, 1.5e-4], [10, 4.1 * 1e-4, 1e-4]]
 
 for j, file in enumerate(filenames):
-    j += 2
     x, i, di = np.genfromtxt(file, unpack=True)
     index_max = np.where(i == np.max(i))
     x = x - x[index_max]
@@ -60,7 +59,7 @@ for j, file in enumerate(filenames):
     i = i[mask]
     i *= 1e-9
     params = ucurve_fit(functions[j], x, i, p0=p0[j])
-    print(f"a{j+1} = {params[2] * 1e3}", f"b{j+1} = {params[1] * 1e3}")
+    print(f"a{j+1} = {params[0]}", f"b{j+1} = {params[1] * 1e3}")
 
     fig, ax = plt.subplots(layout="constrained")
     x_plot = np.linspace(x[0], x[-1], 1000)
