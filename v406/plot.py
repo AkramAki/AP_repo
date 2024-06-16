@@ -82,3 +82,8 @@ for j, file in enumerate(filenames):
     )
     ax.legend()
     fig.savefig(f"build/spalt{j+1}.pdf")
+
+berechneteWerte = unp.uarray([0.0779, 0.1528, 0.1045, 0.5007], [0.0004, 0.0006, 0.0011, 0.0016])
+referenzWerte = np.asarray([0.075, 0.15, 0.1, 0.4])
+print("Abweichungen in Protzent \n spalt 1, spalt 2, doppelspalt(erst b dann s)" )
+print((berechneteWerte - referenzWerte) / referenzWerte)

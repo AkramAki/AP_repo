@@ -1,5 +1,31 @@
 \section{Diskussion}
 \label{sec:Diskussion}
 
-
+\begin{table}
+    \centering
+    \caption{Ergebnisse der Spaltbreiten Bestimmung mit entsprechenden Referenzwerten und Abweichungen vom Referenzwert.}
+    \label{tab:Ergebnisse}
+    \begin{tblr}{
+        colspec = {c c c c c c c},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Hindernis} & 
+        b_{\text{exp}} \mathbin{/} \unit{\milli\meter} & b_{\text{ref}} \mathbin{/} \unit{\milli\meter} & \increment b \mathbin{/} \unit{\percent} &
+        s_{\text{exp}} \mathbin{/} \unit{\milli\meter} & s_{\text{ref}} \mathbin{/} \unit{\milli\meter} & \increment s \mathbin{/} \unit{\percent} \\
+        \text{Einzelspalt1} & \num{0.0779(0.0004)} & 0.075 & \num{3.8(0.5)} & & & \\
+        \text{Einzelspalt2} & \num{0.1528(0.0006)} & 0.15 & \num{1.9(0.4)} & & & \\
+        \text{Doppelspalt}  & \num{0.1045(0.0011)} & 0.1 & \num{4.5(1.1)} & 
+                              \num{0.5007(0.0016)} & 0.4 & \num{25.2(0.4)}\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+In \autoref{tab:Ergebnisse} sind alle berechneten Werte als auch ihre Abweichungen vom Referenzwert angeben.
+Die ermittelten Spaltbreiten liegen insgesamt immer nah am Referenzwert. Kleine Abweichungen können durch systematische und zufällige Fehler entstehen.
+Fertigungstoleranzen wurden beispielsweise nicht berücksichtigt als auch mögliche Umgebungsbedingungen wie zum Beispiel Temperaturen oder Luftströme.
+Beim Spaltenabstand hingegen lässt sich eine Abweichung von $\qty{25.2(0.4)}{\percent}$ nicht mit den aufgeführten Fehlerquellen erklären.
+Eine mögliche Fehlerquelle ist die nicht ausreichende Auflösung, daher die Schrittweite $\increment x$ beim messen war zu groß.
+Dies liegt daran, dass das Interferenzmuster des Doppelspalts als einhüllende die Interferenz eines Einzelspalts mit Spaltbreite $s$ besitzt.
+Eine größere Spaltbreite schiebt die Auftretenden Maxima näher zusammen, sodass $\increment x$ kleiner gewählt werden muss. Da $s$ im Vergleich zu den
+Einzelspaltbreiten 3 bis 5 mal so groß ist, hätte $\increment x$ auch 3 bis 5 mal so klein gewählt werden sollen. 
 \newpage
