@@ -35,10 +35,85 @@
 %    \end{center}
 %\end{wrapfigure}
 
-Es werden nun die Ergebnisse der Versuche ausgewertet und grafisch dargestellt.
+\subsection{Invertierender Verstärker}
+
+Die Schaltung des invertierenden Verstärkers wurde gemäß \autoref{fig:invertierenderVerstaerker} aufgebaut. 
+Für drei verschiedene Kombinationen von Widerständen $R_1$ und $R_2$ wurde die Verstärkung als Funktion der Frequenz gemessen. 
+Die verwendeten Werte der Widerstände lauteten
+
+\begin{itemize}
+    \item \textbf{Messung 1:} \\
+    \textit{$R_1 = \SI{1}{\kilo\ohm}$, $R_2 = \SI{100}{\kilo\ohm}$}
+    \item \textbf{Messung 2:} \\
+    \textit{$R_1 = \SI{1}{\kilo\ohm}$, $R_2 = \SI{150}{\kilo\ohm}$}
+    \item \textbf{Messung 3:} \\
+    \textit{$R_1 = \SI{1}{\kilo\ohm}$, $R_2 = \SI{10}{\kilo\ohm}$}.
+\end{itemize}
+
+Aus den gemessenen Ausgangsspannungen wurde die Verstärkung berechnet und in einem doppelt-logarithmischen Bode-Diagramm dargestellt. 
+Die experimentellen Daten wurden mit einem Fit an die Übertragungsfunktion eines idealen Tiefpasses
+\begin{equation}
+    A(f) = 20 \cdot \log_{10} \left( \frac{A_0}{\sqrt{1 + \left( \frac{f}{f_c} \right)^2}} \right)
+\end{equation}
+angepasst und in $\unit{dB}$ umgerechnet.
+
+Die Fits sind in \autoref{plt:invertierenderVerstaerker1}, \ref{plt:invertierenderVerstaerker2} und 
+\ref{plt:invertierenderVerstaerker3} dargestellt und liefern 
+
+\begin{itemize}
+    \item \textbf{Messung 1:} \\
+    Gain $A_0 = 96.76$, $f_c = \SI{5943.15}{\hertz}$, erwarteter Gain $\frac{R_2}{R_1} = 100$, Abweichung von $\SI{3.24}{\percent}$
+    \item \textbf{Messung 2:} \\
+    Gain $A_0 = 148.28$, $f_c = \SI{6922.78}{\hertz}$, erwarteter Gain $\frac{R_2}{R_1} = 150$, Abweichung von $\SI{1.15}{\percent}$
+    \item \textbf{Messung 3:} \\
+    Gain $A_0 = 9.68$, $f_c = \SI{100340.84}{\hertz}$, erwarteter Gain $\frac{R_2}{R_1} = 10$, Abweichung von $\SI{3.20}{\percent}$.
+\end{itemize}
+
+Dabei wurde für die Abweichung die Formel
+\begin{equation*}
+    \text{Abweichung} = \frac{\abs{A_\text{theorie} - A_\text{experiment}}}{A_\text{theorie}}
+\end{equation*}
+verwendet. Die cut of Frequenz ist gegeben als $f_c$.
+
+Die Verstärkung in allen drei Messungen im Flachen Bereich, passen sehr gut zu den theoretischen Erwartungen. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{inv_1.pdf}
+    \caption{Bode-Diagramm der Messung 1 des invertierenden Verstärkers.}
+    \label{plt:invertierenderVerstaerker1}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{inv_2.pdf}
+    \caption{Bode-Diagramm der Messung 2 des invertierenden Verstärkers.}
+    \label{plt:invertierenderVerstaerker2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{inv_3.pdf}
+    \caption{Bode-Diagramm der Messung 3 des invertierenden Verstärkers.}
+    \label{plt:invertierenderVerstaerker3}
+\end{figure}
+
+\clearpage
 
 \subsection{Integrator}
 \label{sec:Integrator_Auswertung}
+Der Integrator wurde gemäß \autoref{fig:integrator} aufgebaut. 
+Es wurde der Widerstand $R = \SI{10}{\kilo\ohm}$ und die Kapazität $C = \SI{100}{\nano\farad}$ verwendet, was eine Zeitkonstante $\tau = RC = \SI{1.00e-3}{\second}$ liefert.
+Die Ausgangsspannung wurde in Abhängigkeit von der Frequenz gemessen und die Verstärkung im Bode-Diagramm dargestellt. 
+Der Verlauf in \autoref{plt:integrator} zeigt das erwartete $1/f$-Verhalten eines idealen Integrators,
+dabei ist $A_{0,\text{theorie}} = \frac{1}{2 \pi R C}$.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{integrator.pdf}
+    \caption{Bode-Diagramm des Integrators mit $\sfrac{A_0}{f}$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse.}
+    \label{plt:integrator}
+\end{figure}
 
 Gemäß \autoref{eq:integrator} ist das Ausgangssignal eines Integrators proportional zum
 zeitlichen Integral des Eingangssignals. Dies soll im Folgenden an einem Rechtecks- und Dreieckssignal
@@ -46,14 +121,14 @@ zeitlichen Integral des Eingangssignals. Dies soll im Folgenden an einem Rechtec
 \autoref{fig:integrator_dreieck} ist die Signalspannung 
 jeweils in Gelb und das Ausgangssignal in Grün dargestellt.
 
-\begin{figure}
+\begin{figure}[h!]
     \centering
     \includegraphics[width =0.48\textwidth]{figures/integrator_rechteck.png}
     \caption{Rechtecksignal und Integratorausgangssignal.}
     \label{fig:integrator_rechteck}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[h!]
     \centering
     \includegraphics[width =0.48\textwidth]{figures/integrator_dreieck.png}
     \caption{Dreiecksignal und Integratorausgangssignal.}
@@ -63,19 +138,38 @@ jeweils in Gelb und das Ausgangssignal in Grün dargestellt.
 \subsection{Differenzierer}
 \label{sec:Differenzierer_Auswertung}
 
+Der Differenzierer wurde gemäß \autoref{fig:differenzierer} aufgebaut.
+Es wurde der Widerstand $R = \SI{100}{\kilo\ohm}$ und die Kapazität $C = \SI{22}{\nano\farad}$ verwendet, was eine Zeitkonstante \newline
+$\tau = RC = \SI{2.20e-3}{\second}$ liefert.
+
+
+Auch hier wurde das Bode-Diagramm aufgenommen. Der gemessene Verlauf zeigt das erwartete lineare Ansteigen der Verstärkung mit der Frequenz, 
+wie es für einen idealen Differentiator charakteristisch ist.
+
+Der Verlauf in \autoref{plt:differenzierer} zeigt das erwartete 
+lineare ansteigen proportional zu $f$ eines idealen Differenzierers,
+dabei ist $A_{0,\text{theorie}} = 2 \pi R C$.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{differentiator.pdf}
+    \caption{Bode-Diagramm des Differenzierers mit $A_0 * f$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse.}
+    \label{plt:differenzierer}
+\end{figure}
+
 Gemäß \autoref{eq:differenzierer} ist das Ausgangssignal eines Differenzierers proportional zur
 Ableitung des Eingangssignals. In \autoref{fig:differenzierer_rechteck} und
 \autoref{fig:differenzierer_dreieck} ist die Signalspannung jeweils in Gelb und das Ausgangssignal in
 Grün dargestellt.
 
-\begin{figure}
+\begin{figure}[h!]
     \centering
     \includegraphics[width =0.48\textwidth]{figures/differenzierer_rechteck.png}
     \caption{Rechtecksignal und Differenziererausgangssignal.}
     \label{fig:differenzierer_rechteck}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[h!]
     \centering
     \includegraphics[width =0.48\textwidth]{figures/differenzierer_dreieck.png}
     \caption{Dreiecksignal und Differenziererausgangssignal.}
