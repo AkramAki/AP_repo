@@ -1,2 +1,29 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+
+In diesem Abschnitt werden die Ergebnisse der Versuche diskutiert und mögliche Fehlerquellen
+aufgezeigt.
+
+\subsection{Integrator}
+\label{sec:Integrator_Diskussion}
+
+Anhand von \autoref{fig:integrator_rechteck} und 
+\autoref{fig:integrator_dreieck} ist qualitativ zu 
+erkennen, dass das Ausgangssignal des Integrators, bis auf einen Vorfaktor, dem zeitlichen Integral 
+des Eingangssignals entspricht. Aus dem Rechtecksignal ergibt sich ein Dreieckssignal und aus dem
+Dreieckssignal ein Parabelsignal. Dies entspricht den Erwartungen gemäß \autoref{eq:integrator}.
+
+\subsection{Differenzierer}
+\label{sec:Differenzierer_Diskussion}
+
+In \autoref{fig:differenzierer_rechteck} und
+\autoref{fig:differenzierer_dreieck} sind die Eingangs-
+und Ausgangssignale des Differenzierers dargestellt. Es wird erwartet, dass an den Sprüngen des
+Rechtecksignals die Amplitude des Differenzierersignals einen Peak zeigt. Dies ist 
+in \autoref{fig:differenzierer_rechteck} zu erkennen.
+Es sei angemerkt, dass die Spannungsausschläge gedämpfte Schwingungen im Schaltkreis anregen, sodas
+die Peaks nicht ideal sind und zu den beobachteten Schwingungen führen.
+Ein ähnliches Verhalten ist auch im Fall des Dreiecksignals zu beobachten. Hierbei springt 
+das Ausgangssignal zwischen zwei Werten hin und her, wobei ebenfalls gedämpfte Schwingungen
+angeregt werden. Bis auf die gedämpften Schwingungen entspricht das Ausgangssignal des Differenzierers
+somit den Erwartungen gemäß \autoref{eq:differenzierer}.
