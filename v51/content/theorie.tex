@@ -22,6 +22,7 @@ Der Op-Amp hat zwei Eingänge, den nicht-invertierenden Eingang
 
 \begin{equation}
     U_\text{A} = A \, (U_+ - U_-)
+    \label{eq:OpAmp}
 \end{equation}
 
 mit $A$ als frequenzunabhängige Leerlaufverstärkung des Op-Amps. Die Spannungsversorgung findet über zwei 
@@ -73,6 +74,7 @@ invertierenden Verstärkers durch das Verhältnis der Widerstände $R_1$ und $R_
 
 \begin{equation}
     U_\text{o} = - \frac{R_2}{R_1} \cdot U_\text{i}.
+    \label{eq:invertierenderVerstaerker}
 \end{equation}
 
 \subsubsection{Integrator}
@@ -93,6 +95,7 @@ des OP-Amps verschwindet. Das Ausgangssignal ist hierbei gegeben als
 
 \begin{equation}
     U_\text{o} = - \frac{1}{R C} \, \int U_\text{i} \, \dif{t}.
+    \label{eq:integrator}
 \end{equation}
 
 Angenommen ein Sinussignal $U_{\text{i}} = A \sin(2 \pi f)$ mit der Frequenz $f$ wird an den Eingang des 
@@ -100,6 +103,7 @@ Integrators angelegt, so ergibt sich als Ausgangssignal
 
 \begin{equation}
     U_\text{o} = - \frac{A}{2 \pi R C f} \, \cos(2 \pi f) \propto \frac{1}{f}.
+    \label{eq:integratorSinus}
 \end{equation}
 
 \subsubsection{Differenzierer}
@@ -121,6 +125,7 @@ dass das Ausgangssignal $U_\text{o}$ proportional zur Ableitung des Eingangssign
 
 \begin{equation}
     U_\text{o} = - R C \, \frac{\dif{U_\text{i}}}{\dif{t}}.
+    \label{eq:differenzierer}
 \end{equation}
 
 Angenommen ein Sinussignal $U_{\text{i}} = A \sin(2 \pi f)$ mit der Frequenz $f$ wird an den Eingang des
@@ -128,6 +133,7 @@ Differenzierers angelegt, so ergibt sich als Ausgangssignal
 
 \begin{equation}
     U_\text{o} = - 2 A R C \pi f \, \cos(2 \pi f) \propto f.
+    \label{eq:differenziererSinus}
 \end{equation}
 
 \subsubsection{Schmitt Trigger}
@@ -157,6 +163,7 @@ Dabei ist die obere bzw. untere Schaltschwelle $\pm T$ gegeben durch
 
 \begin{equation}
     T = \frac{R_2}{R_1} \, U_\text{B}.
+    \label{eq:SchmittTriggerSchaltschwelle}
 \end{equation}
 
 Die Ausgangsspannung $U_\text{o}$ ist hierbei gegeben durch
@@ -188,15 +195,17 @@ Integrator mit der Frequenz
 
 \begin{equation}
     f = \frac{R_2}{4 C R_1 R_3}.
+    \label{eq:GeneratorFrequenz}
 \end{equation}
 
 erzeugt, dessen Amplitude $A$ gegeben ist durch
 
 \begin{equation}
     A = \frac{R_1}{R_2} \, U_\text{B}.
+    \label{eq:GeneratorAmplitude}
 \end{equation}
 
-\subsubsection{Generator mit varieerender Frequenz}
+\subsubsection{Generator mit variierender Frequenz}
 \label{sec:GeneratorMitVariierenderFrequenz}
 Das Schaltbild eines Generators mit variierender Frequenz ist in \autoref{fig:generatorMitVariierenderFrequenz}
 dargestellt.
@@ -226,4 +235,5 @@ mit der Schwingungsdauer $T$ und der Zeitkonstante $\tau$, welche gegenen sind d
 
 \begin{equation}
     T = 2 \pi RC \quad \text{und} \quad \tau = \frac{20 RC}{\eta}.
+    \label{eq:GeneratorMitVariierenderFrequenz}
 \end{equation}
