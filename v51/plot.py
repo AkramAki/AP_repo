@@ -34,10 +34,10 @@ def makePlot1(measurement):
 
     # Gain plot (log-log)
     plt.subplot(1, 1, 1)
-    plt.semilogx(frequencies, gain_db, 'o-', label='Measured Gain (dB)')
+    plt.semilogx(frequencies, gain_db, 'o-', label='Gemessene Verstärkung (dB)')
     plt.grid(which='both', linestyle='--')
-    plt.ylabel('Gain (dB)')
-    plt.title('Bode Plot – Inverting Amplifier')
+    plt.ylabel('Verstärkung (dB)')
+    plt.title('Bode-Diagramm - ivertierender Verstärker')
 
     # --- Fit a low-pass function to get cutoff ---
     # A simple first-order low-pass gain model (in dB): 
@@ -54,15 +54,16 @@ def makePlot1(measurement):
     plt.semilogx(f_fit, lowpass_gain(f_fit, *popt), 'r--', label=f'Fit: A0={A0_fit:.1f}, fc={fc_fit:.1f} Hz')
     plt.legend()
 
-    plt.xlabel('Frequency (Hz)')
+    plt.xlabel('Frequenz (Hz)')
     plt.tight_layout()
 
     # Print fit results
-    print(f"Fitted Amplification (A0): {A0_fit:.2f}")
-    print(f"Cutoff frequency (fc): {fc_fit:.2f} Hz")
-    print(f"Bandwidth: {bw_fit:.2f} Hz")
-    print(f"Expected -R2/R1 Gain: {R2/R1}")
+    print(f"Angepasste Verstärkung (A0): {A0_fit:.2f}")
+    print(f"Grenzfrequenz (fc): {fc_fit:.2f} Hz")
+    print(f"Bandbreite: {bw_fit:.2f} Hz")
+    print(f"Erwartete Verstärkung -R2/R1: {R2/R1}")
     print()
+
 
     return plt, A0_fit, fc_fit, bw_fit
 
@@ -80,10 +81,11 @@ def makePlot2(measurement, mode='integrator'):
 
     plt.figure(figsize=(10, 6))
     plt.subplot(1, 1, 1)
-    plt.semilogx(frequencies, gain_db, 'o', label='Measured Gain (dB)')
+    plt.semilogx(frequencies, gain_db, 'o', label='Gemessene Verstärkung (dB)')
     plt.grid(which='both', linestyle='--')
-    plt.xlabel('Frequency (Hz)')
-    plt.ylabel('Gain (dB)')
+    plt.xlabel('Frequenz (Hz)')
+    plt.ylabel('Verstärkung (dB)')
+
 
     f_fit = np.logspace(np.log10(min(frequencies)), np.log10(max(frequencies)), 500)
 
@@ -92,13 +94,13 @@ def makePlot2(measurement, mode='integrator'):
             return 20 * np.log10(np.abs(A0 / f))
         #Divide Vin by two to get the Amplitude (Oscilicope behaves this way)
         A0_theoretical = 1 / (2 * np.pi * R * C)
-        title = 'Bode Plot – Inverting Integrator'
+        title = 'Bode-Diagramm - ivertierender Verstärker'
     elif mode == 'differentiator':
         def model(f, A0):
             return 20 * np.log10(np.abs(A0 * f))
 
         A0_theoretical = 2 * np.pi * R * C
-        title = 'Bode Plot – Inverting Differentiator'
+        title = 'Bode-Diagramm - ivertierender Differenzierer'
     else:
         raise ValueError("mode must be either 'integrator' or 'differentiator'")
 
@@ -106,7 +108,7 @@ def makePlot2(measurement, mode='integrator'):
     A0_fit = popt[0]
 
     plt.semilogx(f_fit, model(f_fit, A0_fit), 'r--', label=f'Fit: A0 = {A0_fit:.2e}')
-    plt.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:', label=f'Theory: A0 = {A0_theoretical:.2e}')
+    plt.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:', label=f'Theorie: A0 = {A0_theoretical:.2e}')
     plt.title(title)
     plt.legend()
     plt.tight_layout()

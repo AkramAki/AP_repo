@@ -54,6 +54,7 @@ Aus den gemessenen Ausgangsspannungen wurde die Verstärkung berechnet und in ei
 Die experimentellen Daten wurden mit einem Fit an die Übertragungsfunktion eines idealen Tiefpasses
 \begin{equation}
     A(f) = 20 \cdot \log_{10} \left( \frac{A_0}{\sqrt{1 + \left( \frac{f}{f_c} \right)^2}} \right)
+    \label{eqn:FitFunktion_invertierenderVerstaerker}
 \end{equation}
 angepasst und in $\unit{dB}$ umgerechnet.
 
@@ -80,21 +81,21 @@ Die Verstärkung in allen drei Messungen im Flachen Bereich, passen sehr gut zu 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{inv_1.pdf}
-    \caption{Bode-Diagramm der Messung 1 des invertierenden Verstärkers.}
+    \caption{Bode-Diagramm der Messung 1 des invertierenden Verstärkers mit Fit Funktion aus \autoref{eqn:FitFunktion_invertierenderVerstaerker}.}
     \label{plt:invertierenderVerstaerker1}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{inv_2.pdf}
-    \caption{Bode-Diagramm der Messung 2 des invertierenden Verstärkers.}
+    \caption{Bode-Diagramm der Messung 2 des invertierenden Verstärkers mit Fit Funktion aus \autoref{eqn:FitFunktion_invertierenderVerstaerker}.}
     \label{plt:invertierenderVerstaerker2}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{inv_3.pdf}
-    \caption{Bode-Diagramm der Messung 3 des invertierenden Verstärkers.}
+    \caption{Bode-Diagramm der Messung 3 des invertierenden Verstärkers mit Fit Funktion aus \autoref{eqn:FitFunktion_invertierenderVerstaerker}.}
     \label{plt:invertierenderVerstaerker3}
 \end{figure}
 
@@ -106,12 +107,17 @@ Der Integrator wurde gemäß \autoref{fig:integrator} aufgebaut.
 Es wurde der Widerstand $R = \SI{10}{\kilo\ohm}$ und die Kapazität $C = \SI{100}{\nano\farad}$ verwendet, was eine Zeitkonstante $\tau = RC = \SI{1.00e-3}{\second}$ liefert.
 Die Ausgangsspannung wurde in Abhängigkeit von der Frequenz gemessen und die Verstärkung im Bode-Diagramm dargestellt. 
 Der Verlauf in \autoref{plt:integrator} zeigt das erwartete $1/f$-Verhalten eines idealen Integrators,
-dabei ist $A_{0,\text{theorie}} = \frac{1}{2 \pi R C}$.
+dabei gilt
+\begin{equation}
+    A_{0,\text{theorie}} = \frac{1}{2 \pi R C}
+    \label{eqn:integrator_theorie_wert}
+\end{equation}
+aufgrund der Theorie.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{integrator.pdf}
-    \caption{Bode-Diagramm des Integrators mit $\sfrac{A_0}{f}$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse.}
+    \caption{Bode-Diagramm des Integrators mit $\sfrac{A_0}{f}$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse. $A_0$ ist definiert wie in \autoref{eqn:integrator_theorie_wert}}
     \label{plt:integrator}
 \end{figure}
 
@@ -148,12 +154,17 @@ wie es für einen idealen Differentiator charakteristisch ist.
 
 Der Verlauf in \autoref{plt:differenzierer} zeigt das erwartete 
 lineare ansteigen proportional zu $f$ eines idealen Differenzierers,
-dabei ist $A_{0,\text{theorie}} = 2 \pi R C$.
+dabei gilt
+\begin{equation}
+    A_{0,\text{theorie}} = 2 \pi R C
+    \label{eqn:differenzierer_theorie_wert}
+\end{equation}
+was der Theorie entnommen werden kann.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{differentiator.pdf}
-    \caption{Bode-Diagramm des Differenzierers mit $A_0 * f$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse.}
+    \caption{Bode-Diagramm des Differenzierers mit $A_0 * f$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse. $A_0$ ist definiert wie in \autoref{eqn:differenzierer_theorie_wert}}
     \label{plt:differenzierer}
 \end{figure}
 
