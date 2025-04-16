@@ -54,7 +54,6 @@ Aus den gemessenen Ausgangsspannungen wurde die Verstärkung berechnet und in ei
 Die experimentellen Daten wurden mit einem Fit an die Übertragungsfunktion eines idealen Tiefpasses
 \begin{equation}
     A(f) = 20 \cdot \log_{10} \left( \frac{A_0}{\sqrt{1 + \left( \frac{f}{f_c} \right)^2}} \right)
-    \label{eqn:FitFunktion_invertierenderVerstaerker}
 \end{equation}
 angepasst und in $\unit{dB}$ umgerechnet.
 
@@ -81,21 +80,21 @@ Die Verstärkung in allen drei Messungen im Flachen Bereich, passen sehr gut zu 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{inv_1.pdf}
-    \caption{Bode-Diagramm der Messung 1 des invertierenden Verstärkers mit Fit Funktion aus \autoref{eqn:FitFunktion_invertierenderVerstaerker}.}
+    \caption{Bode-Diagramm der Messung 1 des invertierenden Verstärkers.}
     \label{plt:invertierenderVerstaerker1}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{inv_2.pdf}
-    \caption{Bode-Diagramm der Messung 2 des invertierenden Verstärkers mit Fit Funktion aus \autoref{eqn:FitFunktion_invertierenderVerstaerker}.}
+    \caption{Bode-Diagramm der Messung 2 des invertierenden Verstärkers.}
     \label{plt:invertierenderVerstaerker2}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{inv_3.pdf}
-    \caption{Bode-Diagramm der Messung 3 des invertierenden Verstärkers mit Fit Funktion aus \autoref{eqn:FitFunktion_invertierenderVerstaerker}.}
+    \caption{Bode-Diagramm der Messung 3 des invertierenden Verstärkers.}
     \label{plt:invertierenderVerstaerker3}
 \end{figure}
 
@@ -107,17 +106,12 @@ Der Integrator wurde gemäß \autoref{fig:integrator} aufgebaut.
 Es wurde der Widerstand $R = \SI{10}{\kilo\ohm}$ und die Kapazität $C = \SI{100}{\nano\farad}$ verwendet, was eine Zeitkonstante $\tau = RC = \SI{1.00e-3}{\second}$ liefert.
 Die Ausgangsspannung wurde in Abhängigkeit von der Frequenz gemessen und die Verstärkung im Bode-Diagramm dargestellt. 
 Der Verlauf in \autoref{plt:integrator} zeigt das erwartete $1/f$-Verhalten eines idealen Integrators,
-dabei gilt
-\begin{equation}
-    A_{0,\text{theorie}} = \frac{1}{2 \pi R C}
-    \label{eqn:integrator_theorie_wert}
-\end{equation}
-aufgrund der Theorie.
+dabei ist $A_{0,\text{theorie}} = \frac{1}{2 \pi R C}$.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{integrator.pdf}
-    \caption{Bode-Diagramm des Integrators mit $\sfrac{A_0}{f}$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse. $A_0$ ist definiert wie in \autoref{eqn:integrator_theorie_wert}}
+    \caption{Bode-Diagramm des Integrators mit $\sfrac{A_0}{f}$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse.}
     \label{plt:integrator}
 \end{figure}
 
@@ -129,14 +123,14 @@ jeweils in Gelb und das Ausgangssignal in Grün dargestellt.
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width =0.48\textwidth]{figures/integrator_rechteck.png}
+    \includegraphics[width =\textwidth]{figures/integrator_rechteck.png}
     \caption{Rechtecksignal und Integratorausgangssignal.}
     \label{fig:integrator_rechteck}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width =0.48\textwidth]{figures/integrator_dreieck.png}
+    \includegraphics[width =\textwidth]{figures/integrator_dreieck.png}
     \caption{Dreiecksignal und Integratorausgangssignal.}
     \label{fig:integrator_dreieck}
 \end{figure}
@@ -154,17 +148,12 @@ wie es für einen idealen Differentiator charakteristisch ist.
 
 Der Verlauf in \autoref{plt:differenzierer} zeigt das erwartete 
 lineare ansteigen proportional zu $f$ eines idealen Differenzierers,
-dabei gilt
-\begin{equation}
-    A_{0,\text{theorie}} = 2 \pi R C
-    \label{eqn:differenzierer_theorie_wert}
-\end{equation}
-was der Theorie entnommen werden kann.
+dabei ist $A_{0,\text{theorie}} = 2 \pi R C$.
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=\textwidth]{differentiator.pdf}
-    \caption{Bode-Diagramm des Differenzierers mit $A_0 * f$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse. $A_0$ ist definiert wie in \autoref{eqn:differenzierer_theorie_wert}}
+    \caption{Bode-Diagramm des Differenzierers mit $A_0 * f$ in $\unit{dB}$ auf der y-Achse und $f$ auf der x-Achse.}
     \label{plt:differenzierer}
 \end{figure}
 
@@ -175,14 +164,110 @@ Grün dargestellt.
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width =0.48\textwidth]{figures/differenzierer_rechteck.png}
+    \includegraphics[width =\textwidth]{figures/differenzierer_rechteck.png}
     \caption{Rechtecksignal und Differenziererausgangssignal.}
     \label{fig:differenzierer_rechteck}
 \end{figure}
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width =0.48\textwidth]{figures/differenzierer_dreieck.png}
+    \includegraphics[width =\textwidth]{figures/differenzierer_dreieck.png}
     \caption{Dreiecksignal und Differenziererausgangssignal.}
     \label{fig:differenzierer_dreieck}
 \end{figure}
+
+\subsection{Generator mit variierender Amplitude}
+\label{sec:Generator_Auswertung}
+Der Generator mit variierender Amplitude wurde gemäß \autoref{fig:generator} 
+aufgebaut. Dabei wurden folgende Widerstände und Kondensatoren verwendet:
+
+\begin{itemize}
+    \item $R = \qty{10}{\kilo\ohm}$
+    \item $C = \qty{100}{\nano\farad}$
+    \item $R_1 = \qty{10}{\kilo\ohm}$
+\end{itemize}
+
+Mittels eines Rechtecksignals wurden die Schwingungen des Generators angeregt. In \autoref{fig:generator_1} ist die Messung
+der Schwingungen dargestellt. Dabei ist die Rechteckspannung in Gelb und die Ausgangsspannung in Grün dargestellt.
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{figures/scope_10.png}
+    \caption{Angeregte Schwingungen am Generator mit variierender Amplitude.}
+    \label{fig:generator_1}
+\end{figure}
+
+Gemäß \autoref{eq:GeneratorMitVariierenderAmplitudeLoesung} erwartet man einen exponentiellen
+Abfall der Amplitude mit der Zeit. Dies kann durch den Zusammenhang
+
+\begin{equation*}
+    A(t) = A_0 \, \exp(-\frac{t}{\tau})
+\end{equation*}
+
+modelliert werden. Durch das logarithmieren dieser Gleichung ergibt sich die Geradengleichung
+
+\begin{equation*}
+    \ln(A(t)) = \ln(A_0) - \frac{t}{\tau}.
+\end{equation*}
+
+Es wird nun eine lineare Regression auf die logarithmierten Werte der Amplitude durchgeführt.
+Die Amplitudenwerte werden für eine Anregung in \autoref{fig:generator_1}
+abgelesen und in \autoref{tab:generator_1} aufgelistet.
+
+\begin{table}
+    \centering
+    \caption{Zeitlicher Verlauf der Amplitude am Generator mit variierender Amplitude.}
+    \label{tab:generator_1}
+    \sisetup{table-format = 2.2} 
+    \begin{tblr}{
+        colspec = {S S S S S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        t \mathbin{/} \unit{\milli\second} & A \mathbin{/} \unit{\milli\volt} & \ln(U) &
+        t \mathbin{/} \unit{\milli\second} & A \mathbin{/} \unit{\milli\volt} & \ln(U)  \\
+        \midrule
+        0.10  & 51.04 & -2.98 & 12.85 & 34.26 & -3.37 \\
+        0.70  & 58.10 & -2.85 & 13.50 & 34.03 & -3.38 \\
+        1.45  & 47.42 & -3.05 & 14.10 & 34.96 & -3.35 \\
+        1.95  & 52.02 & -2.96 & 14.75 & 30.01 & -3.51 \\
+        2.70  & 47.78 & -3.04 & 15.35 & 33.81 & -3.39 \\
+        3.25  & 52.58 & -2.95 & 15.95 & 29.66 & -3.52 \\
+        3.85  & 46.32 & -3.07 & 16.60 & 32.60 & -3.42 \\
+        4.50  & 50.97 & -2.98 & 17.30 & 30.72 & -3.48 \\
+        5.20  & 46.17 & -3.08 & 17.90 & 29.48 & -3.52 \\
+        5.85  & 46.14 & -3.08 & 18.50 & 26.75 & -3.62 \\
+        6.50  & 43.76 & -3.13 & 19.20 & 32.50 & -3.43 \\
+        7.05  & 43.18 & -3.14 & 19.80 & 25.24 & -3.68 \\
+        7.80  & 37.53 & -3.28 & 20.45 & 30.19 & -3.50 \\
+        8.30  & 42.88 & -3.15 & 21.10 & 25.94 & -3.65 \\
+        9.00  & 41.44 & -3.18 & 21.75 & 29.43 & -3.53 \\
+        9.60  & 38.15 & -3.27 & 22.40 & 23.63 & -3.75 \\
+        10.30 & 36.67 & -3.31 & 22.95 & 24.21 & -3.72 \\
+        10.85 & 36.39 & -3.31 & 23.70 & 21.92 & -3.82 \\
+        11.55 & 35.92 & -3.33 & 24.20 & 26.12 & -3.65 \\
+        12.20 & 38.05 & -3.27 & 24.90 & 20.41 & -3.89 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Die lineare Regression auf die logarithmierten Werte ist in \autoref{plt:generator_1_regression} 
+dargestellt und ergibt die Parameter
+
+\begin{equation}
+    \tau_{\text{exp}} = \qty{288(12)}{\milli\second} \quad \text{und} \quad \ln(A_0) = \num{-2.91(0.02)}.
+\end{equation}
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/generator_tau.pdf}
+    \caption{Lineare Regression auf die logarithmierten Werte der Amplitude am Generator mit variierender Amplitude.}
+    \label{plt:generator_1_regression}
+\end{figure}
+
+Der theoretische Wert $\tau_{\text{theo}}$ wird mit \autoref{eq:generatorMitVariierenderAmplitude} 
+unter der Annahme $\abs{\eta} = 1$ berechnet und beträgt
+
+\begin{equation}
+    \tau_{\text{theo}} = \qty{200}{\milli\second}.
+\end{equation}

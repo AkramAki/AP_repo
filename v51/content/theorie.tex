@@ -205,16 +205,16 @@ erzeugt, dessen Amplitude $A$ gegeben ist durch
     \label{eq:GeneratorAmplitude}
 \end{equation}
 
-\subsubsection{Generator mit variierender Frequenz}
+\subsubsection{Generator mit variierender Amplitude}
 \label{sec:GeneratorMitVariierenderFrequenz}
-Das Schaltbild eines Generators mit variierender Frequenz ist in \autoref{fig:generatorMitVariierenderFrequenz}
+Das Schaltbild eines Generators mit variierender Amplitude ist in \autoref{fig:generatorMitVariierenderAmplitude}
 dargestellt.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width =0.8\textwidth]{figures/generator_mit_variierender_frequenz.png}
     \caption{Schaltbild eines Generators mit variierender Frequenz \cite{Versuchsanleitung}.}
-    \label{fig:generatorMitVariierenderFrequenz}
+    \label{fig:generatorMitVariierenderAmplitude}
 \end{figure}
 
 Es werden dafür zwei Integratoren und ein invertierender Verstärker in Reihe geschaltet. Dies führt 
@@ -229,11 +229,12 @@ Die Lösung dieser DGL, unter der Annahme $\eta \ll 100$, ist gegeben durch
 
 \begin{equation}
     U_\text{o}(t) = A \, \exp \l(-\frac{t}{\tau}\r) \, \sin \l(2 \pi \frac{t}{T}\r)
+    \label{eq:GeneratorMitVariierenderAmplitudeLoesung}
 \end{equation}
 
 mit der Schwingungsdauer $T$ und der Zeitkonstante $\tau$, welche gegenen sind durch
 
 \begin{equation}
     T = 2 \pi RC \quad \text{und} \quad \tau = \frac{20 RC}{\eta}.
-    \label{eq:GeneratorMitVariierenderFrequenz}
+    \label{eq:generatorMitVariierenderAmplitude}
 \end{equation}

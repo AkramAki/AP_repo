@@ -2,9 +2,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import curve_fit
 from measurement import readData, Measurement
+from scipy.signal import find_peaks
+import pandas as pd
+import uncertainties as unc
+from uncertainties import unumpy as unp
 
-# example usage of measurement.py 
-#m = readData(
+# example usage of measurement.py
+# m = readData(
 #    filepath="data/inv_amp_1",
 #    unit_freq="kHz",           #options are hz, khz, mhz
 #    unit_volt="mV",            #options are mV, V
@@ -12,10 +16,11 @@ from measurement import readData, Measurement
 #    Vin=5,   #in V             #when chosing inv_op_amp set R1 and R2    for int_diff set R and C like below
 #    R1=1000, #in Ohm           #R = 1000
 #    R2=10    #in Ohm           #C = 5e-6
-#)
+# )
 #
-#print(m)       # returns  "Measurement with 40 points, Vin=5V, Experiment=inv_op_amp"
-#Measurement class contains  frequencies in hz, voltages in V, Vin in V, experiment as a string 
+# print(m)       # returns  "Measurement with 40 points, Vin=5V, Experiment=inv_op_amp"
+# Measurement class contains  frequencies in hz, voltages in V, Vin in V, experiment as a string
+
 
 def makePlot1(measurement):
     frequencies = measurement.frequencies
@@ -23,7 +28,7 @@ def makePlot1(measurement):
     Vin = measurement.Vin
     R1 = measurement.R1
     R2 = measurement.R2
-    
+
     # Compute Gain (linear and dB)
     gain = np.abs(voltages_out / Vin)
     gain = np.clip(gain, 1e-12, None)  # prevent log10(0)
@@ -34,16 +39,16 @@ def makePlot1(measurement):
 
     # Gain plot (log-log)
     plt.subplot(1, 1, 1)
-    plt.semilogx(frequencies, gain_db, 'o-', label='Gemessene Verstärkung (dB)')
-    plt.grid(which='both', linestyle='--')
-    plt.ylabel('Verstärkung (dB)')
-    plt.title('Bode-Diagramm - ivertierender Verstärker')
+    plt.semilogx(frequencies, gain_db, "o-", label="Gemessene Verstärkung (dB)")
+    plt.grid(which="both", linestyle="--")
+    plt.ylabel("Verstärkung (dB)")
+    plt.title("Bode-Diagramm - ivertierender Verstärker")
 
     # --- Fit a low-pass function to get cutoff ---
-    # A simple first-order low-pass gain model (in dB): 
+    # A simple first-order low-pass gain model (in dB):
     # See https://alan.ece.gatech.edu/ECE3040/Lectures/Lecture29-OP%20Amp%20Frequency%20Response.pdf  page 12
     def lowpass_gain(f, A0, fc):
-        return 20 * np.log10(np.abs(A0 / np.sqrt(1 + (f / fc)**2)))
+        return 20 * np.log10(np.abs(A0 / np.sqrt(1 + (f / fc) ** 2)))
 
     popt, _ = curve_fit(lowpass_gain, frequencies, gain_db, p0=[100, 10000])
     A0_fit, fc_fit = popt
@@ -51,10 +56,12 @@ def makePlot1(measurement):
 
     # Plot fitted curve
     f_fit = np.logspace(np.log10(min(frequencies)), np.log10(max(frequencies)), 500)
-    plt.semilogx(f_fit, lowpass_gain(f_fit, *popt), 'r--', label=f'Fit: A0={A0_fit:.1f}, fc={fc_fit:.1f} Hz')
+    plt.semilogx(
+        f_fit, lowpass_gain(f_fit, *popt), "r--", label=f"Fit: A0={A0_fit:.1f}, fc={fc_fit:.1f} Hz"
+    )
     plt.legend()
 
-    plt.xlabel('Frequenz (Hz)')
+    plt.xlabel("Frequenz (Hz)")
     plt.tight_layout()
 
     # Print fit results
@@ -64,10 +71,10 @@ def makePlot1(measurement):
     print(f"Erwartete Verstärkung -R2/R1: {R2/R1}")
     print()
 
-
     return plt, A0_fit, fc_fit, bw_fit
 
-def makePlot2(measurement, mode='integrator'):
+
+def makePlot2(measurement, mode="integrator"):
     frequencies = measurement.frequencies
     voltages_out = measurement.voltages
     Vin = measurement.Vin
@@ -81,109 +88,167 @@ def makePlot2(measurement, mode='integrator'):
 
     plt.figure(figsize=(10, 6))
     plt.subplot(1, 1, 1)
-    plt.semilogx(frequencies, gain_db, 'o', label='Gemessene Verstärkung (dB)')
-    plt.grid(which='both', linestyle='--')
-    plt.xlabel('Frequenz (Hz)')
-    plt.ylabel('Verstärkung (dB)')
-
+    plt.semilogx(frequencies, gain_db, "o", label="Gemessene Verstärkung (dB)")
+    plt.grid(which="both", linestyle="--")
+    plt.xlabel("Frequenz (Hz)")
+    plt.ylabel("Verstärkung (dB)")
 
     f_fit = np.logspace(np.log10(min(frequencies)), np.log10(max(frequencies)), 500)
 
-    if mode == 'integrator':
+    if mode == "integrator":
+
         def model(f, A0):
             return 20 * np.log10(np.abs(A0 / f))
-        #Divide Vin by two to get the Amplitude (Oscilicope behaves this way)
+
+        # Divide Vin by two to get the Amplitude (Oscilicope behaves this way)
         A0_theoretical = 1 / (2 * np.pi * R * C)
-        title = 'Bode-Diagramm - ivertierender Verstärker'
-    elif mode == 'differentiator':
+        title = "Bode-Diagramm - ivertierender Verstärker"
+    elif mode == "differentiator":
+
         def model(f, A0):
             return 20 * np.log10(np.abs(A0 * f))
 
         A0_theoretical = 2 * np.pi * R * C
-        title = 'Bode-Diagramm - ivertierender Differenzierer'
+        title = "Bode-Diagramm - ivertierender Differenzierer"
     else:
         raise ValueError("mode must be either 'integrator' or 'differentiator'")
 
     popt, _ = curve_fit(model, frequencies, gain_db, p0=[A0_theoretical])
     A0_fit = popt[0]
 
-    plt.semilogx(f_fit, model(f_fit, A0_fit), 'r--', label=f'Fit: A0 = {A0_fit:.2e}')
-    plt.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:', label=f'Theorie: A0 = {A0_theoretical:.2e}')
+    plt.semilogx(f_fit, model(f_fit, A0_fit), "r--", label=f"Fit: A0 = {A0_fit:.2e}")
+    plt.semilogx(
+        f_fit, model(f_fit, A0_theoretical), "g:", label=f"Theorie: A0 = {A0_theoretical:.2e}"
+    )
     plt.title(title)
     plt.legend()
     plt.tight_layout()
     return plt, A0_fit
 
 
-#Inverting Amp 1
+# Inverting Amp 1
 inv_1 = readData(
     filepath="data/inv_amp_1",
-    unit_freq="kHz",          
-    unit_volt="V",            
-    experiment="inv_op_amp",  
-    Vin=0.3,                  
-    R1=1e3,                  
-    R2=100e3                   
+    unit_freq="kHz",
+    unit_volt="V",
+    experiment="inv_op_amp",
+    Vin=0.3,
+    R1=1e3,
+    R2=100e3,
 )
 
 plt, A0_fit, fc_fit, bw_fit = makePlot1(inv_1)
 plt.savefig("build/inv_1.pdf")
 
 
-#Inverting Amp 2
+# Inverting Amp 2
 inv_2 = readData(
     filepath="data/inv_amp_2",
-    unit_freq="kHz",          
-    unit_volt="V",            
-    experiment="inv_op_amp",  
-    Vin=0.1,                  
-    R1=1e3,                  
-    R2=150e3                    
+    unit_freq="kHz",
+    unit_volt="V",
+    experiment="inv_op_amp",
+    Vin=0.1,
+    R1=1e3,
+    R2=150e3,
 )
 plt, A0_fit, fc_fit, bw_fit = makePlot1(inv_2)
 plt.savefig("build/inv_2.pdf")
 
-#Inverting Amp 3
+# Inverting Amp 3
 inv_3 = readData(
     filepath="data/inv_amp_3",
-    unit_freq="kHz",          
-    unit_volt="mV",            
-    experiment="inv_op_amp",  
-    Vin=0.1,                  
-    R1=1e3,                  
-    R2=10e3                
+    unit_freq="kHz",
+    unit_volt="mV",
+    experiment="inv_op_amp",
+    Vin=0.1,
+    R1=1e3,
+    R2=10e3,
 )
 plt, A0_fit, fc_fit, bw_fit = makePlot1(inv_3)
 plt.savefig("build/inv_3.pdf")
 
-#Integrator
+# Integrator
 R, C = 10e3, 100e-9
 integrator = readData(
     filepath="data/integrator",
-    unit_freq="Hz",          
-    unit_volt="V",            
-    experiment="int_diff",  
-    Vin=1,                  
-    R=R,                  
-    C=C                
+    unit_freq="Hz",
+    unit_volt="V",
+    experiment="int_diff",
+    Vin=1,
+    R=R,
+    C=C,
 )
 tau = R * C
 print(f"RC Time Constant τ = {tau:.2e} s")
 plt, A0_fit = makePlot2(integrator, "integrator")
 plt.savefig("build/integrator.pdf")
 
-#Differentiator
+# Differentiator
 R, C = 100e3, 22e-9
 differentiator = readData(
     filepath="data/differentiator",
-    unit_freq="kHz",          
-    unit_volt="V",            
-    experiment="int_diff",  
-    Vin=90e-3,                  
-    R=R,                  
-    C=C                
+    unit_freq="kHz",
+    unit_volt="V",
+    experiment="int_diff",
+    Vin=90e-3,
+    R=R,
+    C=C,
 )
 tau = R * C
 print(f"RC Time Constant τ = {tau:.2e} s")
 plt, A0_fit = makePlot2(differentiator, "differentiator")
 plt.savefig("build/differentiator.pdf")
+
+# Generator with variing amplitude
+R, C = 10e3, 100e-9
+generator = pd.read_csv("data/scope_10.csv")
+
+t = generator["x-axis"]  # Time in seconds
+U = generator["2"]  # Voltage in Volts
+
+mask = (t < 0.025) * (t > 0)  # Select the first 25ms
+
+t = t[mask]  # Select the first 25ms
+U = U[mask]  # Select the first 25ms
+
+U = U - np.mean(U)  # Remove DC offset
+U_abs = np.abs(U)  # Take absolute value
+
+peaks, _ = find_peaks(U_abs, height=0, distance=10)  # Find peaks above 0V
+
+U_ln = np.log(U_abs.iloc[peaks])  # Take the logarithm of the peaks
+
+
+# Fit the peaks with a linear function
+def generator_model(t, a, b):
+    return a * t + b  # Exponential decay
+
+
+popt, pcov = curve_fit(generator_model, t.iloc[peaks], U_ln)
+a, b = unc.correlated_values(popt, pcov)
+print(f"Fitted parameters for generator: a = {a:.2f}, b = {b:.2f}")
+print(f"Tau = {1/a} s")  # Time constant
+print(f"Tau_theo = {20 * R * C}")
+print(f"T_theo = {2 * np.pi * R * C} s")  # Time constant
+
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(t.iloc[peaks] * 1e3, U_ln, "o", label="Generator Ausgangsamplitude")
+ax.plot(t.iloc[peaks] * 1e3, generator_model(t.iloc[peaks], *popt), label="Fit")
+ax.set(
+    xlabel=r"$t \mathbin{/} \unit{\milli\second}$",
+    ylabel=r"$\ln\left(\frac{A}{\unit{\volt}}\right)$",
+)
+ax.grid(which="both", linestyle="--")
+ax.legend()
+fig.savefig("build/generator_tau.pdf")
+
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(t * 1e3, U * 1e3, label="Generator Ausgangsamplitude")
+fig.savefig("build/generator.pdf")
+
+# write the peaks in a txt file
+
+data = np.array([t.iloc[peaks] * 1e3, U_abs.iloc[peaks] * 1e3, U_ln])
+np.savetxt("build/peaks.txt", np.column_stack(data), fmt="%.2f")
