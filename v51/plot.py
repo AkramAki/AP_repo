@@ -30,15 +30,12 @@ def makePlot1(measurement):
     gain_db = 20 * np.log10(gain)
 
     # Bode Plot
-    plt.figure(figsize=(10, 6))
-
-    # Gain plot (log-log)
-    plt.subplot(1, 1, 1)
-    plt.semilogx(frequencies, gain_db, 'o-', label='Gemessene Verstärkung (dB)')
-    plt.grid(which='both', linestyle='--')
-    plt.ylabel('Verstärkung (dB)')
-    plt.title('Bode-Diagramm - ivertierender Verstärker')
-
+    fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
+    ax.grid(which='both', linestyle='--')
+    ax.set_ylabel(r"Verstärkung $\mathbin{/} \unit{\dB}$")
+    ax.set_xlabel(r"Frequenz $\mathbin{/} \unit{\hertz}$")
+    ax.set_title('Bode-Diagramm - invertierender Verstärker')
+    
     # --- Fit a low-pass function to get cutoff ---
     # A simple first-order low-pass gain model (in dB): 
     # See https://alan.ece.gatech.edu/ECE3040/Lectures/Lecture29-OP%20Amp%20Frequency%20Response.pdf  page 12
@@ -51,11 +48,11 @@ def makePlot1(measurement):
 
     # Plot fitted curve
     f_fit = np.logspace(np.log10(min(frequencies)), np.log10(max(frequencies)), 500)
-    plt.semilogx(f_fit, lowpass_gain(f_fit, *popt), 'r--', label=f'Fit: A0={A0_fit:.1f}, fc={fc_fit:.1f} Hz')
-    plt.legend()
 
-    plt.xlabel('Frequenz (Hz)')
-    plt.tight_layout()
+    # Plot fitted curve and data
+    ax.semilogx(frequencies, gain_db, 'o-', label=r"Gemessene Verstärkung $\mathbin{/} \unit{\dB}$")
+    ax.semilogx(f_fit, lowpass_gain(f_fit, *popt), 'r--', label=f'Fit: A0={A0_fit:.1f}, fc={fc_fit:.1f} Hz')
+    ax.legend()
 
     # Print fit results
     print(f"Angepasste Verstärkung (A0): {A0_fit:.2f}")
@@ -64,8 +61,7 @@ def makePlot1(measurement):
     print(f"Erwartete Verstärkung -R2/R1: {R2/R1}")
     print()
 
-
-    return plt, A0_fit, fc_fit, bw_fit
+    return fig, ax, A0_fit, fc_fit, bw_fit
 
 def makePlot2(measurement, mode='integrator'):
     frequencies = measurement.frequencies
@@ -78,13 +74,6 @@ def makePlot2(measurement, mode='integrator'):
     gain = np.abs(voltages_out / Vin)
     gain = np.clip(gain, 1e-12, None)  # prevent log10(0)
     gain_db = 20 * np.log10(gain)
-
-    plt.figure(figsize=(10, 6))
-    plt.subplot(1, 1, 1)
-    plt.semilogx(frequencies, gain_db, 'o', label='Gemessene Verstärkung (dB)')
-    plt.grid(which='both', linestyle='--')
-    plt.xlabel('Frequenz (Hz)')
-    plt.ylabel('Verstärkung (dB)')
 
 
     f_fit = np.logspace(np.log10(min(frequencies)), np.log10(max(frequencies)), 500)
@@ -107,12 +96,17 @@ def makePlot2(measurement, mode='integrator'):
     popt, _ = curve_fit(model, frequencies, gain_db, p0=[A0_theoretical])
     A0_fit = popt[0]
 
-    plt.semilogx(f_fit, model(f_fit, A0_fit), 'r--', label=f'Fit: A0 = {A0_fit:.2e}')
-    plt.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:', label=f'Theorie: A0 = {A0_theoretical:.2e}')
-    plt.title(title)
-    plt.legend()
-    plt.tight_layout()
-    return plt, A0_fit
+
+    fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
+    ax.grid(which='both', linestyle='--')
+    ax.set_ylabel(r"Verstärkung $\mathbin{/} \unit{\dB}$")
+    ax.set_xlabel(r"Frequenz $\mathbin{/} \unit{\hertz}$")
+    ax.set_title(title)
+    ax.semilogx(f_fit, model(f_fit, A0_fit), 'r--', label=f'Fit: A0 = {A0_fit:.2e}')
+    ax.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:', label=f'Theorie: A0 = {A0_theoretical:.2e}')
+    ax.semilogx(frequencies, gain_db, 'o', label=r"Gemessene Verstärkung $\mathbin{/} \unit{\dB}$")
+    ax.legend()
+    return fig, ax, A0_fit
 
 
 #Inverting Amp 1
@@ -126,8 +120,8 @@ inv_1 = readData(
     R2=100e3                   
 )
 
-plt, A0_fit, fc_fit, bw_fit = makePlot1(inv_1)
-plt.savefig("build/inv_1.pdf")
+fig, ax, A0_fit, fc_fit, bw_fit = makePlot1(inv_1)
+fig.savefig("build/inv_1.pdf")
 
 
 #Inverting Amp 2
@@ -140,8 +134,8 @@ inv_2 = readData(
     R1=1e3,                  
     R2=150e3                    
 )
-plt, A0_fit, fc_fit, bw_fit = makePlot1(inv_2)
-plt.savefig("build/inv_2.pdf")
+fig, ax, A0_fit, fc_fit, bw_fit = makePlot1(inv_2)
+fig.savefig("build/inv_2.pdf")
 
 #Inverting Amp 3
 inv_3 = readData(
@@ -153,8 +147,8 @@ inv_3 = readData(
     R1=1e3,                  
     R2=10e3                
 )
-plt, A0_fit, fc_fit, bw_fit = makePlot1(inv_3)
-plt.savefig("build/inv_3.pdf")
+fig, ax, A0_fit, fc_fit, bw_fit = makePlot1(inv_3)
+fig.savefig("build/inv_3.pdf")
 
 #Integrator
 R, C = 10e3, 100e-9
@@ -169,8 +163,8 @@ integrator = readData(
 )
 tau = R * C
 print(f"RC Time Constant τ = {tau:.2e} s")
-plt, A0_fit = makePlot2(integrator, "integrator")
-plt.savefig("build/integrator.pdf")
+fig, ax, A0_fit = makePlot2(integrator, "integrator")
+fig.savefig("build/integrator.pdf")
 
 #Differentiator
 R, C = 100e3, 22e-9
@@ -185,5 +179,5 @@ differentiator = readData(
 )
 tau = R * C
 print(f"RC Time Constant τ = {tau:.2e} s")
-plt, A0_fit = makePlot2(differentiator, "differentiator")
-plt.savefig("build/differentiator.pdf")
+fig, ax, A0_fit = makePlot2(differentiator, "differentiator")
+fig.savefig("build/differentiator.pdf")
