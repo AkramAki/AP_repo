@@ -35,7 +35,7 @@ def makePlot1(measurement):
     gain_db = 20 * np.log10(gain)
 
     # Bode Plot
-    fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
+    fig, ax = plt.subplots(layout="constrained")
     ax.grid(which='both', linestyle='--')
     ax.set_ylabel(r"Verstärkung $\mathbin{/} \unit{\dB}$")
     ax.set_xlabel(r"Frequenz $\mathbin{/} \unit{\hertz}$")
@@ -59,7 +59,7 @@ def makePlot1(measurement):
     ax.semilogx(frequencies, gain_db, 'o-',
                 label=r"Gemessene Verstärkung $\mathbin{/} \unit{\dB}$")
     ax.semilogx(f_fit, lowpass_gain(f_fit, *popt), 'r--',
-                label=f'Fit: A0={A0_fit:.1f}, fc={fc_fit:.1f} Hz')
+                label=rf"Fit: $A_0={{{A0_fit:.1f}}}$, $f_c={{{fc_fit:.1f}}} \unit{{\hertz}}$")
     ax.legend()
 
     # Print fit results
@@ -94,14 +94,14 @@ def makePlot2(measurement, mode="integrator"):
 
         # Divide Vin by two to get the Amplitude (Oscilicope behaves this way)
         A0_theoretical = 1 / (2 * np.pi * R * C)
-        title = "Bode-Diagramm - ivertierender Verstärker"
+        title = "Bode-Diagramm - Integrator"
     elif mode == "differentiator":
 
         def model(f, A0):
             return 20 * np.log10(np.abs(A0 * f))
 
         A0_theoretical = 2 * np.pi * R * C
-        title = "Bode-Diagramm - ivertierender Differenzierer"
+        title = "Bode-Diagramm - Differenzierer"
     else:
         raise ValueError(
             "mode must be either 'integrator' or 'differentiator'")
@@ -109,15 +109,15 @@ def makePlot2(measurement, mode="integrator"):
     popt, _ = curve_fit(model, frequencies, gain_db, p0=[A0_theoretical])
     A0_fit = popt[0]
 
-    fig, ax = plt.subplots(figsize=(10, 6), layout="constrained")
+    fig, ax = plt.subplots(layout="constrained")
     ax.grid(which='both', linestyle='--')
     ax.set_ylabel(r"Verstärkung $\mathbin{/} \unit{\dB}$")
     ax.set_xlabel(r"Frequenz $\mathbin{/} \unit{\hertz}$")
     ax.set_title(title)
     ax.semilogx(f_fit, model(f_fit, A0_fit), 'r--',
-                label=f'Fit: A0 = {A0_fit:.2e}')
+                label=f"Fit: $A_0 = {{{A0_fit:.2e}}}$")
     ax.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:',
-                label=f'Theorie: A0 = {A0_theoretical:.2e}')
+                label=rf"Theorie: $A_0 = {{{A0_theoretical:.2e}}}$")
     ax.semilogx(frequencies, gain_db, 'o',
                 label=r"Gemessene Verstärkung $\mathbin{/} \unit{\dB}$")
     ax.legend()
@@ -194,8 +194,35 @@ differentiator = readData(
 )
 tau = R * C
 print(f"RC Time Constant τ = {tau:.2e} s")
+print()
 fig, ax, A0_fit = makePlot2(differentiator, "differentiator")
 fig.savefig("build/differentiator.pdf")
+
+# Schmitt Trigger
+R_1 = 10e3
+R_2 = 100e3
+V_in = 2.989
+V_out = 28.1
+T = R_2 / R_1 * V_in
+abweichung = (T - V_out) / T
+print("Der Theoretische Schwellenwert in Volt ist", T)
+print("Der Experimentelle Schwellenwert in Volt ist", V_out)
+print("Abweichung von", abweichung)
+print()
+
+# Generator
+R_1 = 10e3
+R_2 = 100e3
+R_3 = 1e3
+C = 1e-6
+f_theo = R_2 / (4*C*R_1*R_3)
+f_exp = 0
+# amplitude_theo = * R_1 / R_2
+# amplitude_exp =
+print("Die Theoretische Frequenz ist", f_theo)
+print("Die Experimentelle Frequenz ist", f_exp)
+print("Die Abweichung beträgt", (f_theo - f_exp) / f_theo)
+print()
 
 # Generator with variing amplitude
 R, C = 10e3, 100e-9

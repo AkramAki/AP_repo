@@ -2,6 +2,7 @@
 \label{sec:Durchführung}
 
 \subsection{Invertierender Verstärker}
+\label{subsec:InvertierenderVerstaerker}
 Zur Untersuchung des Frequenzverhaltens eines invertierenden Verstärkers wird die Schaltung gemäß \autoref{fig:invertierenderVerstaerker} 
 auf einem Steckbrett realisiert. Als Operationsverstärker wird ein 8pin LM741 Chip verwendet.
 Zunächst werden die Widerstände auf $R_1 = \qty{1}{\kilo\ohm}$ und $R_2 = \qty{100}{\kilo\ohm}$ gesetzt, was einer erwarteten Verstärkung von 
@@ -27,10 +28,12 @@ auf das erwartete Verhalten hin analysiert. Die verwendete Frequenz und Eingangs
 dass ein möglichst klares Bild auf dem Oszilloskop zu erkennen ist. Die genauen Parameter sind jeweils in den Abbildungen ersichtlich.
 
 \subsection{Differenzierer}
+\label{subsec:Differenzierer}
 Das Verhalten einer Differenzierers wird genau Analog zum \autoref{subsec:Integrator} des Integrators analysiert.
 Es werden jedoch die Parameter $R = \qty{100}{\kilo\ohm}, C = \qty{22}{\nano\farad} \text{und} V_\text{in} = \qty{90}{milli\volt}$ verwendet.
 
 \subsection{Schmitt Trigger}
+\label{subsec:SchmittTrigger}
 Die Schaltskizze in \autoref{fig:schmittTrigger} eines Schmitt-Triggers wird mithilfe von zwei 8-Pin-LM741-Chips
 auf dem Steckbrett realisiert. Die verwendeten Parameter lauten $R_1 = \qty{10}{\kilo\ohm}$ und $R_2 = \qty{100}{\kilo\ohm}$.
 Außerdem wird eine sinusförmige Signalspannung mit der Frequenz $\qty{1}{\kilo\hertz}$ verwendet.
@@ -39,6 +42,7 @@ bis das Ausgangssignal gerade auf den High-Pegel umspringt.
 Die zugehörigen Werte für $V_\text{in}$ und $V_\text{out}$ werden notiert.
 
 \subsection{Generator}
+\label{subsec:Generator}
 Ein Generator gemäß \autoref{fig:generator} wird mit den Parametern 
 $R_1 = \qty{10}{\kilo\ohm}$, $R_2 = \qty{100}{\kilo\ohm}$, $R_3 = \qty{1}{\kilo\ohm}$ und $C = \qty{1}{\micro\farad}$ betrieben. 
 Das System sollte beim Einschalten der Spannungsversorgung für die 8-Pin-LM741-Chips anfangen zu oszillieren,
@@ -47,9 +51,10 @@ Das Bild, das auf dem Display des Oszilloskops sichtbar ist und die Spannungen $
 wird als PNG-Datei gespeichert.
 
 \subsection{Generator mit variierenden Amplituden}
+\label{subsec:GeneratorMitVariierendenAmplituden}
 Mit den Widerständen $R = \qty{10}{\kilo\ohm}$, $R_1 = \qty{1}{\kilo\ohm}$, einem Widerstand $10R$, einem Potenziometer mit bis zu $\qty{1}{\kilo\ohm}$, 
 einem Kondensator mit einer Kapazität von $C = \qty{100}{\nano\farad}$ und einem Funktionsgenerator, welcher hier eine rechteckige Spannung produziert, 
-wird der Aufbau aus \autoref{fig:generatorMitVariierenderFrequenz} reproduziert.
+wird der Aufbau aus \autoref{fig:generatorMitVariierenderAmplitude} reproduziert.
 Die Messdaten des Oszilloskops werden als CSV-Datei gespeichert und zusätzlich wird eine PNG-Datei des Oszilloskop Bildes gesichert.
 %Die Messdaten des Oszilloskops werden als CSV-Datei gespeichert und zusätzlich wird jeweils eine PNG-Datei bei maximaler und minimaler 
 %Potenziometereinstellung gesichert.
