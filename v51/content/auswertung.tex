@@ -42,6 +42,7 @@ In der Auswertung werden Abweichung mit der Formel
 berechnet. 
 
 \subsection{Invertierender Verstärker}
+\label{subsec:Auswertung_InvertierenderVerstaerker}
 
 Die Schaltung des invertierenden Verstärkers wurde gemäß \autoref{fig:invertierenderVerstaerker} aufgebaut. 
 Für drei verschiedene Kombinationen von Widerständen $R_1$ und $R_2$ wurde die Verstärkung als Funktion der Frequenz gemessen. 
@@ -50,6 +51,7 @@ Aus den gemessenen Ausgangsspannungen wurde die Verstärkung berechnet und in ei
 Die experimentellen Daten wurden mit einem Fit an die Übertragungsfunktion eines idealen Tiefpasses
 \begin{equation}
     A(f) = 20 \cdot \log_{10} \left( \frac{A_0}{\sqrt{1 + \left( \frac{f}{f_c} \right)^2}} \right)
+    \label{eq:lowPassFilter}
 \end{equation}
 angepasst und in $\unit{dB}$ umgerechnet.
 
@@ -58,11 +60,11 @@ Die Fits sind in \autoref{plt:invertierenderVerstaerker1}, \ref{plt:invertierend
 
 \begin{itemize}
     \item \textbf{Messung 1:} \\
-    Verstärkung $A_0 = 96.76$, $f_c = \qty{5943.15}{\hertz}$, erwartete Verstärkung $\frac{R_2}{R_1} = 100$, Abweichung von $\qty{3.24}{\percent}$
+    Verstärkung $A_0 = 96.76$, $f_c = \qty{5.943}{\kilo\hertz}$, erwartete Verstärkung $\frac{R_2}{R_1} = 100$, Abweichung von $\qty{3.24}{\percent}$
     \item \textbf{Messung 2:} \\
-    Verstärkung $A_0 = 148.28$, $f_c = \qty{6922.78}{\hertz}$, erwartete Verstärkung $\frac{R_2}{R_1} = 150$, Abweichung von $\qty{1.15}{\percent}$
+    Verstärkung $A_0 = 148.28$, $f_c = \qty{6.923}{\kilo\hertz}$, erwartete Verstärkung $\frac{R_2}{R_1} = 150$, Abweichung von $\qty{1.15}{\percent}$
     \item \textbf{Messung 3:} \\
-    Verstärkung $A_0 = 9.68$, $f_c = \qty{100340.84}{\hertz}$, erwartete Verstärkung $\frac{R_2}{R_1} = 10$, Abweichung von $\qty{3.20}{\percent}$.
+    Verstärkung $A_0 = 9.68$, $f_c = \qty{100.341}{\kilo\hertz}$, erwartete Verstärkung $\frac{R_2}{R_1} = 10$, Abweichung von $\qty{3.20}{\percent}$.
 \end{itemize}
 Die Grenzfrequenz ist dabei gegeben als $f_c$. Die Abweichung wurde mit \autoref{eq:Abweichung} berechnet.
 Die zugehörigen Messdaten befinden sich in der \autoref{tab:invertingAmp}.
@@ -323,7 +325,7 @@ verglichen werden, woraus eine Abweichung von $\qty{6.00}{\percent}$ folgt.
 
 \subsection{Generator}
 Der Theoretische Wert der Frequenz, welcher aus \autoref{eq:GeneratorFrequenz} berechnet wird, beträgt $f_\text{theo} = \qty{2.5}{\kilo\hertz}$.
-Der Experimentelle Wert von $f_\text{exp} = \qty{0}{\kilo\hertz}$ weicht um $\qty{0}{\percent}$ vom Theorie Wert ab.
+Der Experimentelle Wert von $f_\text{exp} = \qty{1.67}{\kilo\hertz}$ weicht um $\qty{33.2}{\percent}$ vom Theorie Wert ab.
 
 \subsection{Generator mit variierender Amplitude}
 \label{sec:Generator_Auswertung}

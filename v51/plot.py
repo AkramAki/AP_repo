@@ -93,20 +93,20 @@ def makePlot2(measurement, mode="integrator"):
             return 20 * np.log10(np.abs(A0 / f))
 
         # Divide Vin by two to get the Amplitude (Oscilicope behaves this way)
-        A0_theoretical = 1 / (2 * np.pi * R * C)
+        A0_theo = 1 / (2 * np.pi * R * C)
         title = "Bode-Diagramm - Integrator"
     elif mode == "differentiator":
 
         def model(f, A0):
             return 20 * np.log10(np.abs(A0 * f))
 
-        A0_theoretical = 2 * np.pi * R * C
+        A0_theo = 2 * np.pi * R * C
         title = "Bode-Diagramm - Differenzierer"
     else:
         raise ValueError(
             "mode must be either 'integrator' or 'differentiator'")
 
-    popt, _ = curve_fit(model, frequencies, gain_db, p0=[A0_theoretical])
+    popt, _ = curve_fit(model, frequencies, gain_db, p0=[A0_theo])
     A0_fit = popt[0]
 
     fig, ax = plt.subplots(layout="constrained")
@@ -116,11 +116,12 @@ def makePlot2(measurement, mode="integrator"):
     ax.set_title(title)
     ax.semilogx(f_fit, model(f_fit, A0_fit), 'r--',
                 label=f"Fit: $A_0 = {{{A0_fit:.2e}}}$")
-    ax.semilogx(f_fit, model(f_fit, A0_theoretical), 'g:',
-                label=rf"Theorie: $A_0 = {{{A0_theoretical:.2e}}}$")
+    ax.semilogx(f_fit, model(f_fit, A0_theo), 'g:',
+                label=rf"Theorie: $A_0 = {{{A0_theo:.2e}}}$")
     ax.semilogx(frequencies, gain_db, 'o',
                 label=r"Gemessene Verstärkung $\mathbin{/} \unit{\dB}$")
     ax.legend()
+    print("Abweichung vom Theoretischen Wert:", (A0_theo - A0_fit) / A0_theo)
     return fig, ax, A0_fit
 
 
@@ -194,9 +195,9 @@ differentiator = readData(
 )
 tau = R * C
 print(f"RC Time Constant τ = {tau:.2e} s")
-print()
 fig, ax, A0_fit = makePlot2(differentiator, "differentiator")
 fig.savefig("build/differentiator.pdf")
+print()
 
 # Schmitt Trigger
 R_1 = 10e3
@@ -216,7 +217,7 @@ R_2 = 100e3
 R_3 = 1e3
 C = 1e-6
 f_theo = R_2 / (4*C*R_1*R_3)
-f_exp = 0
+f_exp = 1.67e3
 # amplitude_theo = * R_1 / R_2
 # amplitude_exp =
 print("Die Theoretische Frequenz ist", f_theo)
