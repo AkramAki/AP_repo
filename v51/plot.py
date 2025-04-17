@@ -279,3 +279,21 @@ fig.savefig("build/generator.pdf")
 
 data = np.array([t.iloc[peaks] * 1e3, U_abs.iloc[peaks] * 1e3, U_ln])
 np.savetxt("build/peaks.txt", np.column_stack(data), fmt="%.2f")
+
+# plot csv data
+
+csv_data = pd.read_csv("data/scope_10.csv")
+t = csv_data["x-axis"]  # Time in seconds
+U1 = csv_data["1"]  # Voltage in Volts
+U2 = csv_data["2"]  # Voltage in Volts
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(t, U1, label="U1")
+ax.plot(t, U2, label="U2")
+ax.set(
+    xlabel=r"$t \mathbin{/} \unit{\milli\second}$",
+    ylabel=r"$U \mathbin{/} \unit{\volt}$",
+)
+ax.grid(which="both", linestyle="--")
+ax.legend()
+fig.savefig("build/scope_7.pdf")
