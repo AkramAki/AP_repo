@@ -1,0 +1,49 @@
+\section{Experimental Setup and Procedure}
+\label{sec:procedure}
+In this section, the experimental setup and procedure for measuring the molar heat
+capacity of copper between $80$ and $\qty{300}{\kelvin}$ are described. 
+
+\subsection{Experimental Setup}
+The experimental setup is shown in \autoref{fig:setup}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width = 0.8\textwidth]{figures/setup.png}
+  \caption{Experimental setup for measuring the molar heat capacity \cite{Versuchsanleitung}.}
+  \label{fig:setup}
+\end{figure}
+
+The setup consists of a Dewar flask wich is filled with liquid nitrogen for cooling the sample.
+The sample as well as a surrounding copper jacket are located inside the Dewar flask and
+heated by heating coils. Those coils are connected to a heating voltage, which can be adjusted
+to control the temperature of the sample and the jacket. In order to measure the temperature, 
+PT-100-measurement resistors are used, wich are connected to the sample and the jacket. 
+The resistance of the PT-100 is temperature dependent, which can be used to determine 
+the temperature of the sample and the jacket. The temperature dependent resistance is 
+tabulated in \autoref{tab:PT100}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width = 0.8\textwidth]{figures/T_R.png}
+  \caption{Temperature dependent resistance of the PT-100 \cite{Versuchsanleitung}.}
+  \label{fig:PT100}
+\end{figure}
+
+The resistance $R$ is measured with a digital ohmmeter. The recipient is connected to a 
+helium bottle and a vacuum pump.
+
+\subsection{Experimental Procedure}
+First the probe is placed in the recipient, wich then gets evacuated and filled with helium in order
+to prevent freezing water from forming on the probe. Then liquid nitrogen is poured into the Dewar 
+flask to cool down the sample to about $T = \qty{80}{\kelvin}$. The helium inside the recipient
+ensures that the cooling process only takes about one hour, due to its high thermal conductivity.
+After the sample has cooled down, the recipient is evacuated again to reduce convection.
+The measurement process is started by feeding electrical energy $E$ into the sample through the heating 
+coils. $E$ can be determined by the heating voltage $U$, current $I$ and heating time $t$. The resulting
+temperature increase $\Delta T$ is measured with the PT-100-measurement resistor. It is crucial to ensure that the electrical 
+energy is only transferred to the sample and not to the surrounding copper jacket. 
+This is achieved by assuring that the jacket is at the same temperature as the sample. The jacket is
+also heated by heating coils and connected to its own PT-100-measurement resistor and power supply. 
+The values ($U$, $I$, $t$, $R$) are recorded every time the resistance $R$ reaches a value tabulated
+in \autoref{fig:PT100} until $T = \qty{300}{\kelvin}$ is
+reached.
