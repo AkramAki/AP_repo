@@ -29,7 +29,6 @@ dulong_petit = np.array([3 * const.R for i in range(len(T[1:]))])  # in J/(K mol
 # plot the values
 fig, ax = plt.subplots(layout="constrained")
 ax.plot(T[1:], C_p, "x", label=r"$C_{\text{p}}$")
-ax.plot(T[1:], dulong_petit, "r--", label=r"$C_{\text{DP}}$")
 ax.set(
     xlabel=r"$T \mathbin{/} \unit{\celsius}$",
     ylabel=r"$C_{\text{p}} \mathbin{/} \unit{\joule \per \kelvin \per \mole}$",
@@ -119,9 +118,10 @@ C_v = C_p - 9 * alpha(T_K[1:]) ** 2 * kappa * V_0 * T_K[1:]
 # plot the values
 fig, ax = plt.subplots(layout="constrained")
 ax.plot(T[1:], C_v, "x", label=r"$C_{\text{V}}$")
+ax.plot(T[1:], dulong_petit, "r--", label=r"$C_{\text{DP}}$")
 ax.set(
     xlabel=r"$T \mathbin{/} \unit{\celsius}$",
-    ylabel=r"$C_{\text{p}} \mathbin{/} \unit{\joule \per \kelvin \per \mole}$",
+    ylabel=r"$C_{\text{V}} \mathbin{/} \unit{\joule \per \kelvin \per \mole}$",
 )
 ax.legend()
 fig.savefig("build/c_v.pdf")
