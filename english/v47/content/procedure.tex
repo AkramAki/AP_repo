@@ -1,7 +1,7 @@
 \section{Experimental Setup and Procedure}
 \label{sec:procedure}
 In this section, the experimental setup and procedure for measuring the molar heat
-capacity of copper between $80$ and $\qty{300}{\kelvin}$ are described. 
+capacity of copper between $-190$ and $\qty{10}{\celsius}$ are described. 
 
 \subsection{Experimental Setup}
 The experimental setup is shown in \autoref{fig:setup}.
@@ -20,7 +20,7 @@ to control the temperature of the sample and the jacket. In order to measure the
 PT-100-measurement resistors are used, wich are connected to the sample and the jacket. 
 The resistance of the PT-100 is temperature dependent, which can be used to determine 
 the temperature of the sample and the jacket. The temperature dependent resistance is 
-tabulated in \autoref{tab:PT100}.
+tabulated in \autoref{fig:PT100}.
 
 \begin{figure}[H]
   \centering
@@ -29,13 +29,21 @@ tabulated in \autoref{tab:PT100}.
   \label{fig:PT100}
 \end{figure}
 
+The relation is given by 
+
+\begin{equation}
+  T = 0.00134 R^2 + 2.296 R - 243.02.
+  \label{eq:PT100}
+\end{equation}
+
+The temperature is given in $\unit{\celsius}$ and the resistance in $\unit{\ohm}$.
 The resistance $R$ is measured with a digital ohmmeter. The recipient is connected to a 
 helium bottle and a vacuum pump.
 
 \subsection{Experimental Procedure}
 First the probe is placed in the recipient, wich then gets evacuated and filled with helium in order
 to prevent freezing water from forming on the probe. Then liquid nitrogen is poured into the Dewar 
-flask to cool down the sample to about $T = \qty{80}{\kelvin}$. The helium inside the recipient
+flask to cool down the sample to about $T = \qty{-190}{\celsius}$. The helium inside the recipient
 ensures that the cooling process only takes about one hour, due to its high thermal conductivity.
 After the sample has cooled down, the recipient is evacuated again to reduce convection.
 The measurement process is started by feeding electrical energy $E$ into the sample through the heating 
@@ -45,5 +53,5 @@ energy is only transferred to the sample and not to the surrounding copper jacke
 This is achieved by assuring that the jacket is at the same temperature as the sample. The jacket is
 also heated by heating coils and connected to its own PT-100-measurement resistor and power supply. 
 The values ($U$, $I$, $t$, $R$) are recorded every time the resistance $R$ reaches a value tabulated
-in \autoref{fig:PT100} until $T = \qty{300}{\kelvin}$ is
+in \autoref{fig:PT100} until $T = \qty{10}{\celsius}$ is
 reached.
