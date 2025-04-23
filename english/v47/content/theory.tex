@@ -1,2 +1,124 @@
 \section{Theory}
-\label{sec:theory}
+\label{sec:Theory}
+
+\subsection{Definition of Heat Capacity}
+\label{subsec:Theory: Definition of Heat Capacity}
+
+In solid-state physics, there are different definitions of heat capacity, with the simplest being
+\begin{equation*}
+    C \equiv \frac{\Delta Q}{\Delta T}
+\end{equation*}
+which depends on the volume or the amount of substance.
+Formally, the heat capacity is the amount of heat required to raise the temperature of a substance by 
+$\qty{1}{\kelvin}$.
+Thermodynamics provides, via the first law, the relation
+\begin{equation*}
+    \text{d}Q = \text{d}U + p\,\text{d}V,
+\end{equation*}
+from which, by holding either volume or pressure constant, the heat capacities
+\begin{equation*}
+    C_V \equiv {\left[{\frac{\partial Q}{\partial T}}\right]}_V = {\left[\frac{\partial U}{\partial T}\right]}_V 
+    \quad \quad
+    C_P \equiv {\left[\frac{\partial Q}{\partial T}\right]}_P
+\end{equation*}
+follow.
+The general relation
+\begin{equation}
+    C_P - C_V = 9 \alpha^2 \kappa V_0 T,
+    \label{eq:Zusammenhang Cv und Cp}
+\end{equation}
+holds, with $\kappa$ being the bulk modulus, $\alpha$ the linear expansion coefficient, and $V_0$ the molar volume.
+
+\subsection{Dulong-Petit}
+\label{subsec:Theory: Dulong-Petit}
+
+\begin{wrapfigure}[15]{r}{0.6\textwidth}
+    \begin{center}
+        \hspace{10mm}
+        \raisebox{10mm}[5.5cm]{
+            \includegraphics[width =0.65\textwidth]{figures/CpVon_GE_SI_Diamant.png}
+            }
+        \setcapindent{0pt}
+        \begin{minipage}{0.5\textwidth}
+            \vspace{-15mm}
+            \captionof{figure}{
+            Temperature versus heat capacity at constant pressure for different materials. The dashed line represents the heat capacity according to Dulong-Petit for a fixed volume \cite{festkoerperphysik}.
+            }
+            \label{fig:CpVon_GE_SI_Diamant}
+        \end{minipage}
+    \end{center}
+\end{wrapfigure}
+
+The Dulong-Petit law
+\begin{equation*}
+    C_V = 3 r^\prime N k_\text{B}
+\end{equation*}
+can be derived classically using a thermodynamic average of the energy.
+Here, $r^\prime$ is the number of atoms per unit cell, $N$ the number of unit cells, and $k_\text{B}$ the Boltzmann constant.
+However, a purely classical description provides a good model only at high temperatures. As seen in \autoref{fig:CpVon_GE_SI_Diamant}, the typical $T^3$ behavior at low temperatures cannot be explained.
+
+\newpage
+
+\subsection{Heat Capacity Quantum Mechanically}
+\label{subsec:Theory: Heat Capacity Quantum Mechanically}
+
+At low temperatures, classical physics predicts no change in behavior, since energies are continuous.  
+A quantum mechanical harmonic oscillator, on the other hand, can only occupy the discrete energy levels
+\begin{equation*}
+    E_n = \left( n + \frac{1}{2} \right) \hbar \omega.
+\end{equation*}
+This means that at low temperatures, the thermal excitation $k_\text{B} T$ is not sufficient to populate the lowest excited level, as shown in \autoref{fig:Veranschaulichung}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width =0.8\textwidth]{figures/Veranschaulichung_hw_zu_kbT.png}
+    \caption{Two images showing the cases $\hbar \omega \gg k_\text{B}T$ and $\hbar \omega \ll k_\text{B}T$ to illustrate the insufficient thermal excitation at low temperatures \cite{festkoerperphysik}.}
+    \label{fig:Veranschaulichung}
+\end{figure}
+
+Since a harmonic approximation is reasonable for small lattice vibrations, heat capacity vanishes for $T \rightarrow 0$.
+Using the discrete average
+\begin{equation*}
+    \left\langle U \right\rangle = U^{\text{eq}} + 3N \frac{\sum\limits_{n} E_n e^{-\beta E_n}}{\sum\limits_{n} e^{-\beta E_n}}
+\end{equation*}
+of the internal energy and extending to three dimensions, the average occupation number
+\begin{equation*}
+    \left\langle n_{\mathbf{q} r} \right\rangle = \frac{1}{\exp \left(\frac{\hbar \omega_{\mathbf{q} r}}{k_\text{B}T}\right) - 1}
+\end{equation*}
+and the average internal energy
+\begin{equation*}
+    \left\langle U \right\rangle = U^{\text{eq}} 
+    + \underbrace{\sum_{\mathbf{q}, r} \frac{1}{2} \hbar \omega_{\mathbf{q} r}}_{\text{zero-point oscillations}} 
+    + \underbrace{\sum_{\mathbf{q}, r} \frac{\hbar \omega_{\mathbf{q} r}}{\exp\left( \frac{\hbar \omega_{\mathbf{q} r}}{k_\text{B} T} \right) - 1}}_{\text{thermal excitations}} 
+\end{equation*}
+can be determined.
+
+From this, the specific heat capacity follows as
+\begin{equation*}
+    C_V = \frac{\partial \left\langle U \right\rangle}{\partial T} = \sum_{\mathbf{q}, r} \frac{\partial}{\partial T}
+    \frac{\hbar \omega_{\mathbf{q} r}}{\exp\left( \frac{\hbar \omega_{\mathbf{q} r}}{k_\text{B} T} \right) - 1},
+\end{equation*}
+which in a high-temperature approximation, still yields the Dulong-Petit law.
+
+\subsection{The Debye Model}
+\label{subsec:Theory: The Debye Model}
+
+The Debye model, as well as the Einstein model, are the simplest yet still somewhat useful approximations proposed in the past.
+The Debye model assumes a linear dispersion $\omega_i = v_i q$ for every dimension per phonon branch. This is a good approximation for low temperatures
+and leads to
+\begin{equation*}
+    \omega_{\text{D}, i} = v_i {\left(6\pi^2\frac{N}{V}\right)}^{\sfrac{1}{3}}
+\end{equation*}
+which is called the Debye frequency.
+
+Using the Debye temperature 
+\begin{equation*}
+    \Theta_\text{D} = \frac{\hbar v_s q_\text{D}}{k_B} {\left(6\pi^2\frac{N}{V}\right)}^{\sfrac{1}{3}}
+\end{equation*}
+and substituting $x \equiv \sfrac{\hbar v_s q}{k_B T}$, the heat capacity becomes
+\begin{equation*}
+    C_V^\text{D} = 9 N k_B {\left(\frac{T}{\Theta_\text{D}}\right)}^3
+    \int\limits_0^{\sfrac{\Theta_\text{D}}{T}} \frac{x^4 \text{e}^x \text{d}x}{{\left(\text{e}^x - 1\right)}^2}
+\end{equation*}
+which exhibits the expected $T^3$ dependence at low temperatures.
+\newpage
