@@ -1,4 +1,208 @@
 \section{Theory}
 \label{sec:theory}
-This section provides theoretical background on the subject of
-diode lasers.
+This section provides theoretical background on the working principle 
+of a diode laser.
+
+\subsection{pn Junction}
+\label{sec:pn-junction}
+First we will discuss the pn junction, which is the basic building block of a diode laser.
+A pn junction is a semiconductor device formed by joining p-type and n-type
+semiconductors. The p-type semiconductor has an excess of holes (positive charge carriers),
+while the n-type semiconductor has an excess of electrons (negative charge carriers). 
+When these two types of semiconductors are brought together, they form a junction where
+electrons from the n-type region diffuse into the p-type region and recombine with holes.
+This process creates a space charge region at the junction, where there are no free charge carriers.
+The depletion region acts as a barrier to further diffusion of charge carriers, creating
+an electric field which creates a drift current that opposes the diffusion current.
+\autoref{fig:pn-junction} shows a schematic of a pn junction. \\
+
+\begin{wrapfigure}[19]{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=0.48\textwidth]{figures/pn-junction.png}
+    \caption{Schematic of a pn junction \cite{pn-junction}.}
+    \label{fig:pn-junction}
+\end{wrapfigure}
+
+There are two cases when a voltage is applied to the pn junction which make the pn junction
+to behave like a diode. The two cases are:
+
+\begin{itemize}
+   \item \textbf{Forward Bias:} When a positive voltage is applied to the p-type side and a
+        negative voltage to the n-type side, the electric field at the junction is reduced.
+        This allows charge carriers to flow across the junction, resulting in a current.
+        The diode is said to be in forward bias. In this case, the diode behaves like a
+        conductor. The current increases exponentially with the applied voltage.
+
+    \item \textbf{Reverse Bias:} When a negative voltage is applied to the p-type side and a
+        positive voltage to the n-type side, the electric field at the junction is increased.
+        This prevents charge carriers from flowing across the junction, resulting in a very
+        small reverse current. The diode is said to be in reverse bias.
+        In this case, the diode behaves like an insulator.
+\end{itemize}
+
+\subsection{Working Principle of a Diode Laser}
+\label{sec:working-principle}
+A diode laser is a semiconductor laser that uses a pn junction as the active medium.
+The working principle can be understood in multiple steps:
+
+\begin{itemize}
+    \item \textbf{Injection of Charge Carriers:} When a forward bias voltage is applied to the
+        pn junction, electrons from the n-type region and holes from the p-type region are
+        injected into the active region of the diode. This process is called injection.
+
+    \item \textbf{Recombination:} In the active region, electrons and holes spontaneously
+        recombine, releasing energy in the form of photons. This process is called
+        spontaneous emission. The emitted photon has a wavelength $\lambda_0$ corresponding to the
+        energy difference between the conduction band and the valence band of the semiconductor, the
+        so called band gap $E_{\text{gap}}$. 
+        \begin{equation}
+            E_{\text{gap}} = E_{\gamma} = \tfrac{h}{c \lambda_0}
+        \end{equation}
+
+    \item \textbf{Stimulated Emission:} Some of the emitted photons can stimulate other excited
+        electrons to recombine, resulting in more photons being emitted. This process is called
+        stimulated emission.
+
+    \item \textbf{Optical Feedback:} The diode laser has a resonant cavity formed by two mirrors
+        at each end. The emitted photons bounce back and forth between the mirrors, stimulating
+        more emissions and amplifying the light.
+
+    \item \textbf{Laser Action:} When population inversion is achieved, the gain from stimulated
+        emission exceeds the losses from absorption and scattering which produces a coherent and
+        monochromatic beam of light. This beam exits the laser through one of the mirrors, which is
+        partially transparent. 
+\end{itemize}
+
+Population inversion is achieved when the number of electrons in the excited state exceeds the number
+of electrons in the ground state. This can only be achieved when the system has 3 or more energy levels, 
+which is the case for a doped semiconductor. For only two energy levels, the rates for emission 
+and absorption are equal and no population inversion can be achieved.
+
+\newpage
+
+\subsection{Construction and characteristics of the Diode Laser}
+\label{sec:construction}
+The semiconductor chip installed in the the diode laser is shown in \autoref{fig:diode-laser-chip}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/chip.png}
+    \caption{Side view of the diode laser chip \cite{Versuchsanleitung}.}
+    \label{fig:diode-laser-chip}
+\end{figure}
+
+It consists of a p and n-doped layer of GaAs (Cladding Layer) and a corresponding np junction
+(Active Layer). The active layer is the region where the laser action takes place. The chip is
+mounted between two mirrors, which form the resonant cavity. One of the mirrors is highly reflective
+and the other is partially reflective. The partially reflective mirror allows some of the light
+to escape, producing the laser beam shown in \autoref{fig:diode-laser-beam}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/laser-beam.png}
+    \caption{Schematic of the laser beam emitted from the laser chip \cite{Versuchsanleitung}.}
+    \label{fig:diode-laser-beam}
+\end{figure}
+
+The laser beam is collimated by a lens, which creates a parallel beam of light.
+This beam is aligned towards a diffraction grating. The angle between the laser beam and
+the normal to the grating is chosen, so that the beam diffracts back into the laser,
+creating an external cavity. This amplifies the light in the laser cavity that matches
+the diffraction condition. The portion of the beam that is not diffracted back into the
+laser cavity is emitted out of the laser. This setup is called a Littrow configuration.
+It allows to fine tune the wavelength of the laser by changing the angle of the grating.
+The schematic of the Littrow configuration is shown in \autoref{fig:littrow-configuration}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/littrow.png}
+    \caption{Schematic of the Littrow configuration \cite{Versuchsanleitung}.}
+    \label{fig:littrow-configuration}
+\end{figure}
+
+\autoref{fig:net_gain} shows the optical net gain
+for different wavelengths in different components of the laser.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/net_gain.png}
+    \caption{Net optical gain for different wavelengths of a laser in its different components. 
+            The curves are displaced relative to one another for clarity  \cite{Versuchsanleitung}.}
+    \label{fig:net_gain}
+\end{figure}
+
+The internal and external cavity produce a periodic structure in the gain curve. This results from
+the fact that standing waves are amplified in the laser cavity with length $L$ so light which fulfills the 
+condition
+
+\begin{equation}
+    \frac{\lambda}{2} N = L , \quad  N \in \mathbb{N}
+\end{equation}
+
+is amplified most. Due to the different lengths of the internal and external cavity, the gain curves
+do have different periods. The grain feedback is a single peak around $\lambda_0$ which fulfills the 
+diffraction condition
+
+\begin{equation}
+    N \lambda_0 = 2 d \sin(\theta) , \quad  N \in \mathbb{N}
+\end{equation}
+
+where $d$ is the grating constant and $\theta$ is the angle between the laser beam and the normal
+to the grating. The semiconductor itself has a wide maximum around the wavelength $\lambda_0$ corresponding to the
+band gap energy of the semiconductor. It is not a perfect peak at $\lambda_0$ because the band structure
+consists of energy bands covering a range of energies rather than discrete energy states. The position of
+the maximum is determined by the temperature and the current inside the laser chip. The dependencies are
+shown in \autoref{fig:lambda_0}.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/temperature.png}
+        \caption{Dependence of $\lambda_0$ on the temperature.}
+        \label{fig:temperature}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/current.png}
+        \caption{Dependence of $\lambda_0$ on the current.}
+        \label{fig:current}
+    \end{subfigure}
+    \caption{Dependencies of $\lambda_0$ \cite{Versuchsanleitung}.}
+    \label{fig:lambda_0}
+\end{figure}
+
+The temperature changes the band gap and the index of refraction and therefore the wavelength of
+the laser light. The current changes the temperature and also the number of charge carriers in
+the active layer. This also results in a changing wavelength. In both cases, mode hops can be observed.
+This occurs when the change in wavelength is in the order of the period a cavity gain curve. Also the
+mode distance between two peaks in the gain curve is temperature and current dependent which also 
+leads to mode hops.
+ 
+
+\subsection{Absorption Spectrum of Rubidium}
+\label{sec:absorption-spectrum}
+In this experiment, the absorption spectrum of two rubidium isotopes is measured. The energy levels
+of rubidium are shown in \autoref{fig:rubidium-energy-levels}. When the laser light has the same
+energy as the transition between two energy levels, the light is absorbed. This results in a dip
+of the transmission power. The absorption spectrum of rubidium is shown in
+\autoref{fig:absorption-spectrum}. 
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/rubidium-energy-levels.png}
+        \caption{Energy levels of rubidium.}
+        \label{fig:rubidium-energy-levels}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/absoption-spectrum.png}
+        \caption{Absorption spectrum of rubidium.}
+        \label{fig:absorption-spectrum}
+    \end{subfigure}
+    \caption{Energy levels and absorption spectrum of rubidium \cite{Versuchsanleitung}.}
+\end{figure}
