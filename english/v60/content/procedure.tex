@@ -1,2 +1,45 @@
 \section{Experimental Setup and Procedure}
 \label{sec:procedure}
+
+\subsection{Initial Setup}
+As described in \autoref{sec:construction}, a Littrow  
+configuration (see \autoref{fig:littrow-configuration}) was implemented,  
+utilizing a collimating lens and a diffraction grating to generate the laser output.  
+
+\subsection{Laser granulation (Speckels)}
+The initial measurement aims to determine the threshold current
+required to observe laser granulation on the "TeachSpin" card.
+The setup shown in \autoref{fig:lasergranulation} is employed,
+where the current applied to the piezo crystal is set to zero,
+and is then gradually increased until laser granulation becomes visible.
+Photographs are taken both with and without observed laser granulation and are presented in \autoref{sec:analysis}.
+The corresponding threshold current is documented.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/lasergranulation_setup.png}
+    \caption{Experimental setup for measuring the threshold current for
+    laser granulation \cite{Versuchsanleitung}.}
+    \label{fig:lasergranulation}
+\end{figure}
+
+
+\subsection{Absorption spectrum of rubidium.}
+To investigate the absorption spectrum of Rubidium,  
+a partially reflective mirror, two photodiodes, an infrared-sensitive camera,  
+and a container with glass windows filled with two Rubidium isotopes  
+were employed. The partially reflective mirror was positioned after the diffraction grating,  
+resulting in a beam split. One beam was directed to a photodiode, while the other  
+continued straight into the Rubidium gas cell. The infrared camera was aligned  
+to view the side of the gas container, enabling visualization of the interaction at the target wavelengths  
+and verification of absorption processes. The second photodiode was placed behind the gas cell  
+to detect the transmitted, non-absorbed light.  
+Filtering lenses were placed in front of the beam splitter  
+to mitigate photodiode saturation.
+The piezo crystal is driven by a sawtooth voltage to "scan" different
+frequency regions, thereby recording varying absorption signals at the second photodiode.
+The first photodiode serves to subtract the introduced sawtooth bias and the combined signal,
+with adjustable addition weights controlled via knobs, is fed into an oscilloscope.
+The sawtooth signal itself is also fed into the oscilloscope to ensure proper phase alignment.
+By adjusting parameters such as attenuation, frequency, current, DC voltage offset,
+and standard oscilloscope formatting settings, the final signal is recorded and saved as a PNG file
+for subsequent analysis.
