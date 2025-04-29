@@ -92,9 +92,6 @@ The measured and calculated values are tabulated in \autoref{tab:cp}. The temper
 \end{table}
 
 The temperature dependence of the molar heat capacity $C_p$ is shown in \autoref{fig:cp}. 
-The Dulung-Petit law states that the molar heat capacity of a solid is $C_p = 3R$, 
-where $R$ is the universal gas constant. This law is also shown in the plot under the name
-$C_{\text{DP}}$.
 
 \begin{figure}
     \centering
@@ -103,29 +100,26 @@ $C_{\text{DP}}$.
     \label{fig:cp}
 \end{figure}
 
+\newpage
+
 \subsection{Molar heat capacity of copper for constant volume}
 \label{sec:cv}
 The molar heat capacity for constant volume $C_{\text{V}}$ is related to the molar heat capacity for constant 
-pressure $C_{\text{p}}$ by the equation
-
-\begin{equation}
-    C_{\text{V}} = C_{\text{p}} + 9 \alpha^2 \kappa V_0 T.
-    \label{eq:cv}
-\end{equation}
-
-The quantities in this equation are
+pressure $C_{\text{p}}$ through \autoref{eq:Zusammenhang Cv und Cp}
+with the quantities
 \begin{itemize}
     \item $\alpha$: linear thermal expansion coefficient
-    \item $\kappa = \qty{123}{\giga\pascal}$ \cite{copper_kappa}: compressibility modulus
     \item $V_0 = \qty{7.11e-6}{\meter\cubed\per\mole}$ \cite{copper_molar_volume}: molar volume
+    \item $\kappa = \qty{123}{\giga\pascal}$ \cite{copper_kappa}: compressibility modulus
 \end{itemize}
+which were taken from the cited links.
 
 The linear thermal expansion coefficient $\alpha$ is temperature dependent. Some values for $\alpha$ 
 are tabulated in \autoref{fig:alpha}.
 
 \begin{figure}
     \centering
-    \includegraphics[width = 0.98\textwidth]{figures/alpha.png}
+    \includegraphics[width = 0.7\textwidth]{figures/alpha.png}
     \caption{Linear thermal expansion coefficient $\alpha$ of copper in dependence of 
     the temperature $T$ \cite{Versuchsanleitung}.}
     \label{fig:alpha}
@@ -133,7 +127,22 @@ are tabulated in \autoref{fig:alpha}.
 
 Between those temperatures the linear thermal expansion coefficient $\alpha$ can be approximated by a 
 linear interpolation. The molar heat capacity for constant volume $C_{\text{V}}$ is calculated 
-using \autoref{eq:cv} and tabulated in \autoref{tab:cv}.
+using \autoref{eq:Zusammenhang Cv und Cp} and tabulated in \autoref{tab:cv}.
+The Dulung-Petit law states that the molar heat capacity of a solid is $C_v = 3R$, 
+where $R$ is the universal gas constant. This law is also shown in the plot under the name
+$C_{\text{DP}}$.
+
+
+The temperature dependence of the molar heat capacity $C_V$ is shown in \autoref{fig:cv}.
+\vspace*{-0.8em}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.7\textwidth]{build/c_v.pdf}
+    \caption{Molar heat capacity of copper for constant volume in dependence of the temperature.}
+    \label{fig:cv}
+\end{figure}
+
+\newpage
 
 \begin{table}
     \centering
@@ -172,14 +181,7 @@ using \autoref{eq:cv} and tabulated in \autoref{tab:cv}.
     \end{tblr}
 \end{table}
 
-The temperature dependence of the molar heat capacity $C_V$ is shown in \autoref{fig:cv}.
-
-\begin{figure}
-    \centering
-    \includegraphics[width = 0.98\textwidth]{build/c_v.pdf}
-    \caption{Molar heat capacity of copper for constant volume in dependence of the temperature.}
-    \label{fig:cv}
-\end{figure}
+\newpage
 
 \subsection{Debeye temperature}
 \label{sec:debye}
@@ -187,16 +189,16 @@ The Debeye temperature $\Theta_D$ can be determined using the tabulated values i
 
 \begin{figure}
     \centering
-    \includegraphics[width = 0.98\textwidth]{figures/debeye.png}
+    \includegraphics[width = 0.7\textwidth]{figures/debeye.png}
     \caption{Debeye temperature $\Theta_{\text{D}}$ over temperature $T$ in dependence of the molar heat capacity 
             $C_{\text{V}}$ \cite{Versuchsanleitung}.}
     \label{fig:debeye}
 \end{figure}
 
-For each molar heat capacity $C_{\text{V}}$ written in \autoref{fig:debye} 
+For each molar heat capacity $C_{\text{V}}$ written in \autoref{tab:cv} 
 the corresponding $\tfrac{\Theta_{\text{D}}}{T}$ value is given by $\tfrac{\Theta_{\text{D}}}{T} = (\text{row} \, . \, \text{column})$.
 In order to determine the Debeye temperature $\Theta_{\text{D}}$ first the ratio $\tfrac{\Theta_{\text{D}}}{T}$ is determined
-using \autoref{fig:debye}, where for each molar heat capacity the nearest tabulated
+using \autoref{eq:debye}, where for each molar heat capacity the nearest tabulated
 value is chosen. Then the Debeye temperature $\Theta_{\text{D}}$ is calculated using the equation
 
 \begin{equation}
@@ -268,3 +270,5 @@ the equation
     \Theta_{\text{D}} = \frac{\hbar \omega_{\text{D}}}{k_{\text{B}}} = \qty{332.21}{\kelvin}.
     \label{eq:debye_theory2}
 \end{equation}
+
+\newpage
