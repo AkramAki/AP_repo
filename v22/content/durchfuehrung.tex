@@ -1,2 +1,116 @@
 \section{Versuchsaufbau und Durchführung}
 \label{sec:Durchführung}
+In diesem Kapitel werden die verschiedenen Versuchsaufbauten und 
+die Geräte beschrieben, die für die Durchführung der Versuche
+benötigt werden.
+
+\subsection{Quantenoptik Kit}
+\label{sec:QuantenoptikKit}
+In diesem Versuch wird das Quantenoptik Kit von \textit{Thorlabs} \cite{Thorlabs} verwendet.
+Dieses Kit besteht aus verschiedenen optischen Elementen, die auf einem Breadboard montiert sind.
+Zur Auswertung der Messdaten wird ein Computer mit der Software \textit{EDU-QOP1} verwendet.
+Die Software ist in der Lage die Messdaten von den verschiedenen Geräten zu erfassen und für 
+die jeweiligen Versuche auszuwerten.
+
+\subsection{Harbour-Brown-Twiss (HBT) Experiment mit abgeschwächtem Laser}
+\label{sec:AbgeschwächterLaser}
+Es soll nun zuerst ein abgeschwächter Laser betrachtet werden und gezeigt werden, dass dieser
+keine Einzelphotonenquelle ist. Dafür wird der Aufbau in Abbildung 
+\ref{fig:AufbauAbgeschwächterLaser} mit dem 
+Justagelaser verwendet.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/hbt_laser.png}
+    \caption{Harbour-Brown-Twiss Experiment mit einem abgeschwächten Laserstrahl \cite{Thorlabs}.}
+    \label{fig:AufbauAbgeschwächterLaser}
+\end{figure}
+
+Dieses Experiment ist ein einfaches HBT-Experiment, bei dem ein Laserstrahl durch einen 
+Graufilter (ND Filter) abgeschwächt wird und auf einen Beam Splitter trifft. Die beiden 
+Äste des Beam Splitters werden dann auf jeweils einen SPDMA Einzelphotonen-Detektor geleitet.
+Würde der Laserstrahl aus Einzelphotonen bestehen, so würden nie gleichzeitig zwei Photonen 
+in den Detektoren registriert werden, was als Koinzidenz bezeichnet wird. In diesem Experiment 
+wird eine Koinzidenz detektiert, wenn innerhalb eines Koinzidenzzeitfensters $\Delta t$ beide
+Detektoren ein Photon registrieren. Mittels der \textit{EDU-QOP1} Software wird
+die Korrelationsfunktion $g^{(2)}(0)$ bestimmt. 
+
+\subsection{Photonenpaar Quelle}
+\label{sec:PhotonenpaarQuelle}
+Es wird nun eine Photonenpaar Quelle betrachtet, die als angekündigte Einzelphotonenquelle
+verwendet werden kann. Der Aufbau ist in Abbildung \ref{fig:AufbauPhotonenpaar} dargestellt.
+dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/paarquelle.png}
+    \caption{Aufbau einer Photonenpaar Quelle \cite{Thorlabs}.}
+    \label{fig:AufbauPhotonenpaar}
+\end{figure}
+
+Die Photonenpaare werden mittels der parametrischen Fluoreszenz erzeugt
+(Englisch: spontaneous parametric down-conversion, SPDC). Dazu wird ein nicht 
+linearer Kristall (BB0 Crystal) mit einem Laserstrahl (Pump) beleuchtet, dessen 
+Strom über dem Schwellenstrom liegt.
+Die Photonen des Pumplasers werden in zwei verschränkte Photonen unter Erhaltung
+der Energie und des Impulses umgewandelt. Es kann nun eines der beiden Photonen
+als Signal-Photon und das andere als Idler-Photon verwendet werden. Das Idler-Photon
+kündigt also das Signal-Photon an, wodurch eine angekündigte Einzelphotonenquelle
+entsteht. Die Photonen werden mittels zweier Einzelphotonen-Detektoren detektiert.
+Es werden dann Signal Countraten beider Detektoren und die Koinzidenzrate gemessen, um 
+damit die Korrelationsfunktion $g^{(2)}(0)$  mittels \autoref{eq:} zu bestimmen.
+
+\subsection{HBT Experiment mit einem Arm der Photonenpaar Quelle}
+\label{sec:HBTExperimentPhotonenpaar}
+Es wird nun der Aufbau aus Abbildung \ref{fig:AufbauPhotonenpaar}
+erweitert um ein HBT Experiment durchzuführen. Dazu wird ein Arm der Photonenpaar Quelle
+als Input für den Beam Splitter verwendet. Der andere Arm wird mit einem Beam Block abgefangen.
+Der Aufbau ist in Abbildung \ref{fig:AufbauHBTPhotonenpaar} 
+dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/hbt_bbo.png}
+    \caption{HBT Experiment mit einem Arm der Photonenpaar Quelle \cite{Thorlabs}.}
+    \label{fig:AufbauHBTPhotonenpaar}
+\end{figure}
+
+Der Aufbau und die Durchführung sind analog zu dem HBT Experiment mit dem
+abgeschwächten Laserstrahl aus \autoref{sec:AbgeschwächterLaser}.
+Es werden zehn Messungen der Korrelationsfunktion $g^{(2)}(0)$ durchgeführt mit einer Messzeit von
+$\qty{20}{\second}$ durchgeführt.
+
+\subsection{Grangier-Roger-Aspect (GRA) Experiment}
+\label{sec:GrangierRogerAspect}
+Es wird nun der Beam Block aus dem Aufbau in Abbildung \ref{fig:AufbauHBTPhotonenpaar}
+entfernt. Der neue Aufbau ist in \autoref{fig:gra_bbo} dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/gra_bbo.png}
+    \caption{Aufbau des Grangier-Roger-Aspect Experiments \cite{Thorlabs}.}
+    \label{fig:gra_bbo}
+\end{figure}
+
+Mit diesem Aufbau können dreier Koinzidenzen detektiert werden. Mittels der 
+\textit{EDU-QOP1} Software wird die Korrelationsfunktion $g^{(2)}(0)$ bestimmt. 
+Es werden jeweils zehn Messungen mit einer Messzeit von $\qty{10}{\second}$ und 
+$\qty{1}{\second}$ durchgeführt.
+
+\subsection{GRA Experiment mit klassischer Lichtquelle}
+\label{sec:GRAExperimentKlassisch}
+Es wird nun im Aufbau \autoref{fig:gra_bbo} 
+der BBO Kristall entfernt und durch einen fluoreszierenden Filter ersetzt. Dieser 
+stellt eine klassische Lichtquelle dar. Der Aufbau ist in Abbildung 
+\ref{fig:gra_fluo} dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/gra_klassisch.png}
+    \caption{Aufbau des Grangier-Roger-Aspect Experiments mit klassischer Lichtquelle \cite{Thorlabs}.}
+    \label{fig:gra_fluo}
+\end{figure}
+
+Der Pumplaser wird $\qty{5}{\milli\ampere}$ unter dem Schwellenstrom betrieben.
+Es werden Zehn Messungen der Korrelationsfunktion $g^{(2)}(0)$ durchgeführt mit einer Messzeit von
+$\qty{10}{\second}$.
