@@ -64,3 +64,58 @@
 %        \label{fig:}
 %    \end{center}
 %\end{wrapfigure}
+
+In diesem Abschnitt werden die Ergebnisse der Messungen dargestellt und analysiert.
+
+\subsection{HBT mit abgeschwächten Laser}
+\label{sec:HBT}
+
+Es wurde mittels der \textit{EDU-QOP1} Software die Korrelationsfunktion $g^{(2)}(0)$ mit einer 
+Messzeit von $\qty{120}{\second}$ gemessen. Die Messung ist in \autoref{fig:hbt_laser} 
+zu finden.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{pascal_aki_quantenoptik/HBT_laser/HBT_laser.png}
+    \caption{Korrelationsfunktion $g^{(2)}(0)$ des HBT Experiments mit dem abgeschwächten Laser.}
+    \label{fig:hbt_laser}
+\end{figure}
+
+\subsection{HBT mit Photonenpaar Quelle}
+\label{sec:HBTPhotonenpaar}
+Nun wird die Korrelationsfunktion $g^{(2)}(0)$ mit der Photonenpaar Quelle gemessen. Dazu wurden 
+zehn Messungen mit einer Messzeit von $\qty{20}{\second}$ durchgeführt. Es wurde von jeder Messung
+der Mittelwert bestimmt und in \autoref{tab:hbt_bbo} aufgelistet. 
+
+\begin{table}[H]
+    \centering
+    \caption{Mittelwerte der Korrelationsfunktion $g^{(2)}(0)$ mit der Photonenpaar Quelle.}
+    \label{tab:hbt_bbo}
+    \sisetup{table-format = 1.3} 
+    \begin{tblr}{
+        colspec = {S[table-format = 1.0] S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Messung} & g^{(2)}(0) \\
+        \midrule
+        1  & 1.043 \\
+        2  & 0.975 \\
+        3  & 1.002 \\
+        4  & 0.987 \\
+        5  & 1.019 \\
+        6  & 0.920 \\
+        7  & 1.004 \\
+        8  & 1.032 \\
+        9  & 1.011 \\
+        10 & 1.003 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Mit diesen Werten kann nun der Mittelwert und die Standardabweichung für die 
+Korrelationsfunktion $g^{(2)}(0)$ bestimmt werden. Der Mittelwert ist
+
+\begin{equation}
+   g^{(2)}(0) = \num{1.000(0.033)}
+\end{equation}
