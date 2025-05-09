@@ -1,2 +1,127 @@
 \section{Theorie}
 \label{sec:Theorie}
+
+Licht wird klassisch durch die Maxwell-Gleichungen beschrieben, obwohl es in Wirklichkeit quantenmechanischer Natur ist. Häufig wird der Photoeffekt als Beispiel für die Quantisierung des Lichts 
+angeführt. Allerdings lässt sich der Photoeffekt auch semiklassisch erklären und erfordert nicht zwangsläufig eine Quantisierung des elektromagnetischen Feldes. In einem solchen Fall kann Licht 
+weiterhin mit den Maxwell-Gleichungen beschrieben werden.  
+In diesem Abschnitt soll daher eine quantenmechanische Beschreibung von Licht gegeben und insbesondere auf die Korrelationsfunktion eingegangen werden.
+
+
+\subsection{Quantenmechanisches Licht}
+
+Die Quantenmechanik beschreibt physikalische Systeme auf statistischer Grundlage. Dabei wird häufig die Bra-Ket-Notation verwendet, bei der Zustände in komplexen Hilberträumen dargestellt werden. 
+Auf diese Zustände können lineare Operatoren, inklusive ihrer adjungierten und inversen Formen, angewendet werden, um z.,B. Eigenwerte zu erzeugen. Diese ermöglichen eine präzise Quantifizierung 
+der Zustände und Wahrscheinlichkeitsaussagen über Messgrößen.  
+Zur Beschreibung komplexerer Systeme werden einzelne Quantensysteme miteinander kombiniert. Dies führt zu Zuständen mit variabler Teilchenanzahl, wie den sogenannten Fock-Zuständen. Ein einzelnes 
+Photon stellt das fundamentale Anregungsquantum des elektromagnetischen Feldes dar und wird durch den Fock-Zustand $\ket{1}$ beschrieben.  
+Dabei wird angenommen, dass jede Modenfrequenz des elektromagnetischen Feldes einem quantisierten harmonischen Oszillator entspricht. Der zugehörige Hamilton-Operator wird durch
+
+\begin{equation*}
+\hat{H} = \hbar \omega \left(\hat{n} + \frac{1}{2}\right),
+\end{equation*}
+
+beschrieben, wobei $\hat{n}$ der Besetzungszahloperator ist. Dieser ergibt sich aus dem Erzeugungsoperator $\hat{a}^\dagger$ und dem Vernichtungsoperator $\hat{a}$ und kann durch
+
+\begin{equation*}
+\hat{n} = \hat{a}^\dagger \hat{a}
+\end{equation*}
+
+ausgedrückt werden.
+
+Neben Fock-Zuständen existieren auch kohärente und thermische Zustände. Diese unterscheiden sich strukturell von den Zuständen im Fock-Raum, finden aber Anwendung bei der Beschreibung von 
+z.,B. stark abgeschwächtem Laserlicht (kohärente Zustände) oder dem chaotischen Licht eines Schwarzkörpers (thermische Zustände).
+
+
+\subsection{Korrelationsfunktion zweiter Ordnung}
+
+Zur Charakterisierung der statistischen Eigenschaften von Lichtfeldern wird häufig die Korrelationsfunktion zweiter Ordnung verwendet. 
+Diese beschreibt die Wahrscheinlichkeit, zwei Photonen im zeitlichen Abstand $\tau$ gleichzeitig oder nacheinander zu detektieren, und liefert wichtige Informationen über die Quantennatur des Lichts.  
+Die normierte Korrelationsfunktion zweiter Ordnung ist definiert als 
+
+\begin{equation*}
+g^{(2)}(\tau) = \frac{\langle \hat{a}^\dagger(0)\hat{a}^\dagger(\tau)\hat{a}(\tau)\hat{a}(0) \rangle}{\langle \hat{a}^\dagger(0)\hat{a}(0) \rangle \langle \hat{a}^\dagger(\tau)\hat{a}(\tau) \rangle},
+\end{equation*}
+
+wobei $\hat{a}(t)$ der zeitabhängige Vernichtungsoperator des Feldes ist.
+
+Durch die Quantenmechanische Behandlung eines Strahlenteilers wie in \autoref{fig:beam_splitter} kann die Formel der Korrelationsfunktion eines HBT-Aufbaus zu
+\begin{equation}
+    g^{(2)}_{\text{HBT}}(0) = \frac{\left\langle \hat{a}^\dagger_1 \hat{a}^\dagger_1 \hat{a}_1 \hat{a}_1 \right\rangle}{{\left\langle \hat{a}^\dagger_1 \hat{a}_1 \right\rangle}^2}
+    \label{eq:g_HBT_1}
+\end{equation}
+hergeleitet werden.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/beam_splitter.png}
+    \caption{Strahlenteiler Geometrie mit beschrifteten "Richtungen" \cite{Thorlabs}.}
+    \label{fig:beam_splitter}
+\end{figure}
+
+Der Wert von $g^{(2)}(0)$ erlaubt eine Unterscheidung verschiedener Lichtarten:  
+
+Für klassisches thermisches Licht (z.,B. von einer Glühbirne oder einem Schwarzkörper) gilt 
+\begin{equation*}
+    g^{(2)}(0) = 2,
+\end{equation*}
+was eine sogenannte Photonenbunching-Eigenschaft beschreibt. \newline
+Für kohärentes Licht (z.,B. Laserlicht) ist 
+\begin{equation*}
+    g^{(2)}(0) = 1,
+\end{equation*}
+was auf eine Poisson-Verteilung der Photonenanzahl hindeutet. \newline
+Für einzelne Photonenzustände (z.,B. Fock-Zustand $\ket{1}$) ergibt sich 
+\begin{equation*}
+    g^{(2)}(0) = 0.
+\end{equation*}
+Dies ist ein rein quantenmechanisches Phänomen und wird als Antibunching bezeichnet. \newline
+Insbesondere das Antibunching-Verhalten ist ein direktes Indiz für die Nichtklassizität eines Lichtfeldes und wird experimentell beispielsweise mittels eines Hanbury-Brown-Twiss-Aufbaus (HBT Aufbau) gemessen.
+
+Da im Experiment, aufgrund der extrem niedrigen Intensitäten, Einzelphoton Detektoren verwendet werden, muss die Formel in \autoref{eq:g_HBT_1} gegebene Formel entsprechend angepasst werden.
+Diese Detektoren liefern kein kontinuierliches Ausgangssignal, sondern erzeugen einzelne elektrische Impulse bei der Ankunft eines Photons. Die Erzeugung von Detektionsimpulsen ist ein stochastischer Prozess, 
+dessen Rate proportional zur Intensität des auf den Detektor einfallenden Lichts ist. Mithilfe der Wahrscheinlichkeit eines Detekorereignisses 
+\begin{equation}
+    P_i = \eta_i \left\langle I_i(t) \right\rangle \cdot \Delta t
+    \label{eq:p_detektor}
+\end{equation}
+innerhalb eines kleinen Zeitintervalls $\Delta t$ am Detektor $i$, kann durch einsetzen in \autoref{eq:g_HBT_1} die Korrelationsfunktion zu 
+\begin{equation*}
+    g^{(2)}(\tau) = \frac{P_{AB}(\tau)}{P_A \cdot P_B},
+\end{equation*}
+umgeschrieben werden. Die verwendeten Größen sind die Quanteneffizienz des Detektors $\eta_i$ und $I_i(t)$ die zeitabhängige Lichtintensität am Ort des Detektors $i$.
+
+Da in der Praxis keine kontinuierlichen Wahrscheinlichkeiten, sondern Zählraten erfasst werden, werden diese ersetzt durch die durchschnittlichen Zählraten $R_A$ und $R_B$ sowie die mittlere 
+Koinzidenzzählrate $R_{AB}(\tau)$, multipliziert mit dem Zeitfenster $\Delta$, woraus die normierte Korrelationsfunktion 
+\begin{equation}
+    g^{(2)}(0) = \frac{R_{AB}(0)}{R_A \cdot R_B \cdot \Delta t}.
+    \label{eq:g_hbt}
+\end{equation}
+für $\tau = 0$ folgt.
+
+\subsection{Angekündigte Photonen}
+\label{sec:theory sub:Angekuendigte Photonen}
+Um den quantenmechanischen Charakter eines einzelnen Photons experimentell nachzuweisen, reicht es nicht aus, lediglich zwei Detektoren in einem HBT-Aufbau zu verwenden. 
+In realen Experimenten können nämlich auch bei klassischen oder stark abgeschwächten Lichtquellen Messereignisse auftreten, die scheinbar auf Einzelphotonen hindeuten, 
+jedoch durch technische Begrenzungen oder Zufallskoinzidenzen entstehen.
+
+Deshalb wird eine sogenannte angekündigte Einzelphotonenquelle (heralded single-photon source) eingesetzt. Diese basiert auf einem Paarerzeugungsprozess wie der spontanen parametrischen 
+Fluoreszenz (SPDC), bei dem aus einem Pump-Photon zwei korrelierte Photonen entstehen. Eines dieser Photonen - das sogenannte Herald-Photon - wird von einem Detektor registriert und 
+„kündigt“ das Vorhandensein seines Partnerphotons an. Letzteres wird anschließend in einen HBT-Aufbau eingespeist.
+
+Diese Technik ermöglicht eine selektive Untersuchung von Einzelphotonen und verbessert die Aussagekraft der Messung der Korrelationsfunktion zweiter Ordnung erheblich. 
+Nur wenn ein Herald-Photon detektiert wurde, wird überhaupt eine Messung am Signalpfad (z.B. mit zwei Detektoren hinter einem Strahlenteiler) durchgeführt.
+
+Um sicherzustellen, dass tatsächlich nur einzelne Photonen im HBT-Arm ankommen, wird eine Dreifach-Koinzidenzmessung durchgeführt.
+Es werden nur jene Ereignisse gezählt, bei denen sowohl das Herald-Photon (Detektor T) als auch gleichzeitig Photonen in beiden Armen des HBT-Aufbaus (Detektoren A und B) detektiert werden. 
+Da echte Einzelphotonen nicht gleichzeitig an beiden HBT-Detektoren auftauchen können, wird bei einer idealen Quelle keine Dreifachkoinzidenzen, daher $g^{(2)}(0) = 0$ erwartet.
+
+Die experimentell ermittelte Koinzidenzrate wird also durch
+
+\begin{equation}
+g^{(2)}(0) = \frac{R_{AB|T}(0)}{R_{A|T} \cdot R_{B|T} \cdot \Delta t},
+\label{eq:g_three_coincidence}
+\end{equation}
+
+beschrieben, wobei $R_{AB|T}(0)$ die Rate der Dreifachkoinzidenzen ist und $R_{A|T}$ bzw. $R_{B|T}$ die bedingten Einzelzählraten von A und B, unter der Bedingung, dass ein Herald-Ereignis vorlag.
+
+Diese Methode erlaubt es, die Nichtklassizität des Lichtfelds eindeutig nachzuweisen, indem gezeigt wird, dass $g^{(2)}(0) \ll 1$ ist, was ein direkter Hinweis auf echte Einzelphotonen ist.
