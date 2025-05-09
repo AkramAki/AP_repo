@@ -81,15 +81,46 @@ zu finden.
     \label{fig:hbt_laser}
 \end{figure}
 
-\subsection{HBT mit Photonenpaar Quelle}
+\subsection{Photonenpaarquelle}
+Nun wird die Korrelationsfunktion $g_{\text{PS}}^{(2)}(0)$ mit der Photonenpaar Quelle gemessen. Dazu werden die Messdaten aus \autoref{tab:Photonenpaarquelle}
+mithilfe des Aufbaus aus \autoref{sec:PhotonenpaarQuelle} aufgenommen. Mithilfe der \autoref{eq:g_hbt} wird eine Wert
+von $\qty{158.9(2.9)}{\hertz}$ berechnet. Der kürzel PS steht für "Pair Source", wobei die Menge als Indikator für die Qualität der Paarquelle verwendet wird.
+Der berechnete Wert sollte mindestens bei $30$ liegen (\cite{Thorlabs} Abschnitt 3.5.2).
+
+\begin{table}[H]
+    \centering
+    \caption{
+        Gemessene Messwerte für das HBT Experiment eines Armes der Photonenpaarquelle.
+        $R_A:$ Detector A Count Rate, $R_B:$ Detector B Count Rate, $I:$ Laser current and $\Delta t:$ Coincidence Window
+    }
+    \label{tab:Photonenpaarquelle}
+    \begin{tblr}{
+        colspec = {c c c c c},
+        row{1} = {guard}
+    }
+        \toprule 
+        Coincidence Rate $\mathbin{/} \unit{\kilo\hertz}$ & 
+        $R_A \mathbin{/} \unit{\kilo\hertz}$ & 
+        $R_B \mathbin{/} \unit{\kilo\hertz}$ &
+        $I \mathbin{/} \unit{\milli\ampere}$ & 
+        $\Delta t \mathbin{/} \unit{\nano\second}$ \\
+        \midrule
+        40.4 \pm 0.5 & 272 \pm 3 & 187.0 \pm 1.5 & 35.5 & 5 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+
+\subsection{HBT mit einem Arm der Photonenpaarquelle}
 \label{sec:HBTPhotonenpaar}
-Nun wird die Korrelationsfunktion $g^{(2)}(0)$ mit der Photonenpaar Quelle gemessen. Dazu wurden 
+Zur Überprüfung ob ein Arm der Photonenpaarquelle eine Einzelphotonquelle ist, wird die Korrelationsfunktion $g^{(2)}(0)$ von Detektor A und B bestimmt. 
+Der Aufbau aus \autoref{sec:HBTExperimentPhotonenpaar} wird genutzt und
 zehn Messungen mit einer Messzeit von $\qty{20}{\second}$ durchgeführt. Es wurde von jeder Messung
 der Mittelwert bestimmt und in \autoref{tab:hbt_bbo} aufgelistet. 
 
 \begin{table}[H]
     \centering
-    \caption{Mittelwerte der Korrelationsfunktion $g^{(2)}(0)$ mit der Photonenpaar Quelle.}
+    \caption{Mittelwerte der Korrelationsfunktion $g^{(2)}(0)$ mit einem Arm der Photonenpaarquelle.}
     \label{tab:hbt_bbo}
     \sisetup{table-format = 1.3} 
     \begin{tblr}{
@@ -117,5 +148,83 @@ Mit diesen Werten kann nun der Mittelwert und die Standardabweichung für die
 Korrelationsfunktion $g^{(2)}(0)$ bestimmt werden. Der Mittelwert ist
 
 \begin{equation}
-   g^{(2)}(0) = \num{1.000(0.033)}
+   g^{(2)}(0) = \num{1.000(0.033)}.
+\end{equation}
+
+
+\subsection{GRA-Experiment}
+\label{sec:auswertung sub:gra_exp}
+Nun wird zur Überprüfung ob ein Arm der Photonenpaarquelle eine Einzelphotonquelle ist der Aufbau aus \autoref{sec:GrangierRogerAspect} genutzt.
+Es werden zehn Messungen mit einer Messzeit von $\qty{1}{\second}$ und zehn Messungen mit einer Messzeit von $\qty{10}{\second}$ durchgeführt.
+Von jeder Messung wurde der Mittelwert bestimmt und in \autoref{tab:gra_bbo} aufgelistet.
+
+\begin{table}[H]
+    \centering
+    \caption{Mittelwerte der Korrelationsfunktion $g^{(2)}(0)$ mit einem Arm der Photonenpaarquelle.}
+    \label{tab:gra_bbo}
+    \sisetup{table-format = 1.4} 
+    \begin{tblr}{
+        colspec = {S[table-format = 2.0] S S[table-format = 2.0] S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Messung mit Messzeit $\qty{1}{\second}$} & g^{(2)}(0) & \text{Messung mit Messzeit $\qty{10}{\second}$} & g^{(2)}(0) \\
+        \midrule
+        1  & 0.0197 & 1  & 0.0192 \\
+        2  & 0.0170 & 2  & 0.0240 \\
+        3  & 0.0172 & 3  & 0.0171 \\
+        4  & 0.0208 & 4  & 0.0191 \\
+        5  & 0.0189 & 5  & 0.0183 \\
+        6  & 0.0193 & 6  & 0.0190 \\
+        7  & 0.0170 & 7  & 0.0185 \\
+        8  & 0.0184 & 8  & 0.0186 \\
+        9  & 0.0182 & 9  & 0.0179 \\
+        10 & 0.0182 & 10 & 0.0187 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Der Mittelwert und die Standardabweichung für die 
+Korrelationsfunktion für die $\qty{1}{\second}$ Messung und $\qty{10}{\second}$ kombiniert beträgt 
+\begin{equation}
+   g^{(2)}(0) = \num{0.019(0.001)}.
+\end{equation}
+
+
+\subsection{GRA-Experiment mit klassischer Lichtquelle}
+
+Wie in \autoref{sec:auswertung sub:gra_exp} wird ein Aufbau verwirklicht, welcher Angekündigte Photonen nutzt. 
+Die Photonenquelle wird jedoch diesmal durch einen Fluorezierenden Filter verwirklicht und darauf hin die Korrelationsfuntion zehn mal für $\qty{10}{\second}$ 
+gemessen. Von jeder Messung wurde der Mittelwert bestimmt und in \autoref{tab:gra_flur} aufgelistet.
+
+\begin{table}[H]
+    \centering
+    \caption{Mittelwerte der Korrelationsfunktion $g^{(2)}(0)$ mit einem Arm der Photonenpaarquelle unter Nutzung eines fluoreszierenden Filters als Photonquelle.}
+    \label{tab:gra_flur}
+    \sisetup{table-format = 1.4} 
+    \begin{tblr}{
+        colspec = {S[table-format = 2.0] S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Messung} & g^{(2)}(0) \\
+        \midrule
+        1  & 1.0687 \\
+        2  & 1.0944 \\
+        3  & 0.8307 \\
+        4  & 1.0220 \\
+        5  & 1.0009 \\
+        6  & 1.1747 \\
+        7  & 1.1099 \\
+        8  & 0.9903 \\
+        9  & 1.1051 \\
+        10 & 0.9720 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Der Mittelwert und die Standardabweichung für die 
+Korrelationsfunktion beträgt 
+\begin{equation}
+   g^{(2)}(0) = \num{1.037(0.091)}.
 \end{equation}
