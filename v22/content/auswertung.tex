@@ -84,7 +84,7 @@ zu finden.
 \subsection{Photonenpaarquelle}
 Nun wird die Korrelationsfunktion $g_{\text{PS}}^{(2)}(0)$ mit der Photonenpaar Quelle gemessen. Dazu werden die Messdaten aus \autoref{tab:Photonenpaarquelle}
 mithilfe des Aufbaus aus \autoref{sec:PhotonenpaarQuelle} aufgenommen. Mithilfe der \autoref{eq:g_hbt} wird eine Wert
-von $\qty{158.9(2.9)}{\hertz}$ berechnet. Der kürzel PS steht für "Pair Source", wobei die Menge als Indikator für die Qualität der Paarquelle verwendet wird.
+von $\num{158.9(2.9)}$ berechnet. Der kürzel PS steht für "Pair Source", wobei die Menge als Indikator für die Qualität der Paarquelle verwendet wird.
 Der berechnete Wert sollte mindestens bei $30$ liegen (\cite{Thorlabs} Abschnitt 3.5.2).
 
 \begin{table}[H]
@@ -154,9 +154,15 @@ Korrelationsfunktion $g^{(2)}(0)$ bestimmt werden. Der Mittelwert ist
 
 \subsection{GRA-Experiment}
 \label{sec:auswertung sub:gra_exp}
-Nun wird zur Überprüfung ob ein Arm der Photonenpaarquelle eine Einzelphotonquelle ist der Aufbau aus \autoref{sec:GrangierRogerAspect} genutzt.
+Nun wird zur Überprüfung ob ein Arm der Photonenpaarquelle eine angekündigte Einzelphotonquelle ist, der Aufbau aus \autoref{sec:GrangierRogerAspect} genutzt.
 Es werden zehn Messungen mit einer Messzeit von $\qty{1}{\second}$ und zehn Messungen mit einer Messzeit von $\qty{10}{\second}$ durchgeführt.
 Von jeder Messung wurde der Mittelwert bestimmt und in \autoref{tab:gra_bbo} aufgelistet.
+
+Der Mittelwert und die Standardabweichung für die 
+Korrelationsfunktion für die $\qty{1}{\second}$ Messung und $\qty{10}{\second}$ kombiniert beträgt 
+\begin{equation}
+   g^{(2)}(0) = \num{0.019(0.001)}.
+\end{equation}
 
 \begin{table}[H]
     \centering
@@ -184,12 +190,6 @@ Von jeder Messung wurde der Mittelwert bestimmt und in \autoref{tab:gra_bbo} auf
     \end{tblr}
 \end{table}
 
-Der Mittelwert und die Standardabweichung für die 
-Korrelationsfunktion für die $\qty{1}{\second}$ Messung und $\qty{10}{\second}$ kombiniert beträgt 
-\begin{equation}
-   g^{(2)}(0) = \num{0.019(0.001)}.
-\end{equation}
-
 
 \subsection{GRA-Experiment mit klassischer Lichtquelle}
 
@@ -203,22 +203,17 @@ gemessen. Von jeder Messung wurde der Mittelwert bestimmt und in \autoref{tab:gr
     \label{tab:gra_flur}
     \sisetup{table-format = 1.4} 
     \begin{tblr}{
-        colspec = {S[table-format = 2.0] S},
+        colspec = {S[table-format = 1.0] S S[table-format = 2.0] S},
         row{1} = {guard, mode = math}
     }
         \toprule 
-        \text{Messung} & g^{(2)}(0) \\
+        \text{Messung 1-5} & g^{(2)}(0) & \text{Messung 6-10} & g^{(2)}(0) \\
         \midrule
-        1  & 1.0687 \\
-        2  & 1.0944 \\
-        3  & 0.8307 \\
-        4  & 1.0220 \\
-        5  & 1.0009 \\
-        6  & 1.1747 \\
-        7  & 1.1099 \\
-        8  & 0.9903 \\
-        9  & 1.1051 \\
-        10 & 0.9720 \\
+        1  & 1.0687  & 6  & 1.1747 \\
+        2  & 1.0944  & 7  & 1.1099 \\
+        3  & 0.8307  & 8  & 0.9903 \\
+        4  & 1.0220  & 9  & 1.1051 \\
+        5  & 1.0009  & 10 & 0.9720 \\
         \bottomrule
     \end{tblr}
 \end{table}
