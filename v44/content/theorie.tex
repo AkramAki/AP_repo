@@ -54,8 +54,8 @@ der beiden Medien nur geringfügig, wodurch die Fresenelschen Formeln
 für das p und s polarisierte Licht nahezu identisch sind. Sie lauten
 
 \begin{equation}
-  t = \frac{2 n_1 \sin\theta_{\text{e}}}{n_1 \sin\theta_{\text{e}} + n_2 \sin\theta_{\text{t}}} \quad \quad \quad
-   r = \frac{n_1 \sin\theta_{\text{e}} - n_2 \sin\theta_{\text{t}}}{n_1 \sin\theta_{\text{e}} + n_2 \sin\theta_{\text{t}}}.
+  t = \frac{2 n_1 \cos\theta_{\text{e}}}{n_1 \cos\theta_{\text{e}} + n_2 \cos\theta_{\text{t}}} \quad \quad \quad
+   r = \frac{n_1 \cos\theta_{\text{e}} - n_2 \cos\theta_{\text{t}}}{n_1 \cos\theta_{\text{e}} + n_2 \cos\theta_{\text{t}}}.
 \end{equation}
 
 Ein weiteres wichtiges Gesetz ist das Snellsche Brechungsgesetz
@@ -116,15 +116,11 @@ Dabei ist
    k_{\text{z,\,j}} = \frac{2 \pi}{\lambda} \sqrt{n_{\text{j}}^2 - \cos^2\theta_{\text{e,\,j}}}
 \end{equation*}
 
-die Wellenzahlkomponente in $z$-Richtung und 
-
-\begin{equation*}
-   r_{\text{j,\,j}+1} = \frac{k_{\text{z,\,j}} - k_{\text{z,\,j}+1}}{k_{\text{z,\,j}} + k_{\text{z,\,j}+1}}
-\end{equation*}
-
-die Fresenelreflektivität zwischen den Schichten $j$ und $j+1$. Der Paratt-Algorithmus wird rekursiv
-von der letzten Schicht bis zur ersten Schicht angewendet. Dabei wird für das Substrat hinter 
-der letzten Schicht angenommen, dass das Licht nicht mehr reflektiert wird, also $X_{\text{N+1}} = 0$.
+die Wellenzahlkomponente in $z$-Richtung und $r_{\text{j,\,j}+1}$ die Fresenelreflektivität
+zwischen den Schichten $j$ und $j+1$. 
+Der Paratt-Algorithmus wird rekursiv von der letzten Schicht bis zur ersten Schicht angewendet. 
+Dabei wird für das Substrat hinter der letzten Schicht angenommen, dass das Licht nicht mehr
+reflektiert wird, also $X_{\text{N+1}} = 0$.
 
 \subsection{Korrekturen}
 \label{sec:Korrekturen}
