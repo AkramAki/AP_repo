@@ -19,6 +19,7 @@ im wesentlichen $1$ und kann dargestellt werden als
 
 \begin{equation}
    n = 1 - \delta + i\beta,
+   \label{eq:brechungsindex}
 \end{equation}
 
 wobei $\delta$ eine Korrektur in der Größenordnung von $10^{-6}$ und $\beta$ ein Maß für die
@@ -56,12 +57,14 @@ für das p und s polarisierte Licht nahezu identisch sind. Sie lauten
 \begin{equation}
   t = \frac{2 n_1 \cos\theta_{\text{e}}}{n_1 \cos\theta_{\text{e}} + n_2 \cos\theta_{\text{t}}} \quad \quad \quad
    r = \frac{n_1 \cos\theta_{\text{e}} - n_2 \cos\theta_{\text{t}}}{n_1 \cos\theta_{\text{e}} + n_2 \cos\theta_{\text{t}}}.
+   \label{eq:fresenel}
 \end{equation}
 
 Ein weiteres wichtiges Gesetz ist das Snellsche Brechungsgesetz
 
 \begin{equation}
    \sin\theta_{\text{t}} = \frac{n_1}{n_2} \sin\theta_{\text{e}}. 
+   \label{eq:snell}
 \end{equation}
 
 Für den Fall, dass das erste Medium Vakuum ($n = 1$) ist, kann diese Gleichung ab einem kritischen
@@ -70,6 +73,7 @@ daher zur Totalreflektion. Der kritische Winkel ist näherungsweise gegeben durc
 
 \begin{equation}
    \theta_{\text{c}} = \sqrt{2 \delta} = \lambda \sqrt{\frac{r_{\text{e}} \rho}{\pi}}  
+   \label{eq:theta_c}
 \end{equation}
 
 mit $\lambda$ der Wellenlänge der Röntgenstrahlung, $r_{\text{e}}$ dem klassischen Elektronenradius
@@ -78,6 +82,7 @@ $\theta_{\text{e}} > 3 \theta_{\text{c}}$ gegeben durch
 
 \begin{equation}
    R = r^2 = \l(\frac{\theta_{\text{c}}}{2 \theta_{\text{e}}}\r)^4 
+   \label{eq:reflektivitaet}
 \end{equation}
 
 \subsection{Kiessig-Oszillationen}
@@ -91,6 +96,7 @@ Wellenlänge $\lambda$ gegeben ist. Es gilt der Zusammenhang
 
 \begin{equation}
    d = \frac{\lambda}{2 \Delta \theta}. 
+   \label{eq:dicke}
 \end{equation}
 
 Dies ermöglicht die Bestimmung der Schichtdicke $d$ aus den Kiessig - Oszillationen.
@@ -108,6 +114,7 @@ und $j+1$-ten Schicht beschreibt. Der Paratt-Algorithmus lautet
    X_{\text{j}} = \frac{R_{\text{j}}}{T_{\text{j}}} = \exp(-2 i k_{\text{z,\,j}} d_{\text{j}}) 
    \frac{r_{\text{j,\,j}+1} + X_{\text{j}+1} \exp(2 i k_{\text{z,\,j}+1} d_{\text{j}})}
    {1 + r_{\text{j,\,j}+1} X_{\text{j}+1} \exp(2 i k_{\text{z,\,j}+1} d_{\text{j}})}.
+   \label{eq:paratt}
 \end{equation}
 
 Dabei ist 
@@ -132,11 +139,18 @@ darstellt. Dies modifiziert die Fresenelreflektivität
 \begin{equation}
    r_{\text{j,\,j}+1} \longrightarrow  r_{\text{j,\,j}+1} \exp(-2 \sigma_{\text{j}}^2
    k_{\text{z,\,j}} k_{\text{z,\,j}+1}).
+   \label{eq:rauigkeit}
 \end{equation}
 
 Als zweite Korrektur wird ein Geometriefaktor $G$ eingeführt, der berücksichtigt, dass für seht kleine
-Winkel kleiner als der Geometriewinkel $\theta_{\text{g}} = \arcsin\tfrac{d_0}{D}$ nicht
-die gesamte Strahlenbreite $d_0$ die Probe der Länge $D$ trifft und dadurch die Intensität 
+Winkel kleiner als der Geometriewinkel 
+
+\begin{equation}
+   \theta_{\text{g}} = \arcsin\tfrac{d_0}{D} 
+   \label{eq:geometriewinkel}
+\end{equation}
+
+nicht die gesamte Strahlenbreite $d_0$ die Probe der Länge $D$ trifft und dadurch die Intensität 
 der reflektierten Strahlung verringert wird. Die Problemstellung ist in
 \autoref{fig:geometriefaktor} dargestellt. 
 
@@ -155,6 +169,7 @@ Der Geometriefaktor ist gegeben durch
       1 & \text{für} \quad \theta_{\text{e}} \geq \theta_{\text{g}} \\
       \frac{D \sin\theta_{\text{e}}}{d_0} & \text{für} \quad \theta_{\text{e}} < \theta_{\text{g}},
    \end{cases}
+   \label{eq:geometriefaktor}
 \end{equation}
 
 wobei die Notation $\theta_{\text{e}} \equiv \alpha_{\text{i}}$ verwendet wurde.

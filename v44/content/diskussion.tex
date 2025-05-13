@@ -1,2 +1,35 @@
 \section{Diskussion}
 \label{sec:Diskussion}
+Es werden nun die Ergebnisse des Versuches diskutiert und mögliche Fehlerquellen
+aufgezeigt.
+
+\subsection{Kalibrierung und Reflektivitätsscans}
+\label{sec:Kalibrierung}
+Es wurden drei Kalibrierungsmessungen durchgeführt, um die Nullposition des Detektors, als
+auch die Ausrichtung der Probe zu kalibrieren. In \autoref{tab:kalibrierung} sind die gemessenen
+Kenngrößen und deren Referenzgrößen aufgelistet, anhand dessen die Kalibrierung bewertet werden kann.
+
+\begin{table}
+    \centering
+    \caption{Kalibrierungskenngrößen.}
+    \label{tab:kalibrierung}
+    \sisetup{table-format = 15.0} 
+    \begin{tblr}{
+        colspec = {S S S S},
+        row{1} = {guard, mode = math}
+    }
+        \toprule 
+        \text{Kenngröße} & \text{Gemessener Wert} & \text{Referenzwert} & \text{Relative Abweichung}\\
+        \midrule
+        \text{Nullposition} & \qty{8(4)e-4}{\degree} & \qty{0}{\degree} & / \\
+        \text{Geometriewinkel} & \qty{0.42}{\degree} & \qty{0.417}{\degree} & \qty{0.72}{\percent} \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Die sehr gut Übereinstimmung mit den Referenzwerten legt nahe, dass die Kalibrierung erflogreich 
+war. Dies ist ebenfalls an dem Reflektivitätsscans aus \autoref{fig:korr_reflektivitätsscan}
+zu erkennen. Der Verlauf der korrigierten Reflektivität inklusive des Geometriefaktors folgt dem 
+Verlauf der idealen Reflektivität von Silizium. Die Oszillationen und das Abfallen der Kurve für sehr
+kleine Winkel sind der endlichen Ausdehnung der Probe und der Zusätzlichen Reflexion des Polystyrol Films 
+und den dazugehörigen Kiessig-Oszillationen geschuldet. Die Messung kann demnach sehr gut gelungen.

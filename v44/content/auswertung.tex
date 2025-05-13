@@ -67,3 +67,134 @@
 
 In diesem Abschnitt werden die Ergebnisse der Messungen dargestellt und ausgwertet. 
 
+\subsection{Detektorscan}
+\label{sec:Detektorscan}
+Zur Kalibrierung der Nulllage des Detektors wird ein Detektorscan durchgeführt. Es wird erwartet, 
+dass die Zählrate $I$ eine gaussförmige Funktion des Winkels $\theta$ um die echte Nullage des Detektors ist. Es wird die Funktion 
+
+\begin{equation}
+    I(\theta) = \frac{a}{\sqrt{2 \pi \sigma^2}} \exp\left(-\frac{(\theta - \mu)^2}{2 \sigma^2}\right) + b
+\end{equation}
+
+an die gemessenen Daten angepasst, und aus den Parametern die maximale Intensität $I_0 = \tfrac{a}{\sqrt{2 \pi \sigma^2}} + b$, als auch die FWHM $ = 2 \sqrt{2 \ln(2)} \sigma$ bestimmt. In \autoref{fig:detektorscan} ist die Messung und der Fit dargestellt.
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/a.pdf}
+    \caption{Detektorscan mit Fit.}
+    \label{fig:detektorscan}
+\end{figure}
+
+Der Fit ergibt die Parameter 
+
+\begin{align*}
+    \mu &= \qty{8(4)e-4}{\degree} \\
+    \sigma &= \num{3.63(0.05)e-2} \\
+    a &= \num{2.72(0.07)e3} \\
+    b &= \num{1.19(0.15)e4}.
+\end{align*}
+
+Aus diesen lässt sich die maximale Intensität $I_0$ und die FWHM berechnen zu
+
+\begin{align*}
+    I_0 &= \num{3.4e5} \\
+    \text{FWHM} &= \qty{8.56e-2}{\degree}.
+\end{align*}
+
+\subsection{Geometriewinkel}
+\label{sec:Geometriewinkel}
+Es soll nun der Geometriewinkel $\theta_{\text{g}}$ zunächst aus einem Rockingscan bestimmt werden.
+Dort äußert sich der Geometriewinkel als die halbe Breite des Peaks. In \autoref{fig:rockingscan} ist der Rockingscan dargestellt. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/c1.pdf}
+    \caption{Rockingscan und Bestimmung des Geometriewinkels.}
+    \label{fig:rockingscan}
+\end{figure}
+
+Der Geometriewinkel ergibt sich aus dem Rockingscan zu 
+
+\begin{equation*}
+    \theta_{\text{g},1} = \qty{0.42}{\degree}.
+\end{equation*}
+
+Zusätzlich wird der Geometriewinkel mithilfe von \autoref{eq:geometriewinkel} bestimmt.
+Dazu wird aus den Stahlengrenzen des $z$- und $x$-Scans die Strahlenbreite $d_0$ und die Länge der Probe $D$ bestimmt. In \autoref{fig:z_x_scan} sind die Scans dargestellt.
+
+\begin{figure}
+    \centering  
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width =\textwidth]{build/c2.pdf}
+        \caption{$z$-Scan.}
+        \label{fig:z_scan}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width =\textwidth]{build/c3.pdf}
+        \caption{$x$-Scan}
+        \label{fig:x_scan}
+    \end{subfigure}
+    \caption{Bestimmung der Strahlenbreite $d_0$ und der Länge $D$ der Probe.}
+    \label{fig:z_x_scan}
+\end{figure}
+
+Die Strahlenbreite $d_0$ und die Länge $D$ der Probe ergeben sich zu
+
+\begin{align*}
+    d_0 &= \qty{0.16}{\milli\meter} \\
+    D &= \qty{22}{\milli\meter}.
+\end{align*}
+
+Daraus ergibt sich der Geometriewinkel zu
+
+\begin{equation*}
+    \theta_{\text{g},2} = \qty{0.417}{\degree}.
+\end{equation*}
+
+\subsection{Reflektivitätsscan}
+\label{sec:Reflektivitätsscan}
+Nun kann der Reflektivitätsscan ausgewertet werden. In \autoref{fig:reflektivitätsscan} ist der Reflektivitätsscan und der zugehörige diffuser Scan dargestellt.
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/b1.pdf}
+    \caption{Reflektivitätsscan und zugehöriger diffuser Scan.}
+    \label{fig:reflektivitätsscan}
+\end{figure}
+
+Es werden nun am Reflektivitätsscan in mehreren Schritten Korrekturen vorgenommen. Zunächst wird der 
+diffuse Scan abgezogen, um Untergrundstrahlung zu entfernen. Dann wird der Geometriefaktor $G$
+aus \autoref{eq:geometriefaktor} berücksichtigt, indem er an die Messung multipliziert wird.
+Anschließend wird die Intensität $I$ in die Reflektivität $R$ umgerechnet. Dazu wird die Intensität
+auf den Wert $I_0$ normiert. Die jeweiligen Korrekturen und die ideale Reflektivität einer
+idealen Silizium Oberfläche, gemäß \autoref{eq:fresenel} sind in
+\autoref{fig:korr_reflektivitätsscan} dargestellt. Dabei
+wurden für die Dispersionen $\delta_{\text{Luft}} = 0$ und $\delta_{\text{Silizium}} = \num{7.6e-6}$
+\cite{Versuchsanleitung} angenommen.
+
+\begin{figure}
+    \centering
+    \includegraphics[width =\textwidth]{build/c4.pdf}
+    \caption{Korrekturen am Reflektivitätsscan.}
+    \label{fig:korr_reflektivitätsscan}
+\end{figure}
+
+\subsection{Schichtdickenbestimmung über Kiessig-Oszillationen}
+\label{sec:Kiessig-Oszillationen}
+Es sollen nun die beobachteten Kiessig-Oszillationen aus \autoref{fig:korr_reflektivitätsscan}
+verwendet werden, um die Schichtdicke $d$ des Polystyrol Films abzuschätzen. Dazu wurde die Periode $\Delta \theta$
+aus den in \autoref{fig:korr_reflektivitätsscan} 
+markierten Peaks bestimmt. Diese ergibt sich zu
+
+\begin{equation*}
+    \Delta \theta = \qty{0.05}{\degree}.
+\end{equation*}
+
+Daraus folgt für die Schichtdicke $d$ gemäß \autoref{eq:dicke}
+
+\begin{equation*}
+    d = \qty{88.26}{\nano\meter}.
+\end{equation*}

@@ -27,8 +27,9 @@ a, b, c, d = unc.correlated_values(popt, pcov)
 print(f"Fit parameters for a):\n a = {a} \n b = {b} \n c = {c} \n d = {d}")
 
 # determine FWHM
-fwhm = b.nominal_value + np.sqrt(2 * np.log(2)) * c.nominal_value
-print(f"FWHM = {fwhm}")
+fwhm_p = b.nominal_value + np.sqrt(2 * np.log(2)) * c.nominal_value
+fwhm_n = b.nominal_value - np.sqrt(2 * np.log(2)) * c.nominal_value
+print(f"FWHM = {fwhm_p - fwhm_n}")
 
 # plot data and fit
 fig, ax = plt.subplots(layout="constrained")
@@ -39,8 +40,8 @@ ax.plot(
     gauss(theta_plot, *popt),
     label="fit",
 )
-ax.axvline(fwhm, color="green", label="FWHM")
-ax.axvline(-fwhm, color="green")
+ax.axvline(fwhm_p, color="green", label="FWHM")
+ax.axvline(fwhm_n, color="green")
 ax.set(
     xlabel=r"$\theta \mathbin{/} \unit{\degree}$",
     ylabel=r"$I \mathbin{/} \unit{\hertz}$",
@@ -104,6 +105,7 @@ print(f"Delta poly: {delta_poly}")
 n_silicon = 1 - delta_silicon
 I_corrected = I_reflection - I_diffuse
 I_norm = a.nominal_value / (2 * np.pi * c.nominal_value**2) + d.nominal_value
+print(f"I_max: {I_norm}")
 # I_norm = I_corrected.max()
 I_corrected = I_corrected / I_norm
 
@@ -141,11 +143,11 @@ ax.set(
     xlabel=r"$\theta \mathbin{/} \unit{\degree}$",
     ylabel=r"$I \mathbin{/} \unit{\hertz}$",
 )
-ax.legend()
-ax.axvline(theta_rocking[6], color="green", label="Geometriewinkel")
+ax.axvline(theta_rocking[6], color="green", label="Peakgrenzen")
 ax.axvline(theta_rocking[27], color="green")
 theta_g = (theta_rocking[27] + abs(theta_rocking[6])) / 2
 print(f"Geometrc angle exp: {theta_g}")
+ax.legend()
 fig.savefig("build/c1.pdf")
 
 # plot z scan
@@ -218,7 +220,7 @@ I_corrected = I_corrected / np.max(I_corrected)
 ax.plot(
     theta_reflection,
     I_corrected,
-    label="Korriegiert mit Geometriefaktor",
+    label="Korriegierte Reflektivität mit Geometriefaktor",
 )
 
 # d)
