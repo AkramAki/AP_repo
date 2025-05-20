@@ -1,2 +1,49 @@
 \section{Versuchsaufbau und Durchführung}
 \label{sec:Durchführung}
+
+Die Messung der Röntgenreflektivität erfolgt mithilfe eines speziell für den Laborbetrieb entwickelten Geräts der Firma Bruker-AXS. Bei diesem Gerät handelt 
+es sich um ein $\theta - \theta$ System, bei dem sowohl die Strahlungsquelle als auch der Detektor rotierend um die Position der Probe angeordnet sind. 
+Die verwendete Strahlung stammt aus einer Röntgenröhre mit Kupferanode.
+
+
+\subsection{Justage des Diffraktometers}
+\label{sec:Durchführung sub:Justage des Diffraktometers}
+
+Die Steuerung des Diffraktometers erfolgt über das Programm „XRD Commander“. Zu Beginn wird der Absorber auf „Auto“ gestellt, um den Detektor zu schützen. Anschließend 
+lassen sich Röntgenröhre, Detektor und Probentisch über Eingabefelder und den „Move-Drives“-Button gezielt positionieren. Dabei sollte der „Init-Drives“-Button nicht 
+betätigt werden, da er alle Motoren auf die Ausgangsposition zurücksetzt. Für die Ausrichtung der Probe stehen verschiedene Scanmethoden zur Verfügung, die unter „Scantype“ 
+wählbar sind. Vor der Justage wird die Probe aus dem Strahl gefahren, und Röhre sowie Detektor auf 0° gesetzt. Messdaten werden im \*.raw-Format gespeichert.
+
+Zu Beginn wird die Probe über die Z-Achse aus dem Strahl gefahren, und sowohl Röhre als auch Detektor auf $\qty{0}{\degree}$ gesetzt. Danach erfolgt ein Detektorscan zur 
+Ausrichtung des Primärstrahls. Das resultierende Intensitätsprofil sollte gaußförmig sein, bei dem das Maximum die neue Nullposition definiert. Diese wird über den „Zi“-Button 
+übernommen und mit „Save and Send new Zi“ bestätigt und der Detektorscan für die weitere Analyse noch gespeichert. Anschließend wird die Probe grob über X-, Y- und Z-Koordinaten justiert. 
+
+Dafür wird zunächst die Z-Koordinate mithilfe eines Z-Scans bestimmt, indem die Probe vertikal in den Strahl gefahren wird. Ziel ist, die Position zu finden, bei der die Intensität etwa halb so groß 
+ist wie die maximale Intensität des Primärstrahls. Diese Position wird durch Doppelklick auf den Graphen übernommen und mit „Move Drives“ angefahren.
+
+Anschließend erfolgt ein X-Scan zur seitlichen Justierung. Dieser zeigt ein Intensitätsplateau, innerhalb dessen die gewünschte Probenstelle gewählt werden kann. Der durchgeführte X-Scan wird
+gespeichert um eine Analyse der Probenlänge zu erlauben.
+
+Zur weiteren Ausrichtung wird ein Rockingscan durchgeführt, bei dem Röhre und Detektor so gedreht werden, dass die Summe ihrer Winkel konstant bleibt. Ein ideales Ergebnis ist ein 
+symmetrisches Dreieck. Ist es asymmetrisch, liegt die Probe nicht im Drehpunkt und muss in Y-Richtung korrigiert werden. Nach Bestimmung des Maximums wird dieses erneut über „Move Drives“ 
+angefahren. Abschließend ist ein zweiter Z-Scan nötig, um die Probe erneut auf halbe Strahlabschattung einzustellen. Der Rockingscan als auch der Z-Scan werden gespeichert um eine Analyse 
+des Geometriewinkels und der Strahlenbreite zu erlauben. 
+
+Zur Feinjustierung wird ein weiterer Rockingscan bei $2\theta = \qty{0.3}{\degree}$ durchgeführt. Ist ein Reflex sichtbar, kann der Ein- und Ausfallswinkel mit der „Zi“-Taste auf 
+$\qty{0.15}{\degree}$ gesetzt werden. Anschließend erfolgt ein dritter Z-Scan, bei dem das Maximum der Intensitätskurve angeklickt und die entsprechende Höhe eingestellt wird.
+
+Ein zusätzlicher Rockingscan bei $2\theta = \qty{0.5}{\degree}$ dient der präzisen Ausrichtung. Auch hier kann der Winkel über die „Zi“-Funktion, diesmal mit dem Wert 0,25, angepasst werden. 
+
+
+\subsection{Messung der Röntgenreflektivität}
+\label{sec:Durchführung sub:Messung der Röntgenreflektivität}
+
+Die eigentliche Messung des Polymerfilms auf dem Silizium-Wafer erfolgt nun mit einem Reflektivitätsscan. Dabei sind Einfalls- und Detektorwinkel identisch $(\alpha_i = \alpha_f)$, was über den Scantyp „Omega/2Theta“ realisiert wird. 
+Der Scanbereich reicht typischerweise von $\qty{0}{\degree}$ bis $\qty{1.5}{\degree}$, mit einer Schrittweite von $\qty{0.005}{\degree}$ und einer Messzeit von mindestens 5 Sekunden pro Punkt. Der Scan wird anschließend im
+\*.raw-Format gespeichert werden.
+
+Zur Korrektur der gestreuten Intensität folgt ein zweiter Scan mit dem Detektorwinkel um $\qty{0.1}{\degree}$ versetzt und auch dieser wird gesichert. 
+
+Alle gespeicherten Scans sollten im \*.raw-Format gespeichert sein und anschließend per „File Exchange“ ins \*.uxd-Format konvertiert werden. 
+Die finalen Dateien lassen sich auf einem USB-Stick sichern. Damit ist die Messung abgeschlossen.
+

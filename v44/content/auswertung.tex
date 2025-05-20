@@ -198,3 +198,37 @@ Daraus folgt für die Schichtdicke $d$ gemäß \autoref{eq:dicke}
 \begin{equation*}
     d = \qty{88.26}{\nano\meter}.
 \end{equation*}
+
+
+\subsection{Berechnung der Dispersion}
+Um die Dispersion von Silizium zu bestimmen, kann aus \autoref{fig:korr_reflektivitätsscan} der kritische Winkel abgelesen 
+und mit \autoref{eq:theta_c} die Dispersion berechnet werden. Eine andere Möglichkeit besteht darin, Literaturwerte für den Elektronenradius und der Elektronendichte der 
+jeweiligen Materialien zu verwenden, um daraus mithilfe von \autoref{eq:theta_c} theoretische Werte für den kritischen Winkel und der Dispersion für Silizium und Polysterol zu berechnen.
+In der \autoref{tab:CalculatedValues} sind alle Ergebnisse zusammengefasst. 
+
+
+\begin{table}
+    \centering
+    \caption{Experimentelle Werte für Silizium und Theoretische Werte für Silizium und Polysterol für den kritischen Winkel $\theta_c$ und der Dispersion $\delta$. 
+    Der Literaturwerte für den Elektronenradius wurde aus \cite{scipy} übernommen, für die Elektronendichte wurde aus \cite{Silicon_Atomdichte} die Atomdichte mit 14 multipliziert und 
+    die Elektronendichte von Polysterol entspringt der Quelle \cite{Polystyrol_Elektronendichte}.}
+    \label{tab:CalculatedValues}
+    \resizebox{1.0\textwidth}{!}{%
+    \begin{tblr}{
+        colspec = {c c c c c c c c},
+        row{1} = {guard},
+        row{2} = {guard},
+        row{3} = {guard, mode = math}
+    }
+        \toprule
+        \SetCell[c=4]{c} \textbf{Theoretische Werte} &&&& \SetCell[c=2]{c} \textbf{Experimentelle Werte} & & \SetCell[c=2]{c} \textbf{Abweichung} & \\
+        \cmidrule[lr]{1-4} \cmidrule[lr]{5-6} \cmidrule[lr]{7-8} 
+        \SetCell[c=2]{c} Silizium && \SetCell[c=2]{c} Polysterol && \SetCell[c=2]{c} Silizium & & \SetCell[c=2]{c} Silizium & \\
+        \cmidrule[lr]{1-2} \cmidrule[lr]{3-4} \cmidrule[lr]{5-6} \cmidrule[lr]{7-8}
+        \delta & \theta_c & \delta & \theta_c & \delta & \theta_c & \delta & \theta_c \\
+        \midrule
+            \num{7.554e-6} & \qty{0.22}{\degree} & \num{3.653e-6} & \qty{0.16}{\degree} & \num{7.041e-6} & \qty{0.215}{\degree} & \qty{6.8}{\percent} & \qty{3.5}{\percent} \\
+        \bottomrule        	
+    \end{tblr}
+    }
+\end{table}

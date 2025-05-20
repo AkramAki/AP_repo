@@ -8,7 +8,8 @@ import scipy.constants as const
 # some settings
 lam = 1.5406 * 1e-10  # wavelength in m
 
-# a)
+
+########################     Task a)     ########################
 
 # read data
 theta, I = np.genfromtxt("data/detectorscan.txt", unpack=True)
@@ -49,10 +50,15 @@ ax.set(
 ax.legend()
 fig.savefig("build/a.pdf")
 
-# b)
+######################     End Task a)     ######################
+
+
+########################     Task b)     ########################
+print()  # make a new line in output
 
 # read data
-theta_reflection, I_reflection = np.genfromtxt("data/reflektivität.txt", unpack=True)
+theta_reflection, I_reflection = np.genfromtxt(
+    "data/reflektivität.txt", unpack=True)
 theta_diffuse, I_diffuse = np.genfromtxt("data/diffus.txt", unpack=True)
 
 # plot data of reflection and diffuse
@@ -92,14 +98,17 @@ def fresnel_refelectivity(theta, n1, n2):
 
 # claculate the refrection indices
 n_air = 1
-rho_delta = (
+rho_silicon = (  # 14 electrons per atom. 5e28 is atom density from link below
     14 * 5e28
 )  # https://www.pveducation.org/es/fotovoltaica/materials/general-properties-of-silicon
+# 20e14 = rho_silicon * electron_radius
 delta_silicon = 0.5 * lam**2 * (20e14 / np.pi)
 print(f"Delta silicon: {delta_silicon}")
-rho_poly = 3.432e29  # https://medizinphysik.wiki/teletherapie/praktische-absolutdosimetrie/?utm_source=chatgpt.com
+rho_poly = 3.432e29  # https://medizinphysik.wiki/teletherapie/praktische-absolutdosimetrie/
 delta_poly = (
-    0.5 * lam**2 * (const.physical_constants["classical electron radius"][0] * 3.432e29 / np.pi)
+    0.5 * lam**2 *
+    (const.physical_constants["classical electron radius"]
+     [0] * 3.432e29 / np.pi)
 )
 print(f"Delta poly: {delta_poly}")
 n_silicon = 1 - delta_silicon
@@ -129,7 +138,11 @@ ax.set_yscale("log")
 ax.legend()
 fig.savefig("build/b2.pdf")
 
-# c)
+######################     End Task b)     ######################
+
+
+########################     Task c)     ########################
+print()  # make a new line in output
 
 # read data
 theta_rocking, I_rocking = np.genfromtxt("data/rockingscan.txt", unpack=True)
@@ -222,8 +235,13 @@ ax.plot(
     I_corrected,
     label="Korriegierte Reflektivität mit Geometriefaktor",
 )
+# Peaks are added in the task d) and e)-f) section
 
-# d)
+######################     End Task c)     ######################
+
+
+########################     Task d)     ########################
+print()  # make a new line in output
 
 # find peaks in corrected data
 
@@ -236,8 +254,6 @@ ax.plot(
     ".",
     label="Peaks",
 )
-ax.legend()
-fig.savefig("build/c4.pdf")
 
 # calculate the thickness of the layer
 
@@ -245,3 +261,98 @@ delta_theta = np.mean(np.diff(theta_diffuse[peaks]))
 print(f"Delta theta: {delta_theta}")
 d = 1.5406e-10 / (2 * np.deg2rad(delta_theta))
 print(f"Layer thickness: {d}")
+
+######################     End Task d)     ######################
+
+
+#####################     Task e) and f)     #####################
+print()  # make a new line in output
+
+# from task b) we have "delta_silicon" and "delta_poly" already defined
+theta_critical_silicon_theory = np.sqrt(2 * delta_silicon)
+theta_critical_poly_theory = np.sqrt(2 * delta_poly)
+
+_index = np.argmax(I_corrected)
+theta_critical_silicon = theta_diffuse[_index] * np.pi / 180
+delta_silicon_experimental = 0.5 * theta_critical_silicon**2
+
+ax.plot(
+    theta_diffuse[_index],
+    I_corrected[_index],
+    ".",
+    label="Kritischer Winkel",
+)
+ax.legend()
+fig.savefig("build/c4.pdf")
+
+print("Experimental Values")
+print(f"Critical Theta for Silicon: {theta_critical_silicon * 180 / np.pi}")
+print(f"Dispersion for Silicon: {delta_silicon_experimental}")
+
+print("Theoratical Values")
+print(
+    f"Critcal Theta for Silicon: {theta_critical_silicon_theory * 180 / np.pi}")
+print(f"Critcal Theta for Poly: {theta_critical_poly_theory * 180 / np.pi}")
+
+print(
+    f"Abweichung der Dispersion Silicon: {(delta_silicon - delta_silicon_experimental) / delta_silicon}")
+print(
+    f"Abweichung des Kritischen Winkels Silicon: {(theta_critical_silicon - theta_critical_silicon_theory) / theta_critical_silicon_theory}")
+
+###################     End Task e) and f)     ###################
+
+
+########################     Task g)     ########################
+print()  # make a new line in output
+# Theorie wurde von https://www.physik.uni-osnabrueck.de/fileadmin/documents/AG-Woll/Bachelor_Arbeiten/BachelorarbeitFlorianBertram.pdf zur Hilfe genommen
+
+# constants     von oben die korregierten Werte "theta_reflection" und "I_corrected"
+wavelength = lam  # von ganz oben im script
+k_0 = 2 * np.pi / wavelength
+kz_0 = k_0 * np.sin(theta_reflection)  # array: pro Winkel den kz Anteil
+
+
+# fresnel Reflektivitaet mit rauigkeit abhaengig von den Wellenkomponente in z richtung
+def fresnel(kz1, kz2, sigma):
+    r = (kz1 - kz2) / (kz1 + kz2)
+    return r * np.exp(-2 * kz1 * kz2 * sigma**2)
+
+
+# Parratt-Algorithmus mit Rauigkeit
+def parratt(k, d, delta, beta, sigma):
+    """
+    k:        Array von k_z = 2*pi / wavelength * sin(alpha)
+    d:        Schichtdicken, z.B. [d1, d2] (für 2 Schichten)
+    delta:    Liste von delta-Werten [Luft, Schicht1, Schicht2]
+    beta:     Liste von beta-Werten (Absorption)
+    sigma:    Liste von Rauigkeiten an Grenzflächen
+    """
+    N = len(delta)
+    n = 1 - np.array(delta) + 1j * np.array(beta)
+
+    # transmittierter Teil pro Fläche (bei Luft, Schicht1, Schicht2 gibt es zwei werte)
+    kz = np.array([np.sqrt(np.abs((n[j]*k)**2 - (k)**2)) for j in range(N)])
+
+    # Fresnel-Koeffizienten mit Nevot-Croce-Rauigkeitskorrektur
+    r = np.zeros((N - 1, len(k)), dtype=complex)
+    for j in range(N - 1):
+        r[j] = fresnel(kz[j], kz[j+1], sigma[j])
+
+    # Rekursion von unten nach oben
+    R = r[-1]
+    for j in range(N - 2, 0, -1):
+        phase = np.exp(2j * kz[j] * d[j-1])
+        R = (r[j-1] + R * phase) / (1 + r[j-1] * R * phase)
+
+    return np.abs(R)**2
+
+
+def model(k, d1, sigma1, sigma2, delta1, delta2, beta1, beta2):
+    d = [d1]  # Polystyrol
+    delta = [0, delta1, delta2]  # Luft, PS, Si
+    beta = [0, beta1,  beta2]
+    sigma = [sigma1, sigma2]
+    return parratt(k, d, delta, beta, sigma)
+
+
+######################     End Task g)     ######################
