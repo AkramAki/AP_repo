@@ -4,6 +4,7 @@ import scipy
 import uncertainties as unc
 import scipy.signal as find_peaks
 import scipy.constants as const
+from scipy.optimize import curve_fit
 
 # some settings
 lam = 1.5406 * 1e-10  # wavelength in m
@@ -315,44 +316,117 @@ kz_0 = k_0 * np.sin(theta_reflection)  # array: pro Winkel den kz Anteil
 # fresnel Reflektivitaet mit rauigkeit abhaengig von den Wellenkomponente in z richtung
 def fresnel(kz1, kz2, sigma):
     r = (kz1 - kz2) / (kz1 + kz2)
-    return r * np.exp(-2 * kz1 * kz2 * sigma**2)
+    return r * np.exp(-2 * kz1**2 * sigma**2)
 
 
 # Parratt-Algorithmus mit Rauigkeit
-def parratt(k, d, delta, beta, sigma):
+def parratt(angles, d, delta, beta, sigma):
     """
-    k:        Array von k_z = 2*pi / wavelength * sin(alpha)
+    angles:   Array winkeln unter denen gemessen worden ist (in Grad)
     d:        Schichtdicken, z.B. [d1, d2] (für 2 Schichten)
-    delta:    Liste von delta-Werten [Luft, Schicht1, Schicht2]
+    delta:    Liste von delta-Werten [Luft, Schicht1, Schicht2] (Luft als 0 wählen)
     beta:     Liste von beta-Werten (Absorption)
     sigma:    Liste von Rauigkeiten an Grenzflächen
     """
+
+    # k: Array von k_z = 2*pi / wavelength * sin(alpha)
+    k = 2 * np.pi / wavelength
     N = len(delta)
     n = 1 - np.array(delta) + 1j * np.array(beta)
 
-    # transmittierter Teil pro Fläche (bei Luft, Schicht1, Schicht2 gibt es zwei werte)
-    kz = np.array([np.sqrt(np.abs((n[j]*k)**2 - (k)**2)) for j in range(N)])
+    # transmittierter Teil pro Fläche
+    # Matrix: Erster Index für Ebene, zweiter index für das kz welches zum j-ten Winkel gehört
+    kz = k * np.sqrt(np.array([n[j]**2 - np.cos(angles)**2 for j in range(N)]))
 
     # Fresnel-Koeffizienten mit Nevot-Croce-Rauigkeitskorrektur
-    r = np.zeros((N - 1, len(k)), dtype=complex)
-    for j in range(N - 1):
+    r = np.zeros((N-1, len(kz[0])), dtype=complex)
+    for j in range(N-1):
         r[j] = fresnel(kz[j], kz[j+1], sigma[j])
 
     # Rekursion von unten nach oben
-    R = r[-1]
-    for j in range(N - 2, 0, -1):
-        phase = np.exp(2j * kz[j] * d[j-1])
-        R = (r[j-1] + R * phase) / (1 + r[j-1] * R * phase)
-
+    R = 0
+    for j in range(N-2, -1, -1):  # bis -1 damit 0 eingeschlossen ist
+        phase1 = np.exp(-2j * kz[j] * d[j])
+        phase2 = np.exp(-2j * kz[j+1] * d[j])
+        R = phase1 * (r[j] + R * phase2) / (1 + r[j] * R * phase2)
     return np.abs(R)**2
 
 
-def model(k, d1, sigma1, sigma2, delta1, delta2, beta1, beta2):
-    d = [d1]  # Polystyrol
+def model(angles, d1, sigma1, sigma2, delta1, delta2, beta1, beta2):
+    d = [0, d1]  # Luft, Polystyrol
     delta = [0, delta1, delta2]  # Luft, PS, Si
     beta = [0, beta1,  beta2]
     sigma = [sigma1, sigma2]
-    return parratt(k, d, delta, beta, sigma)
+    return parratt(np.deg2rad(angles), d, delta, beta, sigma)
 
 
+# Anfangsschätzung
+p0 = [8.52e-8, 5.72e-10, 7.07e-10, 1.49e-6, 8.3e-6, 5.92e-9, 3.08e-7]
+
+normedIntensity = I_corrected / np.max(I_corrected)
+
+fittingMask = (theta_reflection > 0.05) & (
+    theta_reflection < 1.15)
+
+# Curve Fit
+popt, pcov = curve_fit(model, theta_reflection[fittingMask],
+                       normedIntensity[fittingMask], p0=p0, bounds=(0, np.inf))
+
+print("Gefittete Parameter:")
+for name, val in zip(["d1", "sigma1", "sigma2", "delta1", "delta2", "beta1", "beta2"], popt):
+    print(f"{name} = {val}")
+
+fig, ax = plt.subplots(layout="constrained")
+ax.semilogy(theta_reflection, normedIntensity, 'b.', label="Messung")
+ax.semilogy(theta_reflection, model(
+    theta_reflection, *popt), 'r-', label="Fit")
+ax.set_xlabel("Theta")
+ax.set_ylabel("Reflektivität")
+ax.legend()
+
+# Speichern
+fig.savefig(f"build/reflektivitaet_fit.pdf")
+
+
+# Beispielwerte und Bereichsdefinitionen initial_guess = np.array(
+# [8.625656e-8, 4.89e-10, 3.86158e-10, 1.559e-6, 9.213e-6, 6.57e-9, 2.6795e-7])
+initial_guess = np.array(
+    [8.625656e-8, 4.89e-10, 3.86158e-10, 1.559e-6, 9.213e-6, 6.57e-9, 2.6795e-7])
+names = np.array(["Dicke", "sigma1", "sigma2",
+                 "delta1", "delta2", "beta1", "beta2"])
+vary_index = 6  # Index des Wertes, der variiert werden soll (z.B. 3. Wert)
+vary_range = 0.4
+# nicht zu viele, nicht zu wenige
+variation_range = np.linspace(  # 25% dann 15% dann 5% Bereiche testen
+    initial_guess[vary_index] * (1-vary_range), initial_guess[vary_index] * (1+vary_range), 16)
+
+plots_per_fig = 2
+fig_count = 0
+plot_count = 0
+
+for i, val in enumerate(variation_range):
+    if plot_count % plots_per_fig == 0:
+        if plot_count > 0:
+            fig.savefig(f"build/reflektivitaet_testFit{fig_count}.pdf")
+        fig_count += 1
+        fig, axs = plt.subplots(
+            2, 1, figsize=(20, 20), layout="constrained")
+        axs = axs.flatten()
+        if plots_per_fig == 1:
+            axs = [axs]
+
+    # Parameter anpassen
+    guess = initial_guess.copy()
+    guess[vary_index] = val
+
+    ax = axs[plot_count % plots_per_fig]
+    ax.semilogy(theta_reflection, normedIntensity, 'b.', label="Messung")
+    ax.semilogy(theta_reflection, model(
+        theta_reflection, *guess), 'r-', label="Fit")
+    ax.set_xlabel("Theta")
+    ax.set_ylabel("Reflektivität")
+    ax.set_title(f"{names[vary_index]} was tried with {guess[vary_index]}",
+                 transform=ax.transAxes)
+    ax.legend()
+    plot_count += 1
 ######################     End Task g)     ######################
