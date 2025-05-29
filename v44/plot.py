@@ -305,9 +305,9 @@ print(
 
 ########################     Task g)     ########################
 print()  # make a new line in output
-# Theorie wurde von https://www.physik.uni-osnabrueck.de/fileadmin/documents/AG-Woll/Bachelor_Arbeiten/BachelorarbeitFlorianBertram.pdf zur Hilfe genommen
+# Theorie aus https://www.physik.uni-osnabrueck.de/fileadmin/documents/AG-Woll/Bachelor_Arbeiten/BachelorarbeitFlorianBertram.pdf als Verständnis Hilfe genutzt
 
-# constants     von oben die korregierten Werte "theta_reflection" und "I_corrected"
+# constants     von oben stehen die korregierten Werte "theta_reflection" und "I_corrected" zur verfügung
 wavelength = lam  # von ganz oben im script
 k_0 = 2 * np.pi / wavelength
 kz_0 = k_0 * np.sin(theta_reflection)  # array: pro Winkel den kz Anteil
@@ -351,6 +351,8 @@ def parratt(angles, d, delta, beta, sigma):
         R = phase1 * (r[j] + R * phase2) / (1 + r[j] * R * phase2)
     return np.abs(R)**2
 
+# Definiere model mit 3 Schichten    Luft, Polysterol und Silizium
+
 
 def model(angles, d1, sigma1, sigma2, delta1, delta2, beta1, beta2):
     d = [0, d1]  # Luft, Polystyrol
@@ -365,39 +367,34 @@ p0 = [8.52e-8, 5.72e-10, 7.07e-10, 1.49e-6, 8.3e-6, 5.92e-9, 3.08e-7]
 
 normedIntensity = I_corrected / np.max(I_corrected)
 
-fittingMask = (theta_reflection > 0.05) & (
-    theta_reflection < 1.15)
+# Leere Maske mit False initialisieren um nur gewisse Punkte zu fitten  ----> Hat nur schlechtere Fits geliefert
+fittingMask = np.zeros_like(theta_reflection, dtype=bool)
+
+fittingMask[:] = True  # Alles auf True weil das nichts verbessert
+# fittingMask[peaks] = True
+# fittingMask[::3] = True
+
+# fittingMask = (theta_reflection > 0.05) & (
+# theta_reflection < 1.15)
 
 # Curve Fit
 popt, pcov = curve_fit(model, theta_reflection[fittingMask],
                        normedIntensity[fittingMask], p0=p0, bounds=(0, np.inf))
 
-print("Gefittete Parameter:")
-for name, val in zip(["d1", "sigma1", "sigma2", "delta1", "delta2", "beta1", "beta2"], popt):
-    print(f"{name} = {val}")
-
-fig, ax = plt.subplots(layout="constrained")
-ax.semilogy(theta_reflection, normedIntensity, 'b.', label="Messung")
-ax.semilogy(theta_reflection, model(
-    theta_reflection, *popt), 'r-', label="Fit")
-ax.set_xlabel("Theta")
-ax.set_ylabel("Reflektivität")
-ax.legend()
-
 # Speichern
-fig.savefig(f"build/reflektivitaet_fit.pdf")
+fig.savefig(f"build/reflektivitaet_curvefit.pdf")
 
 
 # Beispielwerte und Bereichsdefinitionen initial_guess = np.array(
 # [8.625656e-8, 4.89e-10, 3.86158e-10, 1.559e-6, 9.213e-6, 6.57e-9, 2.6795e-7])
 initial_guess = np.array(
-    [8.625656e-8, 4.89e-10, 3.86158e-10, 1.559e-6, 9.213e-6, 6.57e-9, 2.6795e-7])
+    [8.63e-8, 5.379e-10, 5.548e-10, 1.59e-6, 1.087e-5, 6.57e-9, 2.6795e-7])
 names = np.array(["Dicke", "sigma1", "sigma2",
                  "delta1", "delta2", "beta1", "beta2"])
 vary_index = 6  # Index des Wertes, der variiert werden soll (z.B. 3. Wert)
-vary_range = 0.4
+vary_range = 0.05
 # nicht zu viele, nicht zu wenige
-variation_range = np.linspace(  # 25% dann 15% dann 5% Bereiche testen
+variation_range = np.linspace(
     initial_guess[vary_index] * (1-vary_range), initial_guess[vary_index] * (1+vary_range), 16)
 
 plots_per_fig = 2
@@ -429,4 +426,26 @@ for i, val in enumerate(variation_range):
                  transform=ax.transAxes)
     ax.legend()
     plot_count += 1
+
+# initial_guess wurde jedes mal mithilfe der viele verschiedenen Plots variiert. Printe und plote das Endergebnis
+print("Gefittete Parameter:")
+for name, val in zip(names, initial_guess):
+    print(f"{name} = {val}")
+
+print(f"Kritische Winkel Poly= {np.rad2deg(np.sqrt(2*initial_guess[3]))}")
+print(f"Kritische Winkel Si= {np.rad2deg(np.sqrt(2*initial_guess[4]))}")
+
+fig, ax = plt.subplots(layout="constrained")
+ax.semilogy(theta_reflection, normedIntensity, 'b.', label="Messung")
+ax.semilogy(theta_reflection, model(
+    theta_reflection, *initial_guess), 'r-', label="Fit")
+ax.legend()
+ax.set(
+    xlabel=r"$\theta \mathbin{/} \unit{\degree}$",
+    ylabel=r"$\ln R / max(R)$",
+)
+ax.set_yscale("log")
+
+# Speichern
+fig.savefig(f"build/reflektivitaet_fit.pdf")
 ######################     End Task g)     ######################

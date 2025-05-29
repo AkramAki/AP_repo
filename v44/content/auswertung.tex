@@ -232,3 +232,55 @@ In der \autoref{tab:CalculatedValues} sind alle Ergebnisse zusammengefasst.
     \end{tblr}
     }
 \end{table}
+
+\subsection{Analyse mithilfe des Parrat-Algorithmus}
+Der Parrat-Algorithmus wurde mithilfe von \autoref{sec:theorie sub:paratt} implementiert und darauf hin grob händisch durch variation der
+Parameter an die gemessene korregierte Reflektivität gefittet. Die Curve Fit funktion von scipy liefert einen nicht passenden fit, weshalb das händische 
+anpassen der Werte über mehrere Iterationen erfolgt. 
+Die relevanten Modellparameter werden kurz hinsichtlich ihres Einflusses auf das Reflektivitätsprofil beschrieben.
+
+Die Schichtdicke steuert den Abstand der Interferenzmaxima: Größere Werte führen zu dichter liegenden Oszillationen. Der typische Wertebereich liegt im unteren 
+$\qty{1e-7}{\meter}$ Bereich.
+Der reale Anteil des Brechungsindex $\delta_\text{Poly}$ der Schicht beeinflusst die Stärke der Interferenzen. Sinkt er auf null, verschwinden die Oszillationen, 
+sehr große Werte verdichten sie hingegen, ohne die Anzahl der Maxima zu verändern.
+Der typische Wertebereich liegt im $\num{1e-5}$ bis $\num{1e-7}$ Bereich.
+
+Beim Substrat bestimmt derselbe Parameter $\delta_\text{Si}$ im Wesentlichen die Lage des kritischen Winkels. Zusätzlich verschiebt er die Reflektivitätskurve bei 
+größeren Winkeln leicht nach oben, wobei dieser Effekt für den hinteren Teil der Kurve stärker ausgeprägt ist. Der typische Wertebereich liegt auch hier im 
+$\num{1e-5}$ bis $\num{1e-7}$ Bereich.
+
+Die Imaginärteile der Brechungsindizes (Absorptionskoeffizienten) glätten bei höheren Werten die Übergänge im Kurvenverlauf. 
+Für beide Materialien geschieht im Endeffekt das gleiche. Der typische Wertebereich liegt bei $\num{1e-7}$ bis $\num{1e-10}$.
+
+Oberflächenrauigkeiten beeinflussen die Oszillationsamplituden lokal. Je nach Größe kann eine Dämpfung oder Verstärkung auftreten. 
+Bei sehr kleinen Werten liegt ihr Effekt außerhalb des messbaren Bereichs, wodurch sie dort keine Rolle mehr spielen.
+
+Die Reflektivitätsdaten wurden mithilfe des Parratt-Algorithmus ausgewertet und in \autoref{fig:parameterKurve}. Daraus ergeben sich folgende Parameter für die Polysterrol- (1) und Siliziumschicht (2):
+
+\begin{itemize}
+  \item Schichtdicke: $d = \SI{8.63e-8}{\meter}$
+  \item Rauigkeit Luft/Polymer : $\sigma_1 = \SI{5.379e-10}{\meter}$
+  \item Rauigkeit Polymer/Silizium : $\sigma_2 = \SI{5.548e-10}{\meter}$
+  \item Realteil des Brechungsindex - Polysterrol : $\delta_1 = \num{1.59e-6}$
+  \item Realteil des Brechungsindex - Silizium : $\delta_2 = \num{1.087e-5}$
+  \item Imaginärteil des Brechungsindex - Polysterrol : $\beta_1 = \num{6.57e-9}$
+  \item Imaginärteil des Brechungsindex - Silizium : $\beta_2 = \num{2.6795e-7}$
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width =\textwidth]{build/reflektivitaet_fit.pdf}
+    \caption{Paratt Gefittete Reflektivität und gemessene Reflektivität normiert auf maximum und Geometriefaktor korregiert.}
+    \label{fig:parameterKurve}
+\end{figure}
+
+Die kritischen Winkel für Totalreflexion lassen sich mithilfe von \autoref{eq:theta_c} aus den bestimmten Werten für den Realteil des Brechungsindex berechnen. 
+Für Polystyrol ergibt sich daraus ein kritischer Winkel von 
+$$
+\theta_{\text{c, Poly}} = \qty{0.10}{\degree}
+$$
+und für Silizium ein kritischer Winkel von
+$$
+\theta_{\text{c, Si}} = \qty{0.27}{\degree}.
+$$
+

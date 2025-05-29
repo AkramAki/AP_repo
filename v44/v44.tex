@@ -1,5 +1,33 @@
 \input{../header.tex}
 
+%%% Für python code im latex
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{black},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+}
+%%%
+
+
 \subject{VERSUCH 44}
 \title{Röntgenreflektrometrie}
 \date{%
@@ -24,8 +52,11 @@
 \input{content/diskussion.tex}
 
 \printbibliography{}
-%\section*{Anhang}
-%\addcontentsline{toc}{section}{Anhang}
+\section*{Anhang}
+\addcontentsline{toc}{section}{Anhang}
+
+\lstinputlisting[firstline=308, lastline=450]{plot.py}
+
 %\begin{figure}[H]
 %  \centering
 %  \includegraphics[width = 0.75\textwidth]{figures/Messdaten1.jpg}

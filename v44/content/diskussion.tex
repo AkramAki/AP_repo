@@ -33,3 +33,101 @@ zu erkennen. Der Verlauf der korrigierten Reflektivität inklusive des Geometrie
 Verlauf der idealen Reflektivität von Silizium. Die Oszillationen und das Abfallen der Kurve für sehr
 kleine Winkel sind der endlichen Ausdehnung der Probe und der Zusätzlichen Reflexion des Polystyrol Films 
 und den dazugehörigen Kiessig-Oszillationen geschuldet. Die Messung kann demnach sehr gut gelungen.
+
+
+\subsection{Ergebnisse}
+
+In diesem Experiment konnte zunächst mithilfe der Kiessig-Oszillationen eine erste Abschätzung der Schichtdicke vorgenommen werden. Dazu wurde die Periodizität 
+der Oszillationen analysiert und gemäß bekannter Zusammenhänge ausgewertet. Diese Methode ergab eine Schichtdicke von
+$$
+d = \qty{88.26}{\nano\meter}.
+$$
+
+Im Anschluss wurde mithilfe des Parratt-Algorithmus ein Fit an die Reflektivitätsdaten durchgeführt, aus dem eine alternative Schätzung der Schichtdicke 
+resultierte. Der am besten passende Wert lag bei
+$$
+d = \qty{8.63e-8}{\meter} = \qty{86.3}{\nano\meter}.
+$$
+
+Die Abweichung zwischen den beiden Verfahren beträgt damit etwa
+$$
+\frac{|\qty{88.26}{\nano\meter} - \qty{86.3}{\nano\meter}|}{\qty{88.26}{\nano\meter}} \approx 2.2\%.
+$$
+
+Diese geringe Abweichung spricht dafür, dass zumindest die Bestimmung der Schichtdicke durch den Fit relativ zuverlässig funktioniert hat - insbesondere, 
+da dieser Parameter hauptsächlich durch die Oszillationsbreite der Kiessig-Oszillationen beeinflusst wird, welche im Datensatz klar erkennbar war und visuell 
+gut abgeschätzt werden konnte.
+Zudem zeigt die durch den korrekt implementierten Parratt-Algorithmus erzeugte Modellkurve ein insgesamt physikalisch plausibles Verhalten, 
+ein ausgeprägtes Anfangsplateau, regelmäßige Kiessig-Oszillationen sowie einen realistischen Abfall im weiteren Verlauf. Dies legt nahe, dass das Modell an sich 
+gut funktioniert, die experimentellen Daten jedoch in bestimmten Bereichen, etwa bei kleinen Winkeln, Abweichungen aufweisen, was auf Messunsicherheiten oder 
+systematische Fehler hindeuten könnte.
+Darüber hinaus lassen sich aus den gefitteten Werten für den Brechungsindex kritische Winkel für die Materialien bestimmen. 
+Für Polystyrol ergibt sich aus dem Fit ein kritischer Winkel von etwa
+$$
+\theta_\text{c,Poly} \approx \qty{0.1}{\degree}, 
+$$
+
+für Silizium
+$$
+\theta_\text{c,Si} \approx \qty{0.27}{\degree}.
+$$
+
+Der theoretisch berechnete Wert für Silizium liegt, wie in \autoref{tab:CalculatedValues} angegeben 
+bei $\qty{0.22}{\degree}$, für Polystyrol bei $\qty{0.16}{\degree}$. Zusätzlich wurde experimentell für Silizium ein Wert von $\qty{0.215}{\degree}$ ermittelt.
+
+Die Abweichungen betragen somit
+\begin{itemize}
+    \item{Für Polystyrol (theoretisch zu fit) \newline $\frac{|\qty{0.16}{\degree} - \qty{0.1}{\degree}|}{\qty{0.16}{\degree}} \approx \qty{37.5}{\percent}$}
+    \item{Für Silizium (theoretisch zu fit)   \newline $\frac{|\qty{0.22}{\degree} - \qty{0.27}{\degree}|}{\qty{0.22}{\degree}} \approx \qty{22.7}{\percent}$}
+    \item{Für Silizium (experimentell zu fit) \newline $\frac{|\qty{0.215}{\degree} - \qty{0.27}{\degree}|}{\qty{0.215}{\degree}} \approx \qty{25.6}{\percent}$}
+\end{itemize}
+
+Diese Abweichungen zeigen, dass der Fit durch den Parratt-Algorithmus bei der Bestimmung der kritischen Winkel deutlich ungenauer war als bei der Schichtdicke. 
+Insbesondere die deutliche Unterschätzung des kritischen Winkels von Polystyrol weist auf Schwächen in der Anpassung hin. Trotz eines visuell 
+brauchbaren Modellverlaufs stimmen die gewonnenen Parameter also nicht exakt mit den theoretisch oder experimentell bestimmten Werten überein.
+
+Insgesamt lässt sich festhalten, dass der Parratt-Algorithmus zwar qualitative Merkmale der Reflektivitätskurve gut abbildet, die quantitative Übereinstimmung 
+bei bestimmten Parametern - insbesondere den kritischen Winkeln - jedoch begrenzt ist. Dennoch liefern die Ergebnisse eine gewisse Näherung und legen nahe, 
+dass mit weiter optimierten Fit-Methoden genauere Parameterabschätzungen möglich wären.
+
+
+
+\subsection{Bewertung des Fits mit dem Parratt-Algorithmus}
+
+Die Auswertung der Reflektivitätsmessung bezogen auf die Bestimmung der strukturellen Parameter mithilfe des Parratt-Algorithmus war in unserem Fall mit 
+einigen Herausforderungen verbunden. Ein zentrales Problem lag darin, dass das nicht-lineare Fitverfahren (`curve fit`) bei Anwendung auf die gemessene 
+Reflektivitätskurve keine zufriedenstellenden Ergebnisse lieferte. Insbesondere gelang es nicht, durch automatisiertes Fitten eine Konvergenz zu physikalisch 
+sinnvollen Parametern zu erreichen.
+
+Aus diesem Grund war es notwendig, auf einen iterativen, händischen Ansatz zurückzugreifen, bei dem die Parameter sukzessive verändert und nach einem 
+Greedy-Prinzip angepasst wurden. Das bedeutet, dass man sich bei der Optimierung jeweils auf die auffälligsten Abweichungen konzentrierte und versuchte, 
+durch gezielte Veränderung einzelner Parameter eine Verbesserung des Fits zu erreichen - allerdings stets mit starkem Einfluss subjektiver Einschätzung und ohne 
+garantierte globale Optimierung. Dieser manuelle Prozess birgt natürlich die Gefahr, dass die gefundenen Parameter stark von der tatsächlichen physikalischen 
+Struktur abweichen, zumal bei komplexeren Kurvenverläufen nicht eindeutig ersichtlich ist, welche Parameter welche Veränderungen hervorrufen auch wenn dies ausführlich
+in der Auswertung besprochen wurde. Es können unauffällige Veränderungen auftreten, welche durch Variation in eine spezielle Richtung im Parameterraum plötzlich
+ganz andere Auswirkungen mit sich bringen.
+
+Erschwerend kommt hinzu, dass die gemessene Reflektivitätskurve im Bereich kleiner Einfallswinkel,
+also dort, wo theoretisch ein ausgeprägtes Plateau zu erwarten wäre, kein solches zeigt. Ein solcher Verlauf deutet in der Regel auf eine unvollständige oder 
+fehlerhafte Korrektur des Geometriefaktors hin. Da diese Korrektur jedoch methodisch einfach ist und mehrere Überprüfungen des Codes keine Auffälligkeiten 
+ergaben, wurde die Analyse unter der Annahme fortgesetzt, dass die Auswertung in diesem Punkt korrekt implementiert war.
+In der Folge dessen war unklar, auf welchen Bereich die Intensitätskurve sinnvollerweise normiert werden sollte. Um dennoch einen Ausgangspunkt für das Fitten zu 
+schaffen, wurde die Kurve auf ihr globales Maximum normiert. Diese Entscheidung ist willkürlich und kann systematische Fehler bei der Parameterextraktion 
+verursachen, da insbesondere die absolute Skalierung der Reflektivität und die Lage des kritischen Winkels empfindlich auf die gewählte Normierung reagieren.
+
+Insgesamt zeigt sich, dass die Kombination aus manuellem Fitprozess, fehlendem Plateau im Bereich kleiner Winkel und unklarer Normierung zu erheblichen 
+Unsicherheiten bei der Bestimmung der Materialparameter geführt hat. Entsprechend kritisch ist die Aussagekraft der erhaltenen Werte zu bewerten. 
+Die bestimmten kritischen Winkel, aber auch die optischen Konstanten wie $\delta$ und $\beta$ sowie die Schichtdicke und Rauigkeiten sollten daher mit 
+Vorsicht interpretiert werden.
+
+Für zukünftige Auswertungen erscheint es sinnvoll, alternative oder ergänzende Auswertungsmethoden zu erproben. Ein möglicher Ansatz wäre die Verwendung eines 
+gewichteten Fits, bei dem der stark abfallende Bereich der Reflektivitätskurve mit einem Exponentialmodell beschrieben und subtrahiert wird, sodass im 
+verbleibenden Datensatz die Kiessig-Oszillationen isoliert betrachtet und gezielt gefittet werden können. Dies würde insbesondere die Schätzung der Schichtdicke 
+verbessern und die Entkopplung der fitrelevanten Effekte erleichtern. Zudem wäre eine (teil-)automatisierte Optimierung durch gezielte Initialisierungen und 
+Priorisierungen im Fitprozess hilfreich, um die Abhängigkeit von subjektiven Entscheidungen zu reduzieren.
+
+Wie im vorherigen Diskussionsteil bereits erwähnt, ist davon auszugehen, dass die experimentelle Justage korrekt durchgeführt wurde und keine offensichtlichen 
+systematischen Fehler während der Messung aufgetreten sind. Das legt nahe, dass die beschriebenen Probleme tatsächlich auf Defizite in der Datenverarbeitung und 
+Fitstrategie zurückzuführen sind. Es erscheint daher notwendig, insbesondere die Wahl der Fitbereiche methodisch zu verbessern, um eine reproduzierbare und 
+verlässliche Auswertung sicherzustellen.
+
