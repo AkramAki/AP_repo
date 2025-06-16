@@ -228,7 +228,7 @@ ax.set(
 )
 ax.set_yscale("log")
 I_corrected = I_corrected * I_norm * correction(theta_diffuse, theta_g)
-I_corrected = I_corrected / I_corrected[0]
+I_corrected = I_corrected / I_norm
 
 ax.plot(
     theta_reflection,
