@@ -9,9 +9,40 @@ Bei Röntgenstrahlung handelt es sich um elektromagnetische Strahlung mit Wellen
 im Bereich von 0,01 bis 10 nm. Diese Wellenlängen sind vergleichbar mit den Abständen
 zwischen Atomen und Molekülen, weshalb Röntgenstrahlung zur Untersuchung der
 Struktur von Materie eingesetzt werden kann. In diesem Versuch wird die Röntgenstrahlung
-durch eine Röntgenröhre erzeugt. Dabei werden Elektronen auf eine Anode beschleunigt, die dann
-bei der Kollision mit der Anode durch Streuung abgebremst werden und dabei Röntgenstrahlung
-emittieren. Diese Strahlung wird auch Bremsstrahlung genannt. \\
+durch eine Röntgenröhre erzeugt, wobei Elektronen auf eine Anode beschleunigt werden. Eine 
+schematische Darstellung kann in \autoref{fig:röhre} gefunden werden. Die 
+Elektronen werden durch die positiven Kerne des Anodenmaterials abgelenkt und emittieren dadurch
+elektromagnetische Strahlung. Diese Strahlung wird Bremsstrahlung genannt und hat ein kontinuierliches
+Spektrum. Zusätzlich können die Elektronen in den inneren Schalen der Atome des Anodenmaterials
+durch inelastische Stöße mit den beschleunigten Elektronen angeregt werden und 
+geben bei der Rückkehr in den Grundzustand diskrete Energiequanten ab. Diese Strahlung
+wird charakteristische Röntgenstrahlung genannt und hat ein diskretes Spektrum, welches 
+von der Elektronenkonfiguration des Anodenmaterials abhängt. In \autoref{fig:roentgen} 
+ist die Emission von Röntgenstrahlung in einer Röntgenröhre dargestellt.
+
+\begin{figure}
+   \centering
+   \caption{Röntgenröhre und Emission von Röntgenstrahlung.}
+   \label{fig:roentgenröhre}
+   \begin{subfigure}[b]{0.48\textwidth}
+      \centering
+      \includegraphics[width = \textwidth]{figures/röntgenröhre.png}
+      \caption{Schematische Darstellung einer Röntgenröhre \cite{röntgenspektrum}}
+      \label{fig:röhre}
+   \end{subfigure} 
+   \hfill
+   \begin{subfigure}[b]{0.48\textwidth}
+      \centering
+      \includegraphics[width = \textwidth]{figures/röntgen.png}
+      \caption{Emission von Röntgenstrahlung in einer Röntgenröhre \cite{röntgenspektrum}.}
+      \label{fig:roentgen}
+   \end{subfigure}
+\end{figure}
+
+
+In diesem Versuch wird die $K_{\alpha}$ Linie der charakteristischen Röntgenstrahlung
+verwendet, welche der Energie des Übergangs des Elektrons von der L Schale in die
+K Schale entspricht.\\
 
 Röntgenstrahlung ist eine sehr hochfrequente elektromagnetische Strahlung, die weit von 
 jeglichen Resonanzfrequenzen der Materialien entfernt ist. Der Brechungsindex ist deshalb 
@@ -22,16 +53,20 @@ im wesentlichen $1$ und kann dargestellt werden als
    \label{eq:brechungsindex}
 \end{equation}
 
-wobei $\delta$ eine Korrektur in der Größenordnung von $10^{-6}$ und $\beta$ ein Maß für die
-Absorption des Materials ist. Der Realteil nimmt Werte kleiner als $1$ an, was daher rührt, dass
+wobei $\delta = \tfrac{N e^2}{2 \epsilon_0 m_e \omega^2}$ eine Korrektur in der Größenordnung von $10^{-6}$ 
+und $\beta = \tfrac{N e^2 \gamma}{2 \epsilon_0 m_e \omega^3}$ ein Maß für die
+Absorption des Materials ist. Dabei ist $N$ die Elektronendichte des Materials, $e$ die Elementarladung,
+$\epsilon_0$ die elektrische Feldkonstante, $m_e$ die Elektronenmasse, $\omega$ die Kreisfrequenz der Röntgenstrahlung
+und $\gamma$ die Dämpfungskonstante der Schwingung im Lorentz-Oszillator-Modell.
+Der Realteil nimmt Werte kleiner als $1$ an, was daher rührt, dass
 die Schwingung der Elektronen nicht so schnell reagieren kann wie die elektromagnetische Welle 
 schwingt. Dies ist ein fundamentaler Unterschied zu optischen Wellen, wo der Realteil des Brechungsindex
 stets größer als $1$ ist. 
 
-\subsection{Fresenelsche Formeln}
+\subsection{Fresnelsche Formeln}
 \label{sec:FresenelscheFormeln}
 Die Transimission und Reflexion von elektromagnetischer Strahlung an der Grenzfläche
-zwischen zwei Medien wird durch die Fresenelschen Formeln beschrieben. Diese Formeln
+zwischen zwei Medien wird durch die Fresnelschen Formeln beschrieben. Diese Formeln
 beschreiben die Amplituden der reflektierten (r) und transmittierten Wellen (t) relativ zur
 einfallenden Welle (e). Dabei wird zwischen den beiden Polarisationen
 
@@ -88,9 +123,9 @@ $\theta_{\text{e}} > 3 \theta_{\text{c}}$ gegeben durch
 \subsection{Kiessig-Oszillationen}
 \label{sec:KiessigOszillationen}
 Die Kiessig-Oszillationen sind Interferenzerscheinungen, die bei der Röntgenreflektometrie
-beobachtet werden können. Sie entstehen, wenn Röntgenstrahlung an einer dünnen Film Schicht
+beobachtet werden können. Sie entstehen, wenn Röntgenstrahlung an einer dünnen Schicht
 reflektiert wird. Dabei interferieren die reflektierten Wellen der Ober- und Unterseite
-der Schicht. Man beobachtet periodisch konstruktive und destruktive Interferenz wenn sich der 
+der Schicht. Es können periodisch konstruktive und destruktive Interferenz beobachtet werden wenn sich der 
 Einfallswinkel ändert, wobei die Periode $\Delta \theta$ durch die Schichtdicke $d$ und der 
 Wellenlänge $\lambda$ gegeben ist. Es gilt der Zusammenhang
 
@@ -143,7 +178,7 @@ darstellt. Dies modifiziert die Fresenelreflektivität
    \label{eq:rauigkeit}
 \end{equation}
 
-Als zweite Korrektur wird ein Geometriefaktor $G$ eingeführt, der berücksichtigt, dass für seht kleine
+Als zweite Korrektur wird ein Geometriefaktor $G$ eingeführt, der berücksichtigt, dass für sehr kleine
 Winkel kleiner als der Geometriewinkel 
 
 \begin{equation}
