@@ -58,7 +58,8 @@ fig.savefig("build/a.pdf")
 print()  # make a new line in output
 
 # read data
-theta_reflection, I_reflection = np.genfromtxt("data/reflektivität.txt", unpack=True)
+theta_reflection, I_reflection = np.genfromtxt(
+    "data/reflektivität.txt", unpack=True)
 theta_diffuse, I_diffuse = np.genfromtxt("data/diffus.txt", unpack=True)
 
 # plot data of reflection and diffuse
@@ -106,7 +107,9 @@ delta_silicon = 0.5 * lam**2 * (20e14 / np.pi)
 print(f"Delta silicon: {delta_silicon}")
 rho_poly = 3.432e29  # https://medizinphysik.wiki/teletherapie/praktische-absolutdosimetrie/
 delta_poly = (
-    0.5 * lam**2 * (const.physical_constants["classical electron radius"][0] * 3.432e29 / np.pi)
+    0.5 * lam**2 *
+    (const.physical_constants["classical electron radius"]
+     [0] * 3.432e29 / np.pi)
 )
 print(f"Delta poly: {delta_poly}")
 n_silicon = 1 - delta_silicon
@@ -272,7 +275,7 @@ print()  # make a new line in output
 theta_critical_silicon_theory = np.sqrt(2 * delta_silicon)
 theta_critical_poly_theory = np.sqrt(2 * delta_poly)
 
-_index = np.argmax(I_corrected)
+_index = 43  # Abgelesen vom plot
 theta_critical_silicon = theta_diffuse[_index] * np.pi / 180
 delta_silicon_experimental = 0.5 * theta_critical_silicon**2
 
@@ -290,7 +293,8 @@ print(f"Critical Theta for Silicon: {theta_critical_silicon * 180 / np.pi}")
 print(f"Dispersion for Silicon: {delta_silicon_experimental}")
 
 print("Theoratical Values")
-print(f"Critcal Theta for Silicon: {theta_critical_silicon_theory * 180 / np.pi}")
+print(
+    f"Critcal Theta for Silicon: {theta_critical_silicon_theory * 180 / np.pi}")
 print(f"Critcal Theta for Poly: {theta_critical_poly_theory * 180 / np.pi}")
 
 print(
@@ -332,11 +336,12 @@ def parratt(angles, d, delta, beta, sigma):
     # k: Array von k_z = 2*pi / wavelength * sin(alpha)
     k = 2 * np.pi / wavelength
     N = len(delta)
-    n = 1 - np.array(delta) + 1j * np.array(beta)
+    n = 1 - np.array(delta) - 1j * np.array(beta)
 
     # transmittierter Teil pro Fläche
     # Matrix: Erster Index für Ebene, zweiter index für das kz welches zum j-ten Winkel gehört
-    kz = k * np.sqrt(np.array([n[j] ** 2 - np.cos(angles) ** 2 for j in range(N)]))
+    kz = k * \
+        np.sqrt(np.array([n[j] ** 2 - np.cos(angles) ** 2 for j in range(N)]))
 
     # Fresnel-Koeffizienten mit Nevot-Croce-Rauigkeitskorrektur
     r = np.zeros((N - 1, len(kz[0])), dtype=complex)
@@ -366,7 +371,7 @@ def model(angles, d1, sigma1, sigma2, delta1, delta2, beta1, beta2):
 # Anfangsschätzung
 p0 = [8.52e-8, 5.72e-10, 7.07e-10, 1.49e-6, 8.3e-6, 5.92e-9, 3.08e-7]
 
-normedIntensity = I_corrected / np.max(I_corrected)
+normedIntensity = I_corrected / I_corrected[20]
 
 # Leere Maske mit False initialisieren um nur gewisse Punkte zu fitten  ----> Hat nur schlechtere Fits geliefert
 fittingMask = np.zeros_like(theta_reflection, dtype=bool)
@@ -380,7 +385,8 @@ fittingMask[:] = True  # Alles auf True weil das nichts verbessert
 
 # Curve Fit
 popt, pcov = curve_fit(
-    model, theta_reflection[fittingMask], normedIntensity[fittingMask], p0=p0, bounds=(0, np.inf)
+    model, theta_reflection[fittingMask], normedIntensity[fittingMask], p0=p0, bounds=(
+        0, np.inf)
 )
 
 # Speichern
@@ -388,14 +394,17 @@ fig.savefig(f"build/reflektivitaet_curvefit.pdf")
 
 
 # Beispielwerte und Bereichsdefinitionen initial_guess = np.array(
-# [8.625656e-8, 4.89e-10, 3.86158e-10, 1.559e-6, 9.213e-6, 6.57e-9, 2.6795e-7])
-initial_guess = np.array([8.63e-8, 5.379e-10, 5.548e-10, 1.59e-6, 1.087e-5, 6.57e-9, 2.6795e-7])
-names = np.array(["Dicke", "sigma1", "sigma2", "delta1", "delta2", "beta1", "beta2"])
-vary_index = 6  # Index des Wertes, der variiert werden soll (z.B. 3. Wert)
+# [8.625656e-8, 4.89e-10, 3.86158e-10, 1.559e-6, 9.213e-6, 6.57e-9, 2.6795e-7]) # [8.63e-8, 5.379e-10, 5.548e-10, 1.59e-6, 1.087e-5, 6.57e-9, 2.6795e-7]
+initial_guess = np.array(
+    [8.658e-8, 5.379e-10, 6.869e-10, 1.686e-6, 8.014e-6, 3.942e-9, 1.607e-7])
+names = np.array(["Dicke", "sigma1", "sigma2",
+                 "delta1", "delta2", "beta1", "beta2"])
+vary_index = 4  # Index des Wertes, der variiert werden soll (z.B. 3. Wert)
 vary_range = 0.05
 # nicht zu viele, nicht zu wenige
 variation_range = np.linspace(
-    initial_guess[vary_index] * (1 - vary_range), initial_guess[vary_index] * (1 + vary_range), 16
+    initial_guess[vary_index] *
+    (1 - vary_range), initial_guess[vary_index] * (1 + vary_range), 16
 )
 
 plots_per_fig = 2
@@ -418,10 +427,12 @@ for i, val in enumerate(variation_range):
 
     ax = axs[plot_count % plots_per_fig]
     ax.semilogy(theta_reflection, normedIntensity, "b.", label="Messung")
-    ax.semilogy(theta_reflection, model(theta_reflection, *guess), "r-", label="Fit")
+    ax.semilogy(theta_reflection, model(
+        theta_reflection, *guess), "r-", label="Fit")
     ax.set_xlabel("Theta")
     ax.set_ylabel("Reflektivität")
-    ax.set_title(f"{names[vary_index]} was tried with {guess[vary_index]}", transform=ax.transAxes)
+    ax.set_title(
+        f"{names[vary_index]} was tried with {guess[vary_index]}", transform=ax.transAxes)
     ax.legend()
     plot_count += 1
 
@@ -435,7 +446,8 @@ print(f"Kritische Winkel Si= {np.rad2deg(np.sqrt(2*initial_guess[4]))}")
 
 fig, ax = plt.subplots(layout="constrained")
 ax.semilogy(theta_reflection, normedIntensity, "b.", label="Messung")
-ax.semilogy(theta_reflection, model(theta_reflection, *initial_guess), "r-", label="Fit")
+ax.semilogy(theta_reflection, model(
+    theta_reflection, *initial_guess), "r-", label="Fit")
 ax.legend()
 ax.set(
     xlabel=r"$\theta \mathbin{/} \unit{\degree}$",

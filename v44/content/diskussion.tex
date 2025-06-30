@@ -49,12 +49,12 @@ $$
 Im Anschluss wurde mithilfe des Parratt-Algorithmus ein Fit an die Reflektivitätsdaten durchgeführt, aus dem eine alternative Schätzung der Schichtdicke 
 resultierte. Der am besten passende Wert lag bei
 $$
-d = \qty{8.63e-8}{\meter} = \qty{86.3}{\nano\meter}.
+d = \qty{8.66e-8}{\meter} = \qty{86.6}{\nano\meter}.
 $$
 
 Die Abweichung zwischen den beiden Verfahren beträgt damit etwa
 $$
-\frac{|\qty{88.26}{\nano\meter} - \qty{86.3}{\nano\meter}|}{\qty{88.26}{\nano\meter}} \approx 2.2\%.
+\frac{|\qty{88.26}{\nano\meter} - \qty{86.6}{\nano\meter}|}{\qty{88.26}{\nano\meter}} \approx 1.9\%.
 $$
 
 Diese geringe Abweichung spricht dafür, dass zumindest die Bestimmung der Schichtdicke durch den Fit relativ zuverlässig funktioniert hat - insbesondere, 
@@ -72,7 +72,7 @@ $$
 
 für Silizium
 $$
-\theta_\text{c,Si} \approx \qty{0.27}{\degree}.
+\theta_\text{c,Si} \approx \qty{0.23}{\degree}.
 $$
 
 Der theoretisch berechnete Wert für Silizium liegt, wie in \autoref{tab:CalculatedValues} angegeben 
@@ -81,16 +81,17 @@ bei $\qty{0.22}{\degree}$, für Polystyrol bei $\qty{0.16}{\degree}$. Zusätzlic
 Die Abweichungen betragen somit
 \begin{itemize}
     \item{Für Polystyrol (theoretisch zu fit) \newline $\frac{|\qty{0.16}{\degree} - \qty{0.1}{\degree}|}{\qty{0.16}{\degree}} \approx \qty{37.5}{\percent}$}
-    \item{Für Silizium (theoretisch zu fit)   \newline $\frac{|\qty{0.22}{\degree} - \qty{0.27}{\degree}|}{\qty{0.22}{\degree}} \approx \qty{22.7}{\percent}$}
-    \item{Für Silizium (experimentell zu fit) \newline $\frac{|\qty{0.215}{\degree} - \qty{0.27}{\degree}|}{\qty{0.215}{\degree}} \approx \qty{25.6}{\percent}$}
+    \item{Für Silizium (theoretisch zu fit)   \newline $\frac{|\qty{0.22}{\degree} - \qty{0.23}{\degree}|}{\qty{0.22}{\degree}} \approx \qty{4.54}{\percent}$}
+    \item{Für Silizium (experimentell zu fit) \newline $\frac{|\qty{0.215}{\degree} - \qty{0.23}{\degree}|}{\qty{0.215}{\degree}} \approx \qty{7}{\percent}$}
 \end{itemize}
 
-Diese Abweichungen zeigen, dass der Fit durch den Parratt-Algorithmus bei der Bestimmung der kritischen Winkel deutlich ungenauer war als bei der Schichtdicke. 
-Insbesondere die deutliche Unterschätzung des kritischen Winkels von Polystyrol weist auf Schwächen in der Anpassung hin. Trotz eines visuell 
+Diese Abweichungen zeigen, dass der Fit durch den Parratt-Algorithmus bei der Bestimmung der kritischen Winkel zwar ungenauer war als bei der Schichtdicke aber gute Approximationen
+für den kritischen Winkel von Silizium liefert. 
+Die deutliche Unterschätzung des kritischen Winkels von Polystyrol weist auf Schwächen in der Anpassung hin. Trotz eines visuell 
 brauchbaren Modellverlaufs stimmen die gewonnenen Parameter also nicht exakt mit den theoretisch oder experimentell bestimmten Werten überein.
 
 Insgesamt lässt sich festhalten, dass der Parratt-Algorithmus zwar qualitative Merkmale der Reflektivitätskurve gut abbildet, die quantitative Übereinstimmung 
-bei bestimmten Parametern - insbesondere den kritischen Winkeln - jedoch begrenzt ist. Dennoch liefern die Ergebnisse eine gewisse Näherung und legen nahe, 
+bei bestimmten Parametern jedoch begrenzt ist. Dennoch liefern die Ergebnisse eine gewisse Näherung und legen nahe, 
 dass mit weiter optimierten Fit-Methoden genauere Parameterabschätzungen möglich wären.
 
 
@@ -111,17 +112,19 @@ in der Auswertung besprochen wurde. Es können unauffällige Veränderungen auft
 ganz andere Auswirkungen mit sich bringen.
 
 Erschwerend kommt hinzu, dass die gemessene Reflektivitätskurve im Bereich kleiner Einfallswinkel,
-also dort, wo theoretisch ein ausgeprägtes Plateau zu erwarten wäre, kein solches zeigt. Ein solcher Verlauf deutet in der Regel auf eine unvollständige oder 
-fehlerhafte Korrektur des Geometriefaktors hin. Da diese Korrektur jedoch methodisch einfach ist und mehrere Überprüfungen des Codes keine Auffälligkeiten 
-ergaben, wurde die Analyse unter der Annahme fortgesetzt, dass die Auswertung in diesem Punkt korrekt implementiert war.
-In der Folge dessen war unklar, auf welchen Bereich die Intensitätskurve sinnvollerweise normiert werden sollte. Um dennoch einen Ausgangspunkt für das Fitten zu 
-schaffen, wurde die Kurve auf ihr globales Maximum normiert. Diese Entscheidung ist willkürlich und kann systematische Fehler bei der Parameterextraktion 
+also dort, wo theoretisch ein ausgeprägtes Plateau zu erwarten wäre, kein solches zeigte. 
+Ein solcher Verlauf deutet in der Regel auf eine unvollständige oder fehlerhafte Korrektur des Geometriefaktors hin. 
+Nachträglich stellte sich heraus, dass der Geometriefaktor falsch angewendet wurde. Nach Korrektur trat das erwartete Plateau deutlich hervor.
+
+In Folge dessen war unklar, auf welchen Bereich die Intensitätskurve sinnvollerweise normiert werden sollte. Um dennoch einen Ausgangspunkt für das Fitten zu 
+schaffen, wurde die Kurve empirisch auf den 20ten Punkt normiert. Diese Entscheidung ist willkürlich und kann systematische Fehler bei der Parameterextraktion 
 verursachen, da insbesondere die absolute Skalierung der Reflektivität und die Lage des kritischen Winkels empfindlich auf die gewählte Normierung reagieren.
 
-Insgesamt zeigt sich, dass die Kombination aus manuellem Fitprozess, fehlendem Plateau im Bereich kleiner Winkel und unklarer Normierung zu erheblichen 
+Insgesamt zeigt sich, dass die Kombination aus manuellem Fitprozess und unklarer Normierung zu 
 Unsicherheiten bei der Bestimmung der Materialparameter geführt hat. Entsprechend kritisch ist die Aussagekraft der erhaltenen Werte zu bewerten. 
 Die bestimmten kritischen Winkel, aber auch die optischen Konstanten wie $\delta$ und $\beta$ sowie die Schichtdicke und Rauigkeiten sollten daher mit 
-Vorsicht interpretiert werden.
+Vorsicht interpretiert werden. Auch wenn Silizium relativ konsistente Werte liefert, ist zu beachten, dass durch das manuelle Fitten möglicherweise 
+unbewusst der Silizium-Anteil im Fit bevorzugt wurde.
 
 Für zukünftige Auswertungen erscheint es sinnvoll, alternative oder ergänzende Auswertungsmethoden zu erproben. Ein möglicher Ansatz wäre die Verwendung eines 
 gewichteten Fits, bei dem der stark abfallende Bereich der Reflektivitätskurve mit einem Exponentialmodell beschrieben und subtrahiert wird, sodass im 
@@ -132,5 +135,4 @@ Priorisierungen im Fitprozess hilfreich, um die Abhängigkeit von subjektiven En
 Wie im vorherigen Diskussionsteil bereits erwähnt, ist davon auszugehen, dass die experimentelle Justage korrekt durchgeführt wurde und keine offensichtlichen 
 systematischen Fehler während der Messung aufgetreten sind. Das legt nahe, dass die beschriebenen Probleme tatsächlich auf Defizite in der Datenverarbeitung und 
 Fitstrategie zurückzuführen sind. Es erscheint daher notwendig, insbesondere die Wahl der Fitbereiche methodisch zu verbessern, um eine reproduzierbare und 
-verlässliche Auswertung sicherzustellen.
-
+verlässliche Auswertung sicherzustellen. 

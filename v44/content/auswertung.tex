@@ -98,7 +98,7 @@ Aus diesen lässt sich die maximale Intensität $I_0$ und die FWHM berechnen zu
 
 \begin{align*}
     I_0 &= \qty{3.4e5}{\hertz} \\
-    \text{FWHM} &= \qty{8.56e-2}{\degree}.
+    \text{FWHM} &= \left(\num{8.56e-2} \right) \unit{\degree}.
 \end{align*}
 
 \subsection{Geometriewinkel}
@@ -140,6 +140,8 @@ Dazu wird aus den Stahlengrenzen des $z$- und $x$-Scans die Strahlenbreite $d_0$
     \caption{Bestimmung der Strahlenbreite $d_0$ und der Länge $D$ der Probe.}
     \label{fig:z_x_scan}
 \end{figure}
+
+\newpage
 
 Die Strahlenbreite $d_0$ und die Länge $D$ der Probe ergeben sich zu
 
@@ -234,8 +236,8 @@ In der \autoref{tab:CalculatedValues} sind alle Ergebnisse zusammengefasst.
 \end{table}
 
 \subsection{Analyse mithilfe des Parrat-Algorithmus}
-Der Parrat-Algorithmus wurde mithilfe von \autoref{sec:theorie sub:paratt} implementiert und darauf hin grob händisch durch variation der
-Parameter an die gemessene korregierte Reflektivität gefittet. Die Curve Fit funktion von scipy liefert einen nicht passenden fit, weshalb das händische 
+Der Parrat-Algorithmus wurde mithilfe von \autoref{sec:theorie sub:paratt} implementiert und darauf hin grob händisch durch Variation der
+Parameter an die gemessene korregierte Reflektivität gefittet. Die Curve Fit funktion von scipy liefert einen nicht passenden Fit, weshalb das händische 
 anpassen der Werte über mehrere Iterationen erfolgt. 
 Die relevanten Modellparameter werden kurz hinsichtlich ihres Einflusses auf das Reflektivitätsprofil beschrieben.
 
@@ -255,16 +257,16 @@ Für beide Materialien geschieht im Endeffekt das gleiche. Der typische Werteber
 Oberflächenrauigkeiten beeinflussen die Oszillationsamplituden lokal. Je nach Größe kann eine Dämpfung oder Verstärkung auftreten. 
 Bei sehr kleinen Werten liegt ihr Effekt außerhalb des messbaren Bereichs, wodurch sie dort keine Rolle mehr spielen.
 
-Die Reflektivitätsdaten wurden mithilfe des Parratt-Algorithmus ausgewertet und in \autoref{fig:parameterKurve}. Daraus ergeben sich folgende Parameter für die Polysterrol- (1) und Siliziumschicht (2):
+Die Reflektivitätsdaten wurden mithilfe des Parratt-Algorithmus ausgewertet und ist in \autoref{fig:parameterKurve} dargestellt. Daraus ergeben sich folgende Parameter für die Polysterrol- (1) und Siliziumschicht (2):
 
 \begin{itemize}
-  \item Schichtdicke: $d = \SI{8.63e-8}{\meter}$
+  \item Schichtdicke: $d = \SI{8.658e-8}{\meter}$
   \item Rauigkeit Luft/Polymer : $\sigma_1 = \SI{5.379e-10}{\meter}$
-  \item Rauigkeit Polymer/Silizium : $\sigma_2 = \SI{5.548e-10}{\meter}$
-  \item Realteil des Brechungsindex - Polysterrol : $\delta_1 = \num{1.59e-6}$
-  \item Realteil des Brechungsindex - Silizium : $\delta_2 = \num{1.087e-5}$
-  \item Imaginärteil des Brechungsindex - Polysterrol : $\beta_1 = \num{6.57e-9}$
-  \item Imaginärteil des Brechungsindex - Silizium : $\beta_2 = \num{2.6795e-7}$
+  \item Rauigkeit Polymer/Silizium : $\sigma_2 = \SI{6.869e-10}{\meter}$
+  \item Realteil des Brechungsindex - Polysterrol : $\delta_1 = \num{1.686e-6}$
+  \item Realteil des Brechungsindex - Silizium : $\delta_2 = \num{8.014e-6}$
+  \item Imaginärteil des Brechungsindex - Polysterrol : $\beta_1 = \num{3.942e-9}$
+  \item Imaginärteil des Brechungsindex - Silizium : $\beta_2 = \num{1.607e-7}$
 \end{itemize}
 
 \begin{figure}[h]
@@ -281,6 +283,7 @@ $$
 $$
 und für Silizium ein kritischer Winkel von
 $$
-\theta_{\text{c, Si}} = \qty{0.27}{\degree}.
+\theta_{\text{c, Si}} = \qty{0.23}{\degree}.
 $$
 
+\newpage
